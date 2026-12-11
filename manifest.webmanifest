@@ -1,6 +1,6 @@
 {
-  "name": "Segnalazioni Cucina",
-  "short_name": "Cucina",
+  "name": "OA Cucina",
+  "short_name": "OA Cucina",
   "description": "Segnalazioni cucina e vassoi per il reparto",
   "start_url": "./",
   "scope": "./",

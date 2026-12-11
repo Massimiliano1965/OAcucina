@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Segnalazioni Cucina</title>
+<title>OA Cucina</title>
 <style>
   :root {
     --bg: #f4f3f8;
@@ -1089,22 +1089,11 @@
       return;
     }
 
-    const compact = items.map(({ photo, ...rest }) => rest);
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
-
     const readable = items.map(e =>
       `• [${e.meal} ${e.time}] (${e.who}) ${formatEntryText(e)}`
     ).join('\n');
 
-    const msg =
-`Aggiornamento Cucina — ${d} (${currentWho})
-` +
-readable + `
-
-` +
-`---STAFFETTA_START---
-${encoded}
----STAFFETTA_END---`;
+    const msg = `Aggiornamento Cucina — ${d} (${currentWho})\n` + readable;
 
     openOutBox('Messaggio per il gruppo WhatsApp (se non si apre, copialo e incollalo)', msg);
     try { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); } catch (e) {}
@@ -1161,32 +1150,64 @@ FASCIA: ${m.toUpperCase()}`);
 
   function importRelayData() {
     const raw = document.getElementById('importText').value;
-    const match = raw.match(/---STAFFETTA_START---\s*([\s\S]*?)\s*---STAFFETTA_END---/);
-    const b64 = match ? match[1].trim() : raw.trim();
-    if (!b64) {
+    if (!raw.trim()) {
       showToast('Incolla prima il messaggio ricevuto');
       return;
     }
     try {
-      const jsonStr = decodeURIComponent(escape(atob(b64)));
-      const incoming = JSON.parse(jsonStr);
-      if (!Array.isArray(incoming)) throw new Error('Formato non valido');
-
       const all = loadAll();
-      const existingIds = new Set(all.map(x => x.id));
+      const keyOf = (e) => [e.date, e.time, e.who, formatEntryText(e)].join('|');
+      const existing = new Set(all.map(keyOf));
       let added = 0;
-      incoming.forEach(item => {
-        if (item && item.id && !existingIds.has(item.id)) {
-          all.push({ ...item, photo: item.photo || '' });
-          existingIds.add(item.id);
+
+      const old = raw.match(/---STAFFETTA_START---\s*([\s\S]*?)\s*---STAFFETTA_END---/);
+      if (old) {
+        // vecchio formato con codice (compatibilita')
+        const incoming = JSON.parse(decodeURIComponent(escape(atob(old[1].trim()))));
+        if (!Array.isArray(incoming)) throw new Error('Formato non valido');
+        const ids = new Set(all.map(x => x.id));
+        incoming.forEach(item => {
+          if (item && item.id && !ids.has(item.id)) {
+            all.push({ ...item, photo: item.photo || '' });
+            ids.add(item.id);
+            added++;
+          }
+        });
+      } else {
+        // formato leggibile: "• [Cena 22:40] (Giuseppe) Carrello: ..."
+        const dm = raw.match(/(\d{4}-\d{2}-\d{2})/);
+        const day = dm ? dm[1] : dateInput.value;
+        const re = /\[(Colazione|Pranzo|Cena)\s+(\d{1,2}:\d{2})\]\s*\((Giuseppe|Gioia|Massimiliano)\)\s*(.+)/;
+        raw.split(/\r?\n/).forEach(line => {
+          const m = line.match(re);
+          if (!m) return;
+          const parts = m[4].split(' | ');
+          const item = {
+            id: 'IMP-' + day + '-' + m[2] + '-' + m[3] + '-' + Math.random().toString(36).slice(2, 6),
+            date: day,
+            time: m[2].padStart(5, '0'),
+            meal: m[1],
+            who: m[3],
+            category: parts[0].trim(),
+            bed: '', patient: '', arrivedX: '', expectedY: '',
+            note: parts.slice(1).join(' | ').trim(),
+            hasPhoto: false,
+            photo: ''
+          };
+          const k = keyOf(item);
+          if (existing.has(k)) return;
+          existing.add(k);
+          all.push(item);
           added++;
-        }
-      });
+        });
+        if (!added && !/\[(Colazione|Pranzo|Cena)\s/.test(raw)) throw new Error('Formato non valido');
+      }
+
       saveAll(all);
       renderEntries();
       document.getElementById('importText').value = '';
       document.getElementById('importBox').classList.remove('open');
-      showToast('Unite ' + added + ' nuove segnalazioni');
+      showToast(added ? ('Unite ' + added + ' nuove segnalazioni') : 'Nessuna novità: già presenti');
     } catch (e) {
       showToast('Messaggio non riconosciuto');
     }
