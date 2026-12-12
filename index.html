@@ -453,6 +453,43 @@
   .entry { background: linear-gradient(90deg, rgba(200,174,222,0.18), transparent 60%); }
   .photo-btn { background: #e6e9f7; color: #1f2a5c; border-color: #c9d1f0; }
   .panel .close-x { background: #e9edf7; color: #1f2a5c; }
+
+  .meals.need { outline: 3px solid #dc2626; outline-offset: 4px; border-radius: 10px; }
+  .meal-h { margin-top: 4px; }
+
+  .bar { display: flex; align-items: center; gap: 10px; }
+  .sync-chip { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; border: 2px solid #c9d1f0; background: #fff; color: #1f2a5c; border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+  .sync-chip .dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa0b5; pointer-events: none; }
+  .sync-chip span { pointer-events: none; }
+  .sync-chip[data-state="ok"] .dot { background: #059669; }
+  .sync-chip[data-state="warn"] .dot { background: #d97706; }
+  .sync-chip[data-state="bad"] .dot { background: #dc2626; }
+  #syncPanel { --tc: #1f2a5c; }
+  #btnReport { grid-column: 1 / -1; padding: 15px; font-size: 14px; }
+
+  .sub-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .sub-row .team-sub { margin: 0; }
+  .gear-btn { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; border: none; background: rgba(255,255,255,0.18); display: grid; place-items: center; cursor: pointer; touch-action: manipulation; }
+  .gear-btn svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .who-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .who-row .who-btn { width: calc((100% - (var(--cols, 3) - 1) * 8px) / var(--cols, 3)); min-width: 0; padding-left: 4px; padding-right: 4px; }
+  .who-btn .nm { font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+  .av.init, .pill-av.init, .entry-av.init, .op-av.init { display: inline-grid; place-items: center; background: #c8aede; color: #1f2a5c; font-weight: 800; }
+  .av.init { font-size: 24px; }
+  .pill-av.init { font-size: 11px; }
+  .entry-av.init { font-size: 12px; }
+  .op-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .op-photo { position: relative; width: 52px; height: 52px; flex-shrink: 0; cursor: pointer; }
+  .op-av { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid #c8aede; pointer-events: none; }
+  .op-av.init { font-size: 22px; }
+  .op-photo input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 100px; cursor: pointer; }
+  .op-name { flex: 1; min-width: 0; }
+  #settingsPanel { --tc: #1f2a5c; }
+
+  .who-row[data-cols="4"] .nm { font-size: 10.5px; }
+  .who-row[data-cols="4"] .av { width: 50px; height: 50px; }
+  .bar { flex-wrap: nowrap; }
+  .sync-chip { padding: 8px 10px; font-size: 12px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -462,13 +499,10 @@
   <div class="team-card">
     <div class="team-head">
       <h1 class="team-title">Segnalazioni Cucina</h1>
-      <span class="active-pill" id="activeWhoBadge"><img class="pill-av" alt=""><span id="activeWhoName">Giuseppe</span></span>
+      <span class="active-pill" id="activeWhoBadge"><span id="pillAv"></span><span id="activeWhoName"></span></span>
     </div>
-    <p class="team-sub">Tocca un nome per cambiare operatore</p>
+    <div class="sub-row"><p class="team-sub">Tocca un nome per cambiare operatore</p><button type="button" class="gear-btn" id="btnSettings" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     <div class="who-row" id="whoRow">
-      <button type="button" class="who-btn active" data-who="Giuseppe"><img class="av" data-av="Giuseppe" alt=""><span>Giuseppe</span></button>
-      <button type="button" class="who-btn" data-who="Gioia"><img class="av" data-av="Gioia" alt=""><span>Gioia</span></button>
-      <button type="button" class="who-btn" data-who="Massimiliano"><img class="av" data-av="Massimiliano" alt=""><span>Massimiliano</span></button>
     </div>
   </div>
 
@@ -478,13 +512,14 @@
       <label for="workDate">Data:</label>
       <input type="date" id="workDate">
     </div>
+    <button type="button" class="sync-chip" id="btnSync" data-state="off"><span class="dot"></span><span id="syncLabel">Solo locale</span></button>
   </div>
 
   <div class="sec-label">Tap-Tap-Tap Segnalazioni</div>
 
   <div class="grid">
     <button type="button" class="tap-btn primary" id="btnOpenDish"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 1.5-3 4-3 7 0 2 1 3 3 3v8"/></svg></span><span class="tap-txt"><span class="tap-title">Vassoio / Piatto / Prodotto</span>
-      <span class="tap-desc">Primo, secondo, colazione, mancanti, varianti, letto 4301–4348 &amp; foto</span></span>
+      <span class="tap-desc">Primo, secondo, colazione, mancanti, varianti, camera &amp; foto</span></span>
     </button>
 
     <button type="button" class="tap-btn warn" id="btnOpenCart"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/></svg></span><span class="tap-txt"><span class="tap-title">Carrello</span>
@@ -500,12 +535,56 @@
     </button>
   </div>
 
+  <!-- Pannello Impostazioni -->
+  <div class="panel" id="settingsPanel">
+    <div class="panel-head">
+      <h2 class="panel-title">Impostazioni</h2>
+      <button type="button" class="close-x" data-close="settingsPanel">Chiudi</button>
+    </div>
+
+    <div class="sec-h">Torre, piano e camere</div>
+    <div class="row-2" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div><label class="lbl" for="cfgTower">Torre</label><select id="cfgTower"></select></div>
+      <div><label class="lbl" for="cfgFloor">Piano</label><select id="cfgFloor"></select></div>
+      <div><label class="lbl" for="cfgLast">Camere fino a</label><input type="number" id="cfgLast" min="2" max="99" inputmode="numeric"></div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin:0 0 6px;">Il numero camera è torre + piano + numero: 4301 = torre 4, piano 3, camera 01. “Camere fino a 48” arriva a 4348.</p>
+
+    <div class="sec-h">Reparti per la scopertura</div>
+    <textarea id="cfgWards" rows="4" placeholder="Uno per riga, es. P1 Chirurgia" style="margin-bottom:10px;"></textarea>
+    <button type="button" class="save-entry-btn" id="btnCfgSave">Salva impostazioni</button>
+
+    <div class="sec-h">Operatori</div>
+    <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">Tocca la foto per cambiarla. Puoi aggiungerne quanti vuoi.</p>
+    <div id="opList"></div>
+    <button type="button" class="act-btn btn-sub" id="btnOpAdd" style="width:100%; margin-top:8px;">+ Aggiungi operatore</button>
+  </div>
+
+  <!-- Pannello Sincronizzazione -->
+  <div class="panel" id="syncPanel">
+    <div class="panel-head">
+      <h2 class="panel-title">Sincronizzazione colleghi</h2>
+      <button type="button" class="close-x" data-close="syncPanel">Chiudi</button>
+    </div>
+    <p id="syncInfo" style="font-size:13px; margin:0 0 10px;"></p>
+    <label class="lbl" for="syncCode">Codice reparto (uguale su tutti i telefoni)</label>
+    <input type="text" id="syncCode" placeholder="Es. torre34" autocapitalize="none" autocomplete="off" style="margin-bottom:10px;">
+    <button type="button" class="save-entry-btn" id="btnSyncSave">Attiva</button>
+  </div>
+
   <!-- Pannello Carrello (con temperatura) -->
   <div class="panel" id="cartPanel">
     <div class="panel-head">
       <h2 class="panel-title">Segnalazione Carrello</h2>
       <button type="button" class="close-x" data-close="cartPanel">Chiudi</button>
     </div>
+    <div class="sec-h meal-h">Fascia pasto <small>(scegli tu)</small></div>
+    <div class="meals">
+      <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
+      <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
+      <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
+    </div>
+
 
     <div class="sec-h">Problematiche carrello <small>(anche più di una)</small></div>
     <div class="chips" id="cartChips">
@@ -551,6 +630,13 @@
       <h2 class="panel-title">Altro / Nota libera</h2>
       <button type="button" class="close-x" data-close="notePanel">Chiudi</button>
     </div>
+    <div class="sec-h meal-h">Fascia pasto <small>(scegli tu)</small></div>
+    <div class="meals">
+      <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
+      <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
+      <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
+    </div>
+
     <label class="lbl" for="freeNoteText">Scrivi la nota per il reparto/cucina</label>
     <textarea id="freeNoteText" rows="3" placeholder="Scrivi qui..." style="margin-bottom:10px;"></textarea>
     <button type="button" class="save-entry-btn" id="btnSaveNote">Salva Nota</button>
@@ -562,12 +648,15 @@
       <h2 class="panel-title">Scopertura 2 su 3 piani</h2>
       <button type="button" class="close-x" data-close="towerPanel">Chiudi</button>
     </div>
-    <div class="sec-h">Quale piano è scoperto?</div>
-    <div class="floor-grid">
-      <button type="button" class="floor-btn" data-floor="P1 Chirurgia"><b>P1</b><span>Chirurgia</span></button>
-      <button type="button" class="floor-btn" data-floor="P2 Urologia"><b>P2</b><span>Urologia</span></button>
-      <button type="button" class="floor-btn" data-floor="P3 Gastro/Pneumo"><b>P3</b><span>Gastro/Pneumo</span></button>
+    <div class="sec-h meal-h">Fascia pasto <small>(scegli tu)</small></div>
+    <div class="meals">
+      <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
+      <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
+      <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
     </div>
+
+    <div class="sec-h">Quale piano è scoperto?</div>
+    <div class="floor-grid" id="floorGrid"></div>
   </div>
 
   <!-- Scheda Vassoio / Piatto / Prodotto -->
@@ -578,7 +667,7 @@
     </div>
 
     <label class="lbl">Fascia pasto</label>
-    <div class="meals" id="mealRow" style="margin-bottom:12px;">
+    <div class="meals" style="margin-bottom:12px;">
       <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
       <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
       <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
@@ -598,17 +687,11 @@
       <button type="button" class="chip" data-val="Fette normali ≠ Integrali/Senza sale">Fette normali ≠ Integrali/Senza sale</button>
     </div>
 
-    <div class="row-2">
-      <div>
-        <label class="lbl" for="bedSelect">N° Letto (4301–4348)</label>
-        <select id="bedSelect">
-          <option value="">— Seleziona letto —</option>
-        </select>
-      </div>
-      <div>
-        <label class="lbl" for="patientName">Nome Paziente</label>
-        <input type="text" id="patientName" placeholder="Es. Cognome o Nome">
-      </div>
+    <div style="margin-bottom:10px;">
+      <label class="lbl" for="bedSelect" id="bedLabel">Camera</label>
+      <select id="bedSelect">
+        <option value="">— Seleziona camera —</option>
+      </select>
     </div>
 
     <div class="row-2" style="grid-template-columns: 1fr 1fr;">
@@ -642,31 +725,15 @@
     </div>
 
     <div class="actions">
-      <button type="button" class="act-btn btn-wa" id="btnRelay">Invia a gruppo WA</button>
-      <button type="button" class="act-btn btn-rep" id="btnReport">Report Responsabile</button>
-      <button type="button" class="act-btn btn-sub" id="btnImportToggle">Importa da Collega</button>
-      <button type="button" class="act-btn btn-rst" id="btnClearDate">Azzera Data</button>
-    </div>
-
-    <div class="out-box" id="outBox">
-      <label class="lbl" id="outLabel" style="margin-top:8px;">Testo pronto da copiare</label>
-      <textarea id="outText" readonly></textarea>
-      <div style="display:flex; gap:8px; margin-top:6px;">
-        <button type="button" class="act-btn btn-rep" style="flex:1;" id="btnCopyOut">Copia negli appunti</button>
-        <button type="button" class="act-btn btn-sub" id="btnDownloadTxt">Scarica .txt</button>
-      </div>
-    </div>
-
-    <div class="staff-import out-box" id="importBox">
-      <label class="lbl">Incolla qui il messaggio WhatsApp ricevuto da Giuseppe, Gioia o Massimiliano</label>
-      <textarea id="importText" placeholder="Incolla qui tutto il messaggio ricevuto"></textarea>
-      <button type="button" class="act-btn btn-wa" style="width:100%; margin-top:6px;" id="btnImportDo">Unisci Segnalazioni Collega</button>
+      <button type="button" class="act-btn btn-rep" id="btnReport">Invia a responsabile (PDF)</button>
+      <button type="button" class="act-btn btn-rst" id="btnClearDate" style="grid-column: 1 / -1;">Azzera Data</button>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
+<script src="config.js"></script>
 <script>
 (function() {
   const STORAGE_KEY = 'cucina_staffetta_v1';
@@ -692,13 +759,186 @@
     }
   };
 
-  let currentWho = 'Giuseppe';
+  // ===== Operatori e impostazioni (modificabili da chi usa l'app) =====
+  const OPS_KEY = 'cucina_ops_v1';
+  const CFG_KEY = 'cucina_cfg_v1';
+  const DEF_OPS = [
+    { id: 'op-giuseppe', name: 'Giuseppe', photo: '', def: 'Giuseppe' },
+    { id: 'op-gioia', name: 'Gioia', photo: '', def: 'Gioia' },
+    { id: 'op-massimiliano', name: 'Massimiliano', photo: '', def: 'Massimiliano' }
+  ];
+  const DEF_CFG = { tower: 4, floor: 3, last: 48, wards: ['P1 Chirurgia', 'P2 Urologia', 'P3 Gastro/Pneumo'] };
+  function loadJson(k, fb) {
+    try { const v = JSON.parse(store.get(k) || 'null'); return v || fb; } catch (e) { return fb; }
+  }
+  let ops = loadJson(OPS_KEY, null);
+  if (!Array.isArray(ops) || !ops.length) ops = DEF_OPS.map(o => Object.assign({}, o));
+  const cfg = Object.assign({}, DEF_CFG, loadJson(CFG_KEY, {}));
+  function saveOps() { store.set(OPS_KEY, JSON.stringify(ops)); }
+  function saveCfg() { store.set(CFG_KEY, JSON.stringify(cfg)); }
+
+  let currentWho = ops[0].name;
   const savedWho = store.get(WHO_KEY);
-  if (savedWho && ['Giuseppe', 'Gioia', 'Massimiliano'].includes(savedWho)) {
-    currentWho = savedWho;
+  if (savedWho && ops.some(o => o.name === savedWho)) currentWho = savedWho;
+
+  function opAvatar(o) { return (o && (o.photo || (o.def && AV[o.def]))) || ''; }
+  function avatarSrc(name) {
+    const o = ops.find(x => x.name === name);
+    return o ? opAvatar(o) : (AV[name] || '');
+  }
+  function initialOf(name) { return (String(name).trim()[0] || '?').toUpperCase(); }
+  function imgOrInitial(src, name, cls) {
+    return src ? '<img class="' + cls + '" src="' + src + '" alt="">'
+               : '<span class="' + cls + ' init">' + escapeHtml(initialOf(name)) + '</span>';
+  }
+  function avatarImg(name, cls) { return imgOrInitial(avatarSrc(name), name, cls); }
+
+  function renderWho() {
+    const row = document.getElementById('whoRow');
+    row.style.setProperty('--cols', Math.min(ops.length, 4));
+    row.setAttribute('data-cols', String(Math.min(ops.length, 4)));
+    row.innerHTML = ops.map(o =>
+      '<button type="button" class="who-btn' + (o.name === currentWho ? ' active' : '') + '" data-who="' + escapeHtml(o.name) + '">' +
+      imgOrInitial(opAvatar(o), o.name, 'av') + '<span class="nm">' + escapeHtml(o.name) + '</span></button>'
+    ).join('');
+    applyWhoUI();
   }
 
-  let currentMeal = 'Colazione';
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function renderRooms() {
+    const sel = document.getElementById('bedSelect');
+    const keep = sel.value;
+    const base = String(cfg.tower) + String(cfg.floor);
+    let html = '<option value="">— Seleziona camera —</option>';
+    let first = '', lastLabel = '';
+    for (let n = 1; n <= cfg.last; n += 2) {
+      const v = (n + 1 <= cfg.last) ? (base + pad2(n) + '/' + base + pad2(n + 1)) : (base + pad2(n));
+      if (!first) first = v;
+      lastLabel = v;
+      html += '<option value="' + v + '">Camera ' + v + '</option>';
+    }
+    sel.innerHTML = html;
+    sel.value = Array.from(sel.options).some(o => o.value === keep) ? keep : '';
+    document.getElementById('bedLabel').textContent = 'Camera (' + first + ' – ' + lastLabel + ')';
+  }
+
+  function renderWards() {
+    document.getElementById('floorGrid').innerHTML = cfg.wards.map((w, i) => {
+      const m = w.match(/^(\S+)\s+(.+)$/);
+      const badge = m ? m[1] : 'P' + (i + 1);
+      const name = m ? m[2] : w;
+      return '<button type="button" class="floor-btn" data-floor="' + escapeHtml(w) + '"><b>' + escapeHtml(badge.slice(0, 3)) + '</b><span>' + escapeHtml(name) + '</span></button>';
+    }).join('');
+  }
+
+  function renderOpList() {
+    document.getElementById('opList').innerHTML = ops.map(o =>
+      '<div class="op-row">' +
+        '<label class="op-photo">' + imgOrInitial(opAvatar(o), o.name, 'op-av') +
+        '<input type="file" accept="image/*" data-op-photo="' + escapeHtml(o.id) + '"></label>' +
+        '<input type="text" class="op-name" maxlength="14" value="' + escapeHtml(o.name) + '" data-op-name="' + escapeHtml(o.id) + '" placeholder="Nome">' +
+        '<button type="button" class="del-btn" data-op-del="' + escapeHtml(o.id) + '">Elimina</button>' +
+      '</div>'
+    ).join('');
+  }
+
+  function openSettings() {
+    showOnlyPanel('settingsPanel');
+    const t = document.getElementById('cfgTower'), f = document.getElementById('cfgFloor');
+    t.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => '<option value="' + n + '">Torre ' + n + '</option>').join('');
+    f.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<option value="' + n + '">Piano ' + n + '</option>').join('');
+    t.value = String(cfg.tower);
+    f.value = String(cfg.floor);
+    document.getElementById('cfgLast').value = cfg.last;
+    document.getElementById('cfgWards').value = cfg.wards.join('\n');
+    renderOpList();
+  }
+
+  function saveSettings() {
+    cfg.tower = parseInt(document.getElementById('cfgTower').value, 10) || 4;
+    cfg.floor = parseInt(document.getElementById('cfgFloor').value, 10);
+    if (isNaN(cfg.floor)) cfg.floor = 0;
+    cfg.last = Math.max(2, Math.min(99, parseInt(document.getElementById('cfgLast').value, 10) || 48));
+    const w = document.getElementById('cfgWards').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 8);
+    cfg.wards = w.length ? w : DEF_CFG.wards.slice();
+    saveCfg();
+    renderRooms();
+    renderWards();
+    document.getElementById('settingsPanel').classList.remove('open');
+    showToast('Impostazioni salvate: camere ' + cfg.tower + cfg.floor + '01…');
+  }
+
+  function squarePhoto(file, cb) {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const S = 128, side = Math.min(img.width, img.height);
+        const sx = (img.width - side) / 2, sy = (img.height - side) * 0.3;
+        const c = document.createElement('canvas');
+        c.width = S; c.height = S;
+        c.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, S, S);
+        cb(c.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  const opListEl = document.getElementById('opList');
+  opListEl.addEventListener('input', (e) => {
+    const id = e.target.getAttribute('data-op-name');
+    if (!id) return;
+    const o = ops.find(x => x.id === id);
+    const v = e.target.value.trim();
+    if (!o || !v) return;
+    const old = o.name;
+    o.name = v;
+    if (currentWho === old) { currentWho = v; store.set(WHO_KEY, currentWho); }
+    saveOps();
+    renderWho();
+  });
+  opListEl.addEventListener('change', (e) => {
+    const nameId = e.target.getAttribute('data-op-name');
+    if (nameId) {
+      const o = ops.find(x => x.id === nameId);
+      if (o && !e.target.value.trim()) e.target.value = o.name;
+      return;
+    }
+    const photoId = e.target.getAttribute('data-op-photo');
+    const file = e.target.files && e.target.files[0];
+    if (!photoId || !file) return;
+    squarePhoto(file, (data) => {
+      const o = ops.find(x => x.id === photoId);
+      if (!o) return;
+      o.photo = data;
+      saveOps();
+      renderOpList();
+      renderWho();
+      showToast('Foto aggiornata');
+    });
+  });
+
+  function addOperator() {
+    ops.push({ id: 'op-' + Date.now().toString(36), name: 'Operatore ' + (ops.length + 1), photo: '' });
+    saveOps();
+    renderOpList();
+    renderWho();
+    const inputs = opListEl.querySelectorAll('.op-name');
+    const last = inputs[inputs.length - 1];
+    if (last) { last.focus(); last.select(); }
+  }
+  function deleteOperator(id) {
+    if (ops.length <= 1) { showToast('Serve almeno un operatore'); return; }
+    const o = ops.find(x => x.id === id);
+    ops = ops.filter(x => x.id !== id);
+    if (o && currentWho === o.name) { currentWho = ops[0].name; store.set(WHO_KEY, currentWho); }
+    saveOps();
+    renderOpList();
+    renderWho();
+  }
+
+  let currentMeal = '';
   let currentPhotoData = '';
 
   function showToast(msg) {
@@ -716,8 +956,8 @@
     });
     const nm = document.getElementById('activeWhoName');
     if (nm) nm.textContent = currentWho;
-    const pimg = document.querySelector('#activeWhoBadge .pill-av');
-    if (pimg) pimg.src = AV[currentWho] || '';
+    const pav = document.getElementById('pillAv');
+    if (pav) pav.innerHTML = avatarImg(currentWho, 'pill-av');
   }
 
   function setWho(name) {
@@ -729,9 +969,19 @@
 
   function setMeal(meal) {
     currentMeal = meal;
-    document.querySelectorAll('#mealRow .meal-btn').forEach(b => {
+    document.querySelectorAll('.meal-btn').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-meal') === meal);
     });
+  }
+
+  function ensureMeal() {
+    if (currentMeal) return true;
+    showToast('Scegli prima Colazione, Pranzo o Cena');
+    document.querySelectorAll('.meals').forEach(r => {
+      r.classList.add('need');
+      setTimeout(() => r.classList.remove('need'), 2000);
+    });
+    return false;
   }
 
   function detectMealByHour() {
@@ -741,14 +991,6 @@
     return 'Cena';
   }
 
-  // Popola letti 4301 - 4348
-  const bedSelect = document.getElementById('bedSelect');
-  for (let b = 4301; b <= 4348; b++) {
-    const opt = document.createElement('option');
-    opt.value = String(b);
-    opt.textContent = 'Letto ' + b;
-    bedSelect.appendChild(opt);
-  }
 
   // Data odierna e pasto automatico
   const dateInput = document.getElementById('workDate');
@@ -757,9 +999,10 @@
   const mm = String(nowObj.getMonth() + 1).padStart(2, '0');
   const dd = String(nowObj.getDate()).padStart(2, '0');
   dateInput.value = `${yyyy}-${mm}-${dd}`;
-  setMeal(detectMealByHour());
-  document.querySelectorAll('img[data-av]').forEach(i => { i.src = AV[i.getAttribute('data-av')] || ''; });
-  applyWhoUI();
+  setMeal('');
+  renderWho();
+  renderRooms();
+  renderWards();
 
   // Event delegation sul document
   document.addEventListener('click', function(ev) {
@@ -772,7 +1015,7 @@
       return;
     }
 
-    if (target.matches('#mealRow .meal-btn')) {
+    if (target.matches('.meal-btn')) {
       const meal = target.getAttribute('data-meal');
       if (meal) setMeal(meal);
       return;
@@ -794,6 +1037,7 @@
     if (target.id === 'btnOpenCart') { showOnlyPanel('cartPanel'); return; }
     if (target.id === 'btnQuickTower') { showOnlyPanel('towerPanel'); return; }
     if (target.hasAttribute('data-floor')) {
+      if (!ensureMeal()) return;
       const fl = target.getAttribute('data-floor');
       quickLog('Scopertura: piano scoperto ' + fl, 'Copertura di 3 piani effettuata in 2 operatori. Piano scoperto: ' + fl + '.');
       const tp = document.getElementById('towerPanel');
@@ -804,13 +1048,14 @@
     if (target.id === 'btnSaveNote') { saveFreeNote(); return; }
     if (target.id === 'btnSaveCart') { saveCartEntry(); return; }
     if (target.id === 'btnSaveDish') { saveDishEntry(); return; }
-    if (target.id === 'btnRelay') { buildGroupRelay(); return; }
-    if (target.id === 'btnReport') { buildOfficialReport(); return; }
-    if (target.id === 'btnImportToggle') { toggleImportBox(); return; }
+    if (target.id === 'btnReport') { sendReportPdf(); return; }
+    if (target.id === 'btnSync') { openSyncPanel(); return; }
+    if (target.id === 'btnSettings') { openSettings(); return; }
+    if (target.id === 'btnCfgSave') { saveSettings(); return; }
+    if (target.id === 'btnOpAdd') { addOperator(); return; }
+    if (target.hasAttribute('data-op-del')) { deleteOperator(target.getAttribute('data-op-del')); return; }
+    if (target.id === 'btnSyncSave') { saveSyncCode(); return; }
     if (target.id === 'btnClearDate') { clearDateEntries(); return; }
-    if (target.id === 'btnCopyOut') { copyOutText(); return; }
-    if (target.id === 'btnDownloadTxt') { downloadReportTxt(); return; }
-    if (target.id === 'btnImportDo') { importRelayData(); return; }
 
     if (target.hasAttribute('data-del-id')) {
       deleteEntry(target.getAttribute('data-del-id'));
@@ -818,7 +1063,7 @@
     }
   });
 
-  dateInput.addEventListener('change', renderEntries);
+  dateInput.addEventListener('change', () => { renderEntries(); openStream(); });
 
   // Foto bigliettino
   document.getElementById('ticketPhoto').addEventListener('change', (e) => {
@@ -861,7 +1106,7 @@
   }
 
   function nowTime() {
-    return new Date().toTimeString().slice(0, 5);
+    return '';
   }
 
   function makeId() {
@@ -869,11 +1114,14 @@
   }
 
   function addEntry(item) {
+    item.ts = Date.now();
+    item.synced = false;
     const all = loadAll();
     all.push(item);
     saveAll(all);
     renderEntries();
     showToast('Registrato (' + item.who + ')');
+    if (syncOn()) pushEntry(item);
   }
 
   function quickLog(title, detail) {
@@ -895,6 +1143,7 @@
   }
 
   function saveFreeNote() {
+    if (!ensureMeal()) return;
     const ta = document.getElementById('freeNoteText');
     const txt = ta ? ta.value : '';
     if (!txt || !txt.trim()) { showToast('Scrivi prima la nota'); return; }
@@ -918,7 +1167,7 @@
   }
 
   function showOnlyPanel(panelId) {
-    ['cartPanel', 'dishPanel', 'notePanel', 'towerPanel'].forEach(id => {
+    ['cartPanel', 'dishPanel', 'notePanel', 'towerPanel', 'syncPanel', 'settingsPanel'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       if (id === panelId) {
@@ -931,6 +1180,7 @@
   }
 
   function saveCartEntry() {
+    if (!ensureMeal()) return;
     const sel = Array.from(document.querySelectorAll('#cartChips .chip.sel')).map(c => c.getAttribute('data-val'));
     const tsel = Array.from(document.querySelectorAll('#tempChips .chip.sel')).map(c => c.getAttribute('data-val'));
     const ril = document.getElementById('tempRilevata').value.trim();
@@ -976,13 +1226,13 @@
   }
 
   function saveDishEntry() {
+    if (!ensureMeal()) return;
     const selectedChips = Array.from(document.querySelectorAll('#typeChips .chip.sel')).map(c => c.getAttribute('data-val'));
     const bed = document.getElementById('bedSelect').value;
-    const patient = document.getElementById('patientName').value.trim();
     const arrivedX = document.getElementById('arrivedX').value.trim();
     const expectedY = document.getElementById('expectedY').value.trim();
 
-    if (!selectedChips.length && !bed && !patient && !arrivedX && !expectedY && !currentPhotoData) {
+    if (!selectedChips.length && !bed && !arrivedX && !expectedY && !currentPhotoData) {
       showToast('Seleziona almeno un dato o un tap');
       return;
     }
@@ -995,7 +1245,7 @@
       who: currentWho,
       category: selectedChips.length ? selectedChips.join(' + ') : 'Anomalia vassoio/piatto',
       bed,
-      patient,
+      patient: '',
       arrivedX,
       expectedY,
       note: '',
@@ -1005,7 +1255,6 @@
 
     document.querySelectorAll('#typeChips .chip').forEach(c => c.classList.remove('sel'));
     document.getElementById('bedSelect').value = '';
-    document.getElementById('patientName').value = '';
     document.getElementById('arrivedX').value = '';
     document.getElementById('expectedY').value = '';
     document.getElementById('ticketPhoto').value = '';
@@ -1018,8 +1267,7 @@
 
   function formatEntryText(e) {
     let parts = [e.category];
-    if (e.bed) parts.push('Letto ' + e.bed);
-    if (e.patient) parts.push('Paz. ' + e.patient);
+    if (e.bed) parts.push('Camera ' + e.bed);
     if (e.arrivedX || e.expectedY) {
       parts.push('Arrivato: "' + (e.arrivedX || '—') + '" al posto di "' + (e.expectedY || '—') + '"');
     }
@@ -1030,7 +1278,7 @@
 
   function renderEntries() {
     const d = dateInput.value;
-    const items = loadAll().filter(x => x.date === d);
+    const items = loadAll().filter(x => x.date === d).sort((a, b) => (a.ts || 0) - (b.ts || 0));
     const listEl = document.getElementById('entriesList');
     document.getElementById('countBadge').textContent = items.length + (items.length === 1 ? ' voce' : ' voci');
 
@@ -1044,7 +1292,7 @@
         <div class="entry-main">
           <div><strong>${escapeHtml(e.category)}</strong></div>
           <div>${escapeHtml(formatEntryText(e).replace(e.category, '').replace(/^\s*\|\s*/, ''))}</div>
-          <div class="entry-meta">${e.time} • ${e.meal} • ${AV[e.who] ? `<img class="entry-av" src="${AV[e.who]}" alt="">` : ''}<strong>${escapeHtml(e.who)}</strong></div>
+          <div class="entry-meta">${e.meal} • ${avatarImg(e.who, 'entry-av')}<strong>${escapeHtml(e.who)}</strong></div>
           ${e.photo ? `<img class="entry-thumb" src="${e.photo}" alt="Bigliettino">` : ''}
         </div>
         <button type="button" class="del-btn" data-del-id="${escapeHtml(e.id)}">Elimina</button>
@@ -1053,9 +1301,11 @@
   }
 
   function deleteEntry(id) {
-    const all = loadAll().filter(x => x.id !== id);
-    saveAll(all);
+    const all = loadAll();
+    const gone = all.find(x => x.id === id);
+    saveAll(all.filter(x => x.id !== id));
     renderEntries();
+    if (gone && syncOn()) removeRemote(gone.date, gone.id);
   }
 
   function clearDateEntries() {
@@ -1072,177 +1322,298 @@
     const all = loadAll().filter(x => x.date !== d);
     saveAll(all);
     renderEntries();
+    if (syncOn()) removeRemote(d, '');
     showToast('Data azzerata');
   }
 
   function resetClearBtn() {
     const btn = document.getElementById('btnClearDate');
     btn.classList.remove('confirm');
-    btn.textContent = 'Azzera Data';
+    btn.textContent = syncOn() ? 'Azzera data (per tutti)' : 'Azzera Data';
   }
 
-  function buildGroupRelay() {
-    const d = dateInput.value;
-    const items = loadAll().filter(x => x.date === d);
-    if (!items.length) {
-      showToast('Nessuna voce da inviare nel gruppo');
-      return;
+  // ===== PDF scritto a mano (nessuna libreria, funziona offline) =====
+  const HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+  const WIN = { '—': 0x97, '–': 0x96, '•': 0x95, '’': 0x92, '‘': 0x91, '“': 0x93, '”': 0x94, '…': 0x85, '€': 0x80 };
+
+  function toWin(str) {
+    let o = '';
+    for (const ch of String(str)) {
+      const c = ch.codePointAt(0);
+      if (WIN[ch] !== undefined) o += String.fromCharCode(WIN[ch]);
+      else if (c >= 32 && c <= 255) o += ch;
+      else o += '?';
     }
-
-    const readable = items.map(e =>
-      `• [${e.meal} ${e.time}] (${e.who}) ${formatEntryText(e)}`
-    ).join('\n');
-
-    const msg = `Aggiornamento Cucina — ${d} (${currentWho})\n` + readable;
-
-    openOutBox('Messaggio per il gruppo WhatsApp (se non si apre, copialo e incollalo)', msg);
-    try { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); } catch (e) {}
+    return o;
   }
-
-  function buildOfficialReport() {
-    const d = dateInput.value;
-    const items = loadAll().filter(x => x.date === d);
-    if (!items.length) {
-      showToast('Nessuna voce per il report');
-      return;
-    }
-
-    const mealsOrder = ['Colazione', 'Pranzo', 'Cena'];
-    let lines = [
-      `FOGLIO SEGNALAZIONE ANOMALIE SERVIZIO MENSA / CUCINA`,
-      `Data: ${d}`,
-      `Totale anomalie rilevate: ${items.length}`,
-      `----------------------------------------`
-    ];
-
-    mealsOrder.forEach(m => {
-      const group = items.filter(x => x.meal === m);
-      if (!group.length) return;
-      lines.push(`
-FASCIA: ${m.toUpperCase()}`);
-      group.forEach(e => {
-        let detail = e.category;
-        if (e.bed) detail += ` | Letto ${e.bed}`;
-        if (e.patient) detail += ` | Paziente: ${e.patient}`;
-        if (e.arrivedX || e.expectedY) {
-          detail += ` | Arrivato: ${e.arrivedX || 'non indicato'} — Previsto: ${e.expectedY || 'non indicato'}`;
-        }
-        if (e.note) detail += ` | ${e.note}`;
-        if (e.hasPhoto) detail += ` (riscontro bigliettino fotografato)`;
-        lines.push(`- Ore ${e.time}: ${detail}`);
-      });
-    });
-
-    openOutBox('Foglio Ufficiale per Responsabile (senza riferimenti interni)', lines.join('\n'));
+  function pe(str) { return toWin(str).replace(/([\\()])/g, '\\$1'); }
+  function tw(str, size) {
+    let w = 0;
+    for (const ch of String(str)) { const c = ch.charCodeAt(0); w += (c >= 32 && c <= 126) ? HW[c - 32] : 556; }
+    return w * size / 1000;
   }
-
-  function openOutBox(label, text) {
-    document.getElementById('importBox').classList.remove('open');
-    document.getElementById('outLabel').textContent = label;
-    document.getElementById('outText').value = text;
-    document.getElementById('outBox').classList.add('open');
-  }
-
-  function toggleImportBox() {
-    document.getElementById('outBox').classList.remove('open');
-    document.getElementById('importBox').classList.toggle('open');
-  }
-
-  function importRelayData() {
-    const raw = document.getElementById('importText').value;
-    if (!raw.trim()) {
-      showToast('Incolla prima il messaggio ricevuto');
-      return;
-    }
-    try {
-      const all = loadAll();
-      const keyOf = (e) => [e.date, e.time, e.who, formatEntryText(e)].join('|');
-      const existing = new Set(all.map(keyOf));
-      let added = 0;
-
-      const old = raw.match(/---STAFFETTA_START---\s*([\s\S]*?)\s*---STAFFETTA_END---/);
-      if (old) {
-        // vecchio formato con codice (compatibilita')
-        const incoming = JSON.parse(decodeURIComponent(escape(atob(old[1].trim()))));
-        if (!Array.isArray(incoming)) throw new Error('Formato non valido');
-        const ids = new Set(all.map(x => x.id));
-        incoming.forEach(item => {
-          if (item && item.id && !ids.has(item.id)) {
-            all.push({ ...item, photo: item.photo || '' });
-            ids.add(item.id);
-            added++;
-          }
-        });
-      } else {
-        // formato leggibile: "• [Cena 22:40] (Giuseppe) Carrello: ..."
-        const dm = raw.match(/(\d{4}-\d{2}-\d{2})/);
-        const day = dm ? dm[1] : dateInput.value;
-        const re = /\[(Colazione|Pranzo|Cena)\s+(\d{1,2}:\d{2})\]\s*\((Giuseppe|Gioia|Massimiliano)\)\s*(.+)/;
-        raw.split(/\r?\n/).forEach(line => {
-          const m = line.match(re);
-          if (!m) return;
-          const parts = m[4].split(' | ');
-          const item = {
-            id: 'IMP-' + day + '-' + m[2] + '-' + m[3] + '-' + Math.random().toString(36).slice(2, 6),
-            date: day,
-            time: m[2].padStart(5, '0'),
-            meal: m[1],
-            who: m[3],
-            category: parts[0].trim(),
-            bed: '', patient: '', arrivedX: '', expectedY: '',
-            note: parts.slice(1).join(' | ').trim(),
-            hasPhoto: false,
-            photo: ''
-          };
-          const k = keyOf(item);
-          if (existing.has(k)) return;
-          existing.add(k);
-          all.push(item);
-          added++;
-        });
-        if (!added && !/\[(Colazione|Pranzo|Cena)\s/.test(raw)) throw new Error('Formato non valido');
+  function wrapText(str, size, maxW) {
+    const out = [];
+    let line = '';
+    String(str).split(/\s+/).filter(Boolean).forEach(w => {
+      let word = w;
+      while (tw(word, size) > maxW) {
+        let k = word.length;
+        while (k > 1 && tw(word.slice(0, k), size) > maxW) k--;
+        if (line) { out.push(line); line = ''; }
+        out.push(word.slice(0, k));
+        word = word.slice(k);
       }
-
-      saveAll(all);
-      renderEntries();
-      document.getElementById('importText').value = '';
-      document.getElementById('importBox').classList.remove('open');
-      showToast(added ? ('Unite ' + added + ' nuove segnalazioni') : 'Nessuna novità: già presenti');
-    } catch (e) {
-      showToast('Messaggio non riconosciuto');
-    }
+      const t = line ? line + ' ' + word : word;
+      if (tw(t, size) <= maxW) line = t; else { out.push(line); line = word; }
+    });
+    if (line) out.push(line);
+    return out.length ? out : [''];
+  }
+  function fmtDate(d) {
+    const p = String(d).split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : d;
+  }
+  function reportText(e) {
+    const parts = [e.category];
+    if (e.bed) parts.push('Camera ' + e.bed);
+    if (e.arrivedX || e.expectedY) parts.push('Arrivato: "' + (e.arrivedX || '—') + '" al posto di "' + (e.expectedY || '—') + '"');
+    if (e.note) parts.push(e.note);
+    return parts.join(' | ');
   }
 
-  function copyOutText() {
-    const ta = document.getElementById('outText');
-    ta.focus();
-    ta.select();
-    try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
-    try { document.execCommand('copy'); } catch (e) {}
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(ta.value).catch(() => {});
-    }
-    showToast('Copiato negli appunti');
+  function makePdf(date, items) {
+    const W = 595, H = 842, M = 40, SZ = 10, LH = 13, PAD = 5;
+    const cols = [
+      { x: M, w: 72, h: 'Fascia' },
+      { x: M + 72, w: 98, h: 'Segnalatore' },
+      { x: M + 170, w: W - 2 * M - 170, h: 'Segnalazione' }
+    ];
+    const pages = [];
+    let ops = [];
+    let y = 0;
+    const txt = (t, x, yy, size, bold, color) =>
+      ops.push((color || '0 g') + ' BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + x.toFixed(1) + ' ' + yy.toFixed(1) + ' Td (' + pe(t) + ') Tj ET');
+
+    const newPage = (first) => {
+      if (ops.length) pages.push(ops);
+      ops = [];
+      y = H - M;
+      if (first) {
+        ops.push('0.12 0.16 0.36 rg 0 ' + (H - 70) + ' ' + W + ' 70 re f');
+        txt('Segnalazioni Cucina', M, H - 44, 20, true, '1 g');
+        y = H - 70 - 24;
+        txt('Data: ' + fmtDate(date), M, y, 12, true);
+        y -= 18;
+        const who = Array.from(new Set(items.map(e => e.who))).join(', ');
+        wrapText('Segnalatori: ' + who, 11, W - 2 * M).forEach(l => { txt(l, M, y, 11, false); y -= 15; });
+        y -= 8;
+      }
+      ops.push('0.78 0.68 0.87 rg ' + M + ' ' + (y - 18) + ' ' + (W - 2 * M) + ' 18 re f');
+      cols.forEach(c => txt(c.h, c.x + PAD, y - 13, 10, true));
+      y -= 18;
+    };
+
+    newPage(true);
+    items.forEach((e, i) => {
+      const cells = [
+        wrapText(e.meal || '', SZ, cols[0].w - 2 * PAD),
+        wrapText(e.who, SZ, cols[1].w - 2 * PAD),
+        wrapText(reportText(e), SZ, cols[2].w - 2 * PAD)
+      ];
+      const n = Math.max.apply(null, cells.map(c => c.length));
+      const h = n * LH + 2 * PAD;
+      if (y - h < 50) newPage(false);
+      if (i % 2) ops.push('0.96 0.94 0.98 rg ' + M + ' ' + (y - h) + ' ' + (W - 2 * M) + ' ' + h + ' re f');
+      cells.forEach((lines, ci) => lines.forEach((l, k) => txt(l, cols[ci].x + PAD, y - PAD - SZ - k * LH + 2, SZ, false)));
+      ops.push('0.8 G 0.5 w ' + M + ' ' + (y - h) + ' m ' + (W - M) + ' ' + (y - h) + ' l S');
+      y -= h;
+    });
+    pages.push(ops);
+
+    const total = pages.length;
+    const objs = [null];
+    const kids = [];
+    objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+    objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+    objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+    pages.forEach((pg, i) => {
+      const footer = '0.4 g BT /F1 8 Tf ' + (W / 2 - 32) + ' 24 Td (' + pe('Pagina ' + (i + 1) + ' di ' + total) + ') Tj ET';
+      const content = pg.concat([footer]).join('\n');
+      const pid = 5 + i * 2, cid = 6 + i * 2;
+      kids.push(pid + ' 0 R');
+      objs[pid] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + cid + ' 0 R >>';
+      objs[cid] = '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream';
+    });
+    objs[2] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + total + ' >>';
+
+    let out = '%PDF-1.4\n';
+    const off = [];
+    for (let i = 1; i < objs.length; i++) { off[i] = out.length; out += i + ' 0 obj\n' + objs[i] + '\nendobj\n'; }
+    const xr = out.length;
+    out += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n';
+    for (let i = 1; i < objs.length; i++) out += String(off[i]).padStart(10, '0') + ' 00000 n \n';
+    out += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF';
+    const bytes = new Uint8Array(out.length);
+    for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+    return bytes;
   }
 
-  function downloadReportTxt() {
-    const text = document.getElementById('outText').value;
-    if (!text) return;
-    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  async function sendReportPdf() {
+    const d = dateInput.value;
+    const order = { Colazione: 0, Pranzo: 1, Cena: 2 };
+    const items = loadAll().filter(x => x.date === d)
+      .sort((a, b) => ((order[a.meal] ?? 9) - (order[b.meal] ?? 9)) || ((a.ts || 0) - (b.ts || 0)));
+    if (!items.length) { showToast('Nessuna segnalazione per questa data'); return; }
+    const name = 'segnalazioni-cucina-' + d + '.pdf';
+    const bytes = makePdf(d, items);
+    const file = new File([bytes], name, { type: 'application/pdf' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Segnalazioni Cucina ' + fmtDate(d) });
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+    const url = URL.createObjectURL(file);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'segnalazioni-cucina-' + dateInput.value + '.txt';
+    a.href = url;
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    showToast('PDF salvato nei download');
   }
+
+  // ===== Sincronizzazione in tempo reale tra telefoni (Firebase Realtime Database, via REST) =====
+  const SYNC_URL = ((window.CUCINA_SYNC && window.CUCINA_SYNC.url) || '').replace(/\/+$/, '');
+  const ROOM_KEY = 'cucina_sync_room_v1';
+  let es = null;
+  let esDate = '';
+
+  function roomCode() { return (store.get(ROOM_KEY) || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, ''); }
+  function syncOn() { return !!SYNC_URL && roomCode().length >= 4; }
+  function remotePath(date, id) {
+    return SYNC_URL + '/' + roomCode() + '/' + date + (id ? '/' + encodeURIComponent(id) : '') + '.json';
+  }
+  // nome paziente e foto restano solo su questo telefono
+  function toRemote(e) {
+    const r = Object.assign({}, e);
+    delete r.photo; delete r.patient; delete r.hasPhoto; delete r.synced;
+    return r;
+  }
+
+  function setSync(state) {
+    const chip = document.getElementById('btnSync');
+    const lab = document.getElementById('syncLabel');
+    const info = document.getElementById('syncInfo');
+    const map = {
+      none: ['Solo locale', 'off', 'La sincronizzazione tra colleghi non è ancora attiva: manca l’indirizzo del database nel file config.js.'],
+      nocode: ['Imposta codice', 'warn', 'Scrivi il codice reparto: uguale su tutti i telefoni dei colleghi.'],
+      on: ['Sincronizzato', 'ok', 'Le segnalazioni arrivano in tempo reale a tutti i telefoni con lo stesso codice.'],
+      offline: ['Senza rete', 'warn', 'Senza connessione: le segnalazioni restano sul telefono e partono appena torna la rete.'],
+      error: ['Errore sync', 'bad', 'Il database non risponde: controlla indirizzo e regole.']
+    };
+    const m = map[state] || map.none;
+    chip.setAttribute('data-state', m[1]);
+    lab.textContent = m[0];
+    if (info) info.textContent = m[2];
+  }
+
+  function openSyncPanel() {
+    showOnlyPanel('syncPanel');
+    document.getElementById('syncCode').value = store.get(ROOM_KEY) || '';
+  }
+  function saveSyncCode() {
+    const v = document.getElementById('syncCode').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    if (v.length < 4) { showToast('Il codice deve avere almeno 4 lettere o numeri'); return; }
+    store.set(ROOM_KEY, v);
+    document.getElementById('syncPanel').classList.remove('open');
+    resetClearBtn();
+    openStream();
+    showToast('Codice reparto salvato');
+  }
+
+  function markSynced(id) {
+    const all = loadAll();
+    const it = all.find(x => x.id === id);
+    if (it && !it.synced) { it.synced = true; saveAll(all); }
+  }
+  function pushEntry(e) {
+    fetch(remotePath(e.date, e.id), { method: 'PUT', body: JSON.stringify(toRemote(e)) })
+      .then(r => { if (r.ok) markSynced(e.id); })
+      .catch(() => {});
+  }
+  function pushPending() {
+    loadAll().filter(x => !x.synced).forEach(pushEntry);
+  }
+  function removeRemote(date, id) {
+    fetch(remotePath(date, id), { method: 'DELETE' }).catch(() => {});
+  }
+
+  function upsertRemote(all, id, val) {
+    const i = all.findIndex(x => x.id === id);
+    if (val === null || val === undefined) { if (i >= 0) all.splice(i, 1); return; }
+    if (typeof val !== 'object') return;
+    const e = Object.assign({}, val, { id: id });
+    if (i >= 0) {
+      const old = all[i];
+      all[i] = Object.assign({}, e, { patient: old.patient || '', photo: old.photo || '', hasPhoto: !!old.hasPhoto, synced: true });
+    } else {
+      all.push(Object.assign({}, e, { patient: '', photo: '', hasPhoto: false, synced: true }));
+    }
+  }
+
+  function onStream(ev) {
+    let msg;
+    try { msg = JSON.parse(ev.data); } catch (err) { return; }
+    if (!msg) return;
+    const all = loadAll();
+    if (msg.path === '/') {
+      const data = msg.data && typeof msg.data === 'object' ? msg.data : {};
+      if (ev.type === 'put') {
+        // istantanea completa: tolgo le voci gia' sincronizzate che non esistono piu' in remoto
+        for (let i = all.length - 1; i >= 0; i--) {
+          const x = all[i];
+          if (x.date === esDate && x.synced && !(x.id in data)) all.splice(i, 1);
+        }
+      }
+      Object.keys(data).forEach(id => upsertRemote(all, id, data[id]));
+    } else {
+      const id = decodeURIComponent(String(msg.path).replace(/^\//, '').split('/')[0]);
+      if (id) upsertRemote(all, id, msg.data);
+    }
+    saveAll(all);
+    renderEntries();
+  }
+
+  function openStream() {
+    if (es) { es.close(); es = null; }
+    if (!SYNC_URL) { setSync('none'); return; }
+    if (!roomCode()) { setSync('nocode'); return; }
+    if (typeof EventSource === 'undefined') { setSync('error'); return; }
+    esDate = dateInput.value;
+    es = new EventSource(remotePath(esDate));
+    es.addEventListener('open', () => { setSync('on'); pushPending(); });
+    es.addEventListener('put', onStream);
+    es.addEventListener('patch', onStream);
+    es.addEventListener('cancel', () => setSync('error'));
+    es.addEventListener('auth_revoked', () => setSync('error'));
+    es.onerror = () => setSync(navigator.onLine === false ? 'offline' : 'offline');
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) openStream(); });
+  window.addEventListener('online', () => openStream());
+  window.addEventListener('offline', () => { if (syncOn()) setSync('offline'); });
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
 
   renderEntries();
+  resetClearBtn();
+  openStream();
 })();
 </script>
 <script>
