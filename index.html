@@ -513,6 +513,9 @@
   .bd-pre svg { width: 15px; height: 15px; stroke: #6d4fc2; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
   .bed-display.editing .bd-pre { background: #c8aede; }
   .bed-display.editing .bd-d { opacity: 0.35; }
+
+  .photo-row { display: flex; gap: 10px; justify-content: center; }
+  .photo-row .photo-btn { padding: 12px 20px; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -779,7 +782,10 @@
     </div>
 
     <div class="photo-box">
-      <label class="photo-btn">Foto Bigliettino / Piatto<input type="file" id="ticketPhoto" accept="image/*"></label>
+      <div class="photo-row">
+        <label class="photo-btn">Scatta foto<input type="file" id="ticketPhoto" accept="image/*" capture="environment"></label>
+        <label class="photo-btn">Galleria<input type="file" id="ticketPhotoGallery" accept="image/*"></label>
+      </div>
       <div style="font-size:11px; color:var(--muted); margin-top:4px;">Scatta o allega la foto del bigliettino ordine paziente</div>
       <img id="photoPreview" class="photo-prev" alt="Anteprima bigliettino">
     </div>
@@ -1189,7 +1195,7 @@
   dateInput.addEventListener('change', () => { renderEntries(); openStream(); });
 
   // Foto bigliettino
-  document.getElementById('ticketPhoto').addEventListener('change', (e) => {
+  function handlePhoto(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -1211,7 +1217,8 @@
       img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
-  });
+  }
+  ['ticketPhoto', 'ticketPhotoGallery'].forEach(id => document.getElementById(id).addEventListener('change', handlePhoto));
 
   function loadAll() {
     try {
@@ -1383,6 +1390,7 @@
     document.getElementById('arrivedX').value = '';
     document.getElementById('expectedY').value = '';
     document.getElementById('ticketPhoto').value = '';
+    document.getElementById('ticketPhotoGallery').value = '';
     currentPhotoData = '';
     const prev = document.getElementById('photoPreview');
     prev.src = '';
