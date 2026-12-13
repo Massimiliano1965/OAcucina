@@ -507,6 +507,12 @@
   .np:active { background: #c8aede; transform: scale(0.97); }
   .np-fn { background: #e9edf7; font-size: 15px; }
   .np svg { width: 28px; height: 28px; stroke: #1f2a5c; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+  .bd-pre { display: inline-flex; align-items: center; gap: 4px; background: none; border: none; border-radius: 6px 6px 0 0; border-bottom: 4px solid #c8aede; padding: 0 4px; font-family: inherit; font-size: inherit; font-weight: 800; color: #1f2a5c; letter-spacing: 0; line-height: 1.1; cursor: pointer; touch-action: manipulation; }
+  .bd-pre span { pointer-events: none; }
+  .bd-pre svg { width: 15px; height: 15px; stroke: #6d4fc2; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .bed-display.editing .bd-pre { background: #c8aede; }
+  .bed-display.editing .bd-d { opacity: 0.35; }
 </style>
 </head>
 <body>
@@ -743,7 +749,7 @@
 
     <div style="margin-bottom:10px;">
       <label class="lbl">Letto</label>
-      <div class="bed-display" id="bedDisplay"><span class="bd-pre" id="bedPrefix">43</span><span class="bd-d" id="bd0">–</span><span class="bd-d" id="bd1">–</span></div>
+      <div class="bed-display" id="bedDisplay"><button type="button" class="bd-pre" id="bedPrefix"><span id="bpText">43</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button><span class="bd-d" id="bd0">–</span><span class="bd-d" id="bd1">–</span></div>
       <div class="bed-hint" id="bedHint"></div>
       <div class="numpad" id="bedPad">
         <button type="button" class="np" data-np="1">1</button>
@@ -873,6 +879,8 @@
 
   function pad2(n) { return String(n).padStart(2, '0'); }
   let bedDigits = '';
+  let editPrefix = false;
+  let prefixDigits = '';
   function bedPrefix() { return String(cfg.tower) + String(cfg.floor); }
   function bedValid() {
     if (bedDigits.length !== 2) return false;
@@ -880,13 +888,45 @@
     return n >= 1 && n <= cfg.last;
   }
   function renderBedPad() {
-    document.getElementById('bedPrefix').textContent = bedPrefix();
+    document.getElementById('bpText').textContent = editPrefix ? ((prefixDigits[0] || '–') + (prefixDigits[1] || '–')) : bedPrefix();
     document.getElementById('bd0').textContent = bedDigits[0] || '–';
     document.getElementById('bd1').textContent = bedDigits[1] || '–';
-    document.getElementById('bedDisplay').classList.toggle('bad', bedDigits.length === 2 && !bedValid());
-    document.getElementById('bedHint').textContent = 'Scrivi solo le ultime 2 cifre: da ' + bedPrefix() + '01 a ' + bedPrefix() + pad2(cfg.last);
+    const disp = document.getElementById('bedDisplay');
+    disp.classList.toggle('editing', editPrefix);
+    disp.classList.toggle('bad', !editPrefix && bedDigits.length === 2 && !bedValid());
+    document.getElementById('bedHint').textContent = editPrefix
+      ? 'Scrivi torre e piano (es. 43). La torre va da 1 a 7.'
+      : 'Tocca ' + bedPrefix() + ' per cambiare torre/piano. Scrivi le ultime 2 cifre (01–' + pad2(cfg.last) + ').';
+  }
+  function togglePrefixEdit() {
+    editPrefix = !editPrefix;
+    prefixDigits = '';
+    renderBedPad();
+  }
+  function onPrefixPad(k) {
+    if (k === 'clear') prefixDigits = '';
+    else if (k === 'back') prefixDigits = prefixDigits.slice(0, -1);
+    else if (prefixDigits.length < 2) prefixDigits += k;
+    else prefixDigits = k;
+    if (prefixDigits.length === 2) {
+      const t = parseInt(prefixDigits[0], 10);
+      if (t < 1 || t > 7) {
+        showToast('La torre va da 1 a 7');
+        prefixDigits = '';
+      } else {
+        cfg.tower = t;
+        cfg.floor = parseInt(prefixDigits[1], 10);
+        saveCfg();
+        editPrefix = false;
+        prefixDigits = '';
+        bedDigits = '';
+        showToast('Torre ' + cfg.tower + ', piano ' + cfg.floor);
+      }
+    }
+    renderBedPad();
   }
   function onPad(k) {
+    if (editPrefix) { onPrefixPad(k); return; }
     if (k === 'clear') bedDigits = '';
     else if (k === 'back') bedDigits = bedDigits.slice(0, -1);
     else if (bedDigits.length < 2) bedDigits += k;
@@ -894,6 +934,7 @@
     renderBedPad();
   }
   function getBed() {
+    if (editPrefix) { showToast('Finisci di scrivere torre e piano (2 cifre)'); return null; }
     if (!bedDigits) return '';
     if (!bedValid()) { showToast('Letto non valido: 2 cifre da 01 a ' + pad2(cfg.last)); return null; }
     return bedPrefix() + bedDigits;
@@ -1110,7 +1151,8 @@
       return;
     }
 
-    if (target.id === 'btnOpenDish') { showOnlyPanel('dishPanel'); return; }
+    if (target.id === 'btnOpenDish') { editPrefix = false; prefixDigits = ''; renderBedPad(); showOnlyPanel('dishPanel'); return; }
+    if (target.id === 'bedPrefix') { togglePrefixEdit(); return; }
     if (target.id === 'btnOpenCart') { showOnlyPanel('cartPanel'); return; }
     if (target.id === 'btnQuickTower') { showOnlyPanel('towerPanel'); return; }
     if (target.hasAttribute('data-floor')) {
