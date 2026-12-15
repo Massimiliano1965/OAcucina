@@ -1558,13 +1558,13 @@
     function sync() {
       const open = anyOpen();
       document.documentElement.classList.toggle('panel-open', open);
-      if (open && !pushed) { try { history.pushState({ cuc: 1 }, ''); pushed = true; } catch (e) {} }
+      if (open && !pushed) { if (ignore) return; try { history.pushState({ cuc: 1 }, ''); pushed = true; } catch (e) {} }
       else if (!open && pushed) { pushed = false; ignore = true; try { history.back(); } catch (e) {} }
     }
     const mo = new MutationObserver(sync);
     document.querySelectorAll('.panel').forEach(p => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
     window.addEventListener('popstate', () => {
-      if (ignore) { ignore = false; return; }
+      if (ignore) { ignore = false; sync(); return; }
       if (pushed) { pushed = false; document.querySelectorAll('.panel.open').forEach(p => p.classList.remove('open')); document.documentElement.classList.remove('panel-open'); }
     });
   })();
