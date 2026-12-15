@@ -1,7 +1,7 @@
 {
-  "name": "OA Cucina",
-  "short_name": "OA Cucina",
-  "description": "Segnalazioni cucina e vassoi per il reparto",
+  "name": "Tap Reparto",
+  "short_name": "Tap Reparto",
+  "description": "Segnalazioni, scorte e PDF in un tap",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

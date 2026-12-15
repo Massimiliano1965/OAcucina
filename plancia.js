@@ -10,7 +10,7 @@
   var POS = { right: '14px', top: '354px' };                                       // posizione del pulsante (px dal bordo)
   var APPS = [   // l'ordine qui è l'ordine nel foglio: TurnUp per prima (principale)
     { id: 'turnup',        nome: 'TurnUp',        sub: 'Turni di lavoro',              pkg: 'it.turnup.app',               apk: 'https://github.com/Massimiliano1965/TurnUp/releases/latest',    web: 'https://turnup.trovareparti.workers.dev/' },
-    { id: 'cucina',        nome: 'OAcucina',      sub: 'Segnalazioni cucina e vassoi', pkg: '',                            apk: '', web: 'https://massimiliano1965.github.io/OAcucina/' },
+    { id: 'cucina',        nome: 'Tap Reparto',    sub: 'Segnalazioni, scorte e PDF', pkg: '',                            apk: '', web: 'https://massimiliano1965.github.io/OAcucina/' },
     { id: 'mensa',         nome: 'Menù Mensa',    sub: 'Menu del pranzo',              pkg: 'it.menumensa.app',            apk: 'https://github.com/Massimiliano1965/menu-mensa/releases/latest', web: '' },
     { id: 'medtranslator', nome: 'MedTranslator', sub: 'Frasi per i pazienti',         pkg: 'it.previtali.medtranslator',  apk: 'https://github.com/Massimiliano1965/MedTranslator/releases/download/apk-di-prova/MedTranslator.apk', web: 'https://massimiliano1965.github.io/MedTranslator/' }
   ];

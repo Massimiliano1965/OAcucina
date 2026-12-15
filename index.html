@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>OA Cucina</title>
+<title>Tap Reparto</title>
 <style>
   :root {
     --bg: #f4f3f8;
@@ -786,6 +786,20 @@
   html[data-theme] .op-row { display: flex; align-items: center; gap: 6px; padding: 8px; }
   html[data-theme] .op-row .op-name { flex: 1 1 90px; min-width: 0; }
   html[data-theme] .op-row .op-code, html[data-theme] .op-row .del-btn { flex: 0 0 auto; padding: 8px 9px; font-size: 12px; white-space: nowrap; }
+
+  html[data-theme] .mtab svg { width: 20px; height: 20px; flex: 0 0 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  html[data-theme] .mtab { font-size: 13px; gap: 6px; }
+  html[data-theme] .sc-name, html[data-theme] .sc-name > span:first-child { color: var(--ink); }
+  html[data-theme] .sc-item { padding: 14px; border-left-width: 6px; margin-bottom: 12px; }
+  html[data-theme] .sc-item.st-ord { border-left-color: #E0364F; }
+  html[data-theme] .sc-item.st-suff { border-left-color: #F5A300; }
+  html[data-theme] .sc-item.st-buona { border-left-color: #34a847; }
+  html[data-theme] .sc-opts { gap: 8px; }
+  html[data-theme] .sc-opt { min-height: 38px; font-size: 12.5px; padding: 0 4px; border-radius: 12px; }
+  html[data-theme] .sc-opt.on { transform: none; box-shadow: none; }
+  html[data-theme] .sc-clr { background: var(--card2); color: var(--ink); border: 1.5px solid var(--border); }
+  html[data-theme] .iso-title svg { stroke: var(--ink); }
+  html[data-theme] .sc-state.none { background: var(--accent-soft); color: var(--accent); }
 </style>
 </head>
 <body>
@@ -794,7 +808,7 @@
   <!-- Operatore attivo -->
   <div class="team-card">
     <div class="team-head">
-      <h1 class="team-title">Segnalazioni Cucina</h1>
+      <h1 class="team-title">Tap Reparto</h1>
       <span class="active-pill" id="activeWhoBadge"><span id="pillAv"></span><span id="activeWhoName"></span></span>
     </div>
     <div class="sub-row"><p class="team-sub">Tocca un nome per cambiare operatore</p><button type="button" class="gear-btn" id="btnSettings" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
@@ -812,9 +826,9 @@
   </div>
 
   <div class="main-tabs">
-    <button type="button" class="mtab active" data-view="segn">Segnalazioni</button>
-    <button type="button" class="mtab" data-view="scorte">Scorte</button>
-    <button type="button" class="mtab" id="navInvia">Invia<span class="nav-n" id="navCount"></span></button>
+    <button type="button" class="mtab active" data-view="segn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a2 2 0 0 1 2 2v14H7V6a2 2 0 0 1 2-2z"/><path d="M10 9h4M10 13h4M10 17h2"/></svg>Segnalazioni</button>
+    <button type="button" class="mtab" data-view="scorte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7l8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>Scorte</button>
+    <button type="button" class="mtab" id="navInvia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg>Invia<span class="nav-n" id="navCount"></span></button>
   </div>
 
   <div id="viewSegn">
@@ -1121,7 +1135,6 @@
     </div>
 
     <div class="actions">
-      <button type="button" class="act-btn btn-rep" id="btnReport">Invia a responsabile (PDF)</button>
       <button type="button" class="act-btn btn-rst" id="btnClearDate" style="grid-column: 1 / -1;">Azzera Data</button>
     </div>
   </div>
@@ -1558,13 +1571,13 @@
     function sync() {
       const open = anyOpen();
       document.documentElement.classList.toggle('panel-open', open);
-      if (open && !pushed) { try { history.pushState({ cuc: 1 }, ''); pushed = true; } catch (e) {} }
+      if (open && !pushed) { if (ignore) return; try { history.pushState({ cuc: 1 }, ''); pushed = true; } catch (e) {} }
       else if (!open && pushed) { pushed = false; ignore = true; try { history.back(); } catch (e) {} }
     }
     const mo = new MutationObserver(sync);
     document.querySelectorAll('.panel').forEach(p => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
     window.addEventListener('popstate', () => {
-      if (ignore) { ignore = false; return; }
+      if (ignore) { ignore = false; sync(); return; }
       if (pushed) { pushed = false; document.querySelectorAll('.panel.open').forEach(p => p.classList.remove('open')); document.documentElement.classList.remove('panel-open'); }
     });
   })();
@@ -1690,7 +1703,6 @@
     if (target.id === 'btnSaveNote') { saveFreeNote(); return; }
     if (target.id === 'btnSaveCart') { saveCartEntry(); return; }
     if (target.id === 'btnSaveDish') { saveDishEntry(); return; }
-    if (target.id === 'btnReport') { openReportPanel(); return; }
     if (target.id === 'btnMakePdf') { sendReportPdf(); return; }
     if (target.id === 'btnWipeDo') { wipeDate(); return; }
     if (target.hasAttribute('data-rp')) { setRange(target.getAttribute('data-rp')); return; }
@@ -2092,7 +2104,7 @@
       y = H - M;
       if (first) {
         ops.push('0.12 0.16 0.36 rg 0 ' + (H - 70) + ' ' + W + ' 70 re f');
-        txt(mode === 'scorte' ? 'Scorte Reparto' : mode === 'both' ? 'Segnalazioni Cucina e Scorte' : 'Segnalazioni Cucina', M, H - 44, 20, true, '1 g');
+        txt(mode === 'scorte' ? 'Scorte Reparto' : mode === 'both' ? 'Segnalazioni Reparto e Scorte' : 'Segnalazioni Reparto', M, H - 44, 20, true, '1 g');
         y = H - 70 - 24;
         if (mode === 'scorte') {
           txt('Stato al ' + fmtDate(ymd(new Date())), M, y, 12, true);
@@ -2314,11 +2326,11 @@
     if (mode === 'both' && !r.items.length && !hasSc) { showToast('Niente da stampare nei giorni scelti'); return; }
     const today = ymd(new Date());
     const name = mode === 'scorte' ? ('scorte-reparto-' + today + '.pdf')
-      : (mode === 'both' ? 'segnalazioni-scorte-' : 'segnalazioni-cucina-') + (r.a === r.b ? r.a : r.a + '_' + r.b) + '.pdf';
+      : (mode === 'both' ? 'segnalazioni-scorte-' : 'segnalazioni-reparto-') + (r.a === r.b ? r.a : r.a + '_' + r.b) + '.pdf';
     window.__rpSc = so;
     const bytes = makePdf(r.a, r.b, mode === 'scorte' ? [] : r.items, mode);
     const file = new File([bytes], name, { type: 'application/pdf' });
-    const title = mode === 'scorte' ? 'Scorte Reparto ' + fmtDate(today) : 'Segnalazioni Cucina ' + fmtDate(r.a) + (r.a === r.b ? '' : ' – ' + fmtDate(r.b));
+    const title = mode === 'scorte' ? 'Scorte Reparto ' + fmtDate(today) : 'Segnalazioni Reparto ' + fmtDate(r.a) + (r.a === r.b ? '' : ' – ' + fmtDate(r.b));
     try {
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: title });
