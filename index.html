@@ -786,6 +786,20 @@
   html[data-theme] .op-row { display: flex; align-items: center; gap: 6px; padding: 8px; }
   html[data-theme] .op-row .op-name { flex: 1 1 90px; min-width: 0; }
   html[data-theme] .op-row .op-code, html[data-theme] .op-row .del-btn { flex: 0 0 auto; padding: 8px 9px; font-size: 12px; white-space: nowrap; }
+
+  html[data-theme] .mtab svg { width: 20px; height: 20px; flex: 0 0 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  html[data-theme] .mtab { font-size: 13px; gap: 6px; }
+  html[data-theme] .sc-name, html[data-theme] .sc-name > span:first-child { color: var(--ink); }
+  html[data-theme] .sc-item { padding: 14px; border-left-width: 6px; margin-bottom: 12px; }
+  html[data-theme] .sc-item.st-ord { border-left-color: #E0364F; }
+  html[data-theme] .sc-item.st-suff { border-left-color: #F5A300; }
+  html[data-theme] .sc-item.st-buona { border-left-color: #34a847; }
+  html[data-theme] .sc-opts { gap: 8px; }
+  html[data-theme] .sc-opt { min-height: 38px; font-size: 12.5px; padding: 0 4px; border-radius: 12px; }
+  html[data-theme] .sc-opt.on { transform: none; box-shadow: none; }
+  html[data-theme] .sc-clr { background: var(--card2); color: var(--ink); border: 1.5px solid var(--border); }
+  html[data-theme] .iso-title svg { stroke: var(--ink); }
+  html[data-theme] .sc-state.none { background: var(--accent-soft); color: var(--accent); }
 </style>
 </head>
 <body>
@@ -812,9 +826,9 @@
   </div>
 
   <div class="main-tabs">
-    <button type="button" class="mtab active" data-view="segn">Segnalazioni</button>
-    <button type="button" class="mtab" data-view="scorte">Scorte</button>
-    <button type="button" class="mtab" id="navInvia">Invia<span class="nav-n" id="navCount"></span></button>
+    <button type="button" class="mtab active" data-view="segn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a2 2 0 0 1 2 2v14H7V6a2 2 0 0 1 2-2z"/><path d="M10 9h4M10 13h4M10 17h2"/></svg>Segnalazioni</button>
+    <button type="button" class="mtab" data-view="scorte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7l8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>Scorte</button>
+    <button type="button" class="mtab" id="navInvia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg>Invia<span class="nav-n" id="navCount"></span></button>
   </div>
 
   <div id="viewSegn">
@@ -1121,7 +1135,6 @@
     </div>
 
     <div class="actions">
-      <button type="button" class="act-btn btn-rep" id="btnReport">Invia a responsabile (PDF)</button>
       <button type="button" class="act-btn btn-rst" id="btnClearDate" style="grid-column: 1 / -1;">Azzera Data</button>
     </div>
   </div>
@@ -1690,7 +1703,6 @@
     if (target.id === 'btnSaveNote') { saveFreeNote(); return; }
     if (target.id === 'btnSaveCart') { saveCartEntry(); return; }
     if (target.id === 'btnSaveDish') { saveDishEntry(); return; }
-    if (target.id === 'btnReport') { openReportPanel(); return; }
     if (target.id === 'btnMakePdf') { sendReportPdf(); return; }
     if (target.id === 'btnWipeDo') { wipeDate(); return; }
     if (target.hasAttribute('data-rp')) { setRange(target.getAttribute('data-rp')); return; }
