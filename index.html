@@ -583,6 +583,12 @@
   .rp-what { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
   .rp-opt { padding: 14px; border-radius: 12px; border: 2px solid #c9d1f0; background: #fff; color: #1f2a5c; font-family: inherit; font-weight: 800; font-size: 14px; text-align: left; cursor: pointer; touch-action: manipulation; }
   .rp-opt.active { background: linear-gradient(135deg, #1f2a5c, #2d3d7e); color: #fff; border-color: #1f2a5c; box-shadow: 0 4px 10px rgba(31,42,92,0.3); }
+
+  .sc-clr { border: 2px solid #c9d1f0; background: #fff; color: #1f2a5c; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 11px; padding: 3px 9px; cursor: pointer; touch-action: manipulation; }
+  .sc-clr:active { background: #c8aede; }
+  .sc-clear-all { width: 100%; margin-bottom: 10px; padding: 12px; border: 2px solid #dc2626; background: #fff5f5; color: #b91c1c; border-radius: 12px; font-family: inherit; font-weight: 800; font-size: 14px; cursor: pointer; touch-action: manipulation; }
+  .sc-clear-all:active { background: #fee2e2; }
+  #scWipePanel { --tc: #dc2626; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -900,6 +906,15 @@
         <button type="button" class="iso-add" id="btnIsoAdd">+ Aggiungi stanza</button>
       </div>
       <div class="iso-list" id="isoList"></div>
+    </div>
+    <div class="panel" id="scWipePanel">
+      <div class="panel-head">
+        <h2 class="panel-title">Cancella tutto</h2>
+        <button type="button" class="close-x" data-close="scWipePanel">Chiudi</button>
+      </div>
+      <p style="font-size:13px; margin:0 0 10px;">Azzera tutti gli stati e le stanze in isolamento, anche sui telefoni dei colleghi. Le voci che hai aggiunto restano. Scrivi la password.</p>
+      <input type="password" id="scWipePwd" autocomplete="off" placeholder="Password" style="margin-bottom:10px;">
+      <button type="button" class="save-entry-btn" id="btnScWipeDo">Cancella tutto</button>
     </div>
     <div class="sc-tabs" id="scTabs"></div>
     <div id="scBody"></div>
@@ -1286,6 +1301,9 @@
     if (target.hasAttribute('data-sctab')) { scTab = target.getAttribute('data-sctab'); scAdding = false; renderScorte(); return; }
     if (target.hasAttribute('data-scset')) { scSet(scTab, target.getAttribute('data-scid'), target.getAttribute('data-scset')); return; }
     if (target.hasAttribute('data-scdel')) { scDel(scTab, target.getAttribute('data-scdel')); return; }
+    if (target.hasAttribute('data-scclr')) { scSet(scTab, target.getAttribute('data-scclr'), ''); return; }
+    if (target.id === 'btnScClearAll') { showOnlyPanel('scWipePanel'); const wp = document.getElementById('scWipePanel'); wp.scrollIntoView({ behavior: 'smooth', block: 'center' }); document.getElementById('scWipePwd').focus(); return; }
+    if (target.id === 'btnScWipeDo') { scWipe(); return; }
     if (target.id === 'btnIsoAdd') { isoAdd(); return; }
     if (target.hasAttribute('data-isodel')) { scDel('isolamento', target.getAttribute('data-isodel')); return; }
     if (target.hasAttribute('data-rpwhat')) { setRpWhat(target.getAttribute('data-rpwhat')); return; }
@@ -1409,7 +1427,7 @@
   }
 
   function showOnlyPanel(panelId) {
-    ['cartPanel', 'dishPanel', 'notePanel', 'towerPanel', 'syncPanel', 'settingsPanel', 'reportPanel', 'wipePanel'].forEach(id => {
+    ['cartPanel', 'dishPanel', 'notePanel', 'towerPanel', 'syncPanel', 'settingsPanel', 'reportPanel', 'wipePanel', 'scWipePanel'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       if (id === panelId) {
@@ -1899,7 +1917,7 @@
     if (!syncOn()) return;
     const it = (scMirror[sec] || {})[id];
     if (!it) return;
-    fetch(scRoot() + '/' + sec + '/' + id + '.json', { method: 'PUT', body: JSON.stringify(it) })
+    tfetch(scRoot() + '/' + sec + '/' + id + '.json', { method: 'PUT', body: JSON.stringify(it) })
       .then(r => { if (r.ok) { scPend.delete(sec + '/' + id); scSave(); } })
       .catch(() => { if (!scRetry) scRetry = setTimeout(() => { scRetry = 0; scFlush(); }, 6000); });
   }
@@ -1952,10 +1970,54 @@
     scPut('isolamento', id);
     inp.value = '';
   }
+  function tfetch(url, opts) {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 8000);
+    return fetch(url, Object.assign({ signal: ctl.signal }, opts)).finally(() => clearTimeout(t));
+  }
   function scFlush() {
-    Array.from(scPend).forEach(k => { const kk = k.split('/'); scPut(kk[0], kk[1]); });
+    if (scResetPend) { scPushReset(); return; }
+    Array.from(scPend).forEach(k => {
+      const kk = k.split('/');
+      if ((scMirror[kk[0]] || {})[kk[1]]) scPut(kk[0], kk[1]); else scPend.delete(k);
+    });
   }
   let scRetry = 0;
+
+  const RESET_KEY = 'cucina_scorte_reset_v1';
+  let scResetPend = store.get(RESET_KEY) === '1';
+  function scPushReset() {
+    if (!syncOn()) return;
+    tfetch(scRoot() + '.json', { method: 'PUT', body: JSON.stringify(scMirror) })
+      .then(r => { if (r.ok) { scResetPend = false; store.set(RESET_KEY, '0'); } })
+      .catch(() => { if (!scRetry) scRetry = setTimeout(() => { scRetry = 0; scFlush(); }, 6000); });
+  }
+  function scClearAll() {
+    const nm = {};
+    Object.keys(scMirror).forEach(sec => {
+      if (sec === 'isolamento') return;
+      const m = scMirror[sec] || {};
+      Object.keys(m).forEach(id => {
+        if (m[id] && m[id].c && m[id].n) (nm[sec] = nm[sec] || {})[id] = { n: m[id].n, c: 1, s: '', t: Date.now() };
+      });
+    });
+    scMirror = nm;
+    scPend.clear();
+    scResetPend = syncOn();
+    store.set(RESET_KEY, scResetPend ? '1' : '0');
+    scSave();
+    renderScorte();
+    scPushReset();
+  }
+  function scWipe() {
+    const pw = document.getElementById('scWipePwd');
+    if (pw.value.trim().toLowerCase() !== WIPE_PWD) { showToast('Password errata'); pw.value = ''; return; }
+    pw.value = '';
+    document.getElementById('scWipePanel').classList.remove('open');
+    scClearAll();
+    showToast('Scorte azzerate');
+  }
+  setInterval(() => { if (syncOn() && (scResetPend || scPend.size)) scFlush(); }, 8000);
 
   function scDel(sec, id) {
     if (scMirror[sec]) delete scMirror[sec][id];
@@ -1980,8 +2042,8 @@
     const cnt = { ord: 0, suff: 0, buona: 0 };
     cur.forEach(i => { if (cnt[i.s] !== undefined) cnt[i.s]++; });
     const STL = { buona: 'Buona', suff: 'Sufficiente', ord: 'Ordinare', '': 'Da verificare' };
-    body.innerHTML = '<div class="sc-sum"><span class="sum-o">Ordinare ' + cnt.ord + '</span><span class="sum-s">Sufficiente ' + cnt.suff + '</span><span class="sum-b">Buona ' + cnt.buona + '</span></div>' + cur.map(it =>
-      '<div class="sc-item st-' + (it.s || 'none') + '"><div class="sc-name"><span>' + escapeHtml(it.name) + '</span><span class="sc-right"><span class="sc-state ' + (it.s || 'none') + '">' + STL[it.s || ''] + '</span>' +
+    body.innerHTML = '<div class="sc-sum"><span class="sum-o">Ordinare ' + cnt.ord + '</span><span class="sum-s">Sufficiente ' + cnt.suff + '</span><span class="sum-b">Buona ' + cnt.buona + '</span></div><button type="button" class="sc-clear-all" id="btnScClearAll">Cancella tutto</button>' + cur.map(it =>
+      '<div class="sc-item st-' + (it.s || 'none') + '"><div class="sc-name"><span>' + escapeHtml(it.name) + '</span><span class="sc-right"><span class="sc-state ' + (it.s || 'none') + '">' + STL[it.s || ''] + '</span>' + (it.s ? '<button type="button" class="sc-clr" data-scclr="' + it.id + '">Cancella</button>' : '') +
       (it.custom ? '<button type="button" class="sc-del" data-scdel="' + it.id + '" aria-label="Elimina voce"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '') +
       '</span></div><div class="sc-opts">' +
       ['buona', 'suff', 'ord'].map(k => '<button type="button" class="sc-opt sc-' + k + (it.s === k ? ' on' : '') + '" data-scset="' + k + '" data-scid="' + it.id + '">' + SC_LAB[k] + '</button>').join('') +
@@ -2005,6 +2067,7 @@
   function scApplyAt(parts, data, isPut) {
     if (!parts.length) {
       if (isPut) {
+        if (scResetPend) { scPushReset(); return; }
         const local = scMirror;
         scMirror = (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
         Array.from(scPend).forEach(k => {
@@ -2025,12 +2088,6 @@
     }
     const last = parts[parts.length - 1];
     if (data === null || data === undefined) delete o[last]; else o[last] = data;
-  }
-  function scFlush() {
-    Array.from(scPend).forEach(k => {
-      const kk = k.split('/');
-      if ((scMirror[kk[0]] || {})[kk[1]]) scPut(kk[0], kk[1]); else scPend.delete(k);
-    });
   }
   function openScStream(force) {
     if (!SYNC_URL || !roomCode() || typeof EventSource === 'undefined') {
@@ -2141,7 +2198,7 @@
     if (it && !it.synced) { it.synced = true; saveAll(all); }
   }
   function pushEntry(e) {
-    fetch(remotePath(e.date, e.id), { method: 'PUT', body: JSON.stringify(toRemote(e)) })
+    tfetch(remotePath(e.date, e.id), { method: 'PUT', body: JSON.stringify(toRemote(e)) })
       .then(r => { if (r.ok) markSynced(e.id); })
       .catch(() => {});
   }
