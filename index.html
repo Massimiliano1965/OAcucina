@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>OA Cucina & Scorte</title>
+<title>OA Cucina</title>
 <style>
   :root {
     --bg: #f4f3f8;
@@ -25,8 +25,6 @@
     --ok: #059669;
     --ok-soft: #d1fae5;
     --border: #e2dfec;
-    --navy: #1f2a5c;
-    --lilac: #c8aede;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -125,32 +123,6 @@
     color: var(--accent);
   }
 
-  /* Switch Sezioni Principali */
-  .main-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 12px;
-  }
-  .main-tab-btn {
-    border: 2px solid #c9d1f0;
-    background: #fff;
-    color: #1f2a5c;
-    border-radius: 14px;
-    padding: 12px 10px;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 3px 8px rgba(31,42,92,0.08);
-    transition: all 0.15s ease;
-  }
-  .main-tab-btn.active {
-    background: #1f2a5c;
-    color: #fff;
-    border-color: #1f2a5c;
-    box-shadow: 0 5px 14px rgba(31,42,92,0.25);
-  }
-
   /* Griglia tap rapidi */
   .sec-label {
     font-size: 12px;
@@ -177,7 +149,6 @@
     gap: 4px;
     box-shadow: 0 2px 6px rgba(30,27,46,0.03);
     touch-action: manipulation;
-    position: relative;
   }
   .tap-btn:active { transform: scale(0.98); }
   .tap-btn.primary { border-color: #c4b5fd; background: #fbfaff; }
@@ -186,26 +157,6 @@
   .tap-title { font-size: 14px; font-weight: 800; color: var(--ink); }
   .tap-desc { font-size: 11px; color: var(--muted); line-height: 1.3; }
   .tap-btn.wide { grid-column: 1 / -1; }
-  .tap-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-bottom: 4px;
-  }
-  .tap-top .ico { margin-bottom: 0 !important; }
-  .tap-count {
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(31,42,92,0.08);
-    color: #1f2a5c;
-  }
-  .tap-count.has {
-    background: var(--tc, #1f2a5c);
-    color: #fff;
-  }
 
   /* Pannello scheda */
   .panel {
@@ -222,7 +173,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
     margin-bottom: 10px;
   }
   .panel-title { font-size: 15px; font-weight: 800; margin: 0; }
@@ -361,6 +311,21 @@
   .btn-sub { background: var(--warn-soft); color: #92400e; border: 1px solid #fcd34d; }
   .btn-rst { background: var(--danger-soft); color: var(--danger); border: 1px solid #fca5a5; }
 
+  .out-box {
+    margin-top: 10px;
+    display: none;
+  }
+  .out-box.open { display: block; }
+  .out-box textarea {
+    font-size: 12px;
+    min-height: 130px;
+    background: #faf9fd;
+  }
+  .staff-import {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
   .toast {
     position: fixed;
     bottom: 16px;
@@ -380,7 +345,7 @@
   .toast.show { opacity: 1; }
 
   /* Selezione e tocco affidabili */
-  button, .chip, .tap-btn, .meal-btn, .who-btn, .act-btn, .del-btn, .close-x, .photo-btn, .sr-btn, .sr-add, .pdf-scope-btn, .iso-add-btn, .iso-del-btn, .iso-strip-chip { touch-action: manipulation; font-family: inherit; }
+  button, .chip, .tap-btn, .meal-btn, .who-btn, .act-btn, .del-btn, .close-x, .photo-btn { touch-action: manipulation; font-family: inherit; }
   input, textarea, select, .entry-main, #outText { -webkit-user-select: text; user-select: text; }
   .who-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .av { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); background: var(--accent-soft); pointer-events: none; }
@@ -392,18 +357,21 @@
   .btn-rst.confirm { background: var(--danger); color: #fff; }
   textarea { resize: vertical; }
 
-  /* ===== Look colorato & Palette Divise ===== */
-  body { background: linear-gradient(180deg, #e9edf7 0, #f3f4fa 260px, #f8f6fb 100%) fixed; }
-  .team-card { background: linear-gradient(135deg, #1f2a5c 0%, #2d3d7e 100%); border: none; color: #fff; box-shadow: 0 10px 24px rgba(31,42,92,0.35); }
+  /* ===== Look colorato v7 ===== */
+  body { background: linear-gradient(180deg, #e6deff 0, #f3eeff 240px, #fff6ec 100%) fixed; }
+  .team-card { background: linear-gradient(135deg, #5b3fd6 0%, #7c5cff 55%, #a78bfa 100%); border: none; color: #fff; box-shadow: 0 10px 24px rgba(91,63,214,0.35); }
   .team-title { color: #fff; font-size: 18px; }
-  .team-sub { color: #c9d1f0; }
-  .active-pill { white-space: nowrap; background: #c8aede; color: #1f2a5c; box-shadow: none; }
-  .who-btn { background: #fff; border: 2px solid #fff; color: var(--ink); box-shadow: 0 3px 8px rgba(0,0,0,0.25); }
-  .who-btn .av { border-color: #c8aede; }
-  .who-btn.active { background: #c8aede; color: #1f2a5c; border-color: #ffffff; box-shadow: 0 0 0 2px #c8aede, 0 6px 14px rgba(0,0,0,0.35); transform: translateY(-2px); }
-  .who-btn.active .av { border-color: #1f2a5c; }
+  .team-sub { color: #e6deff; }
+  .active-pill { white-space: nowrap; background: #fff; color: #4c33c7; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  .who-btn { --wc: #7c5cff; background: #fff; border: 2px solid #fff; color: var(--ink); box-shadow: 0 3px 8px rgba(30,27,46,0.18); }
+  .who-btn[data-who="Giuseppe"] { --wc: #0d9488; }
+  .who-btn[data-who="Gioia"] { --wc: #db2777; }
+  .who-btn[data-who="Massimiliano"] { --wc: #d97706; }
+  .who-btn .av { border-color: var(--wc); }
+  .who-btn.active { background: var(--wc); border-color: #fff; color: #fff; box-shadow: 0 5px 14px rgba(0,0,0,0.3); transform: translateY(-2px); }
+  .who-btn.active .av { border-color: #fff; }
 
-  .bar { border: none; box-shadow: 0 4px 14px rgba(31,42,92,0.10); justify-content: flex-start; display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+  .bar { border: none; box-shadow: 0 4px 14px rgba(91,63,214,0.12); }
   .meal-btn { --mc: #7c5cff; --ms: #ece8fc; background: var(--ms); border-color: var(--ms); color: var(--ink); }
   .meal-btn[data-meal="Colazione"] { --mc: #d97706; --ms: #fef3c7; }
   .meal-btn[data-meal="Pranzo"] { --mc: #059669; --ms: #d1fae5; }
@@ -411,21 +379,15 @@
   .meal-btn[data-meal="Cena"] { --mc: #4338ca; --ms: #e0e7ff; }
   .meal-btn.active { background: var(--mc); border-color: var(--mc); color: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.18); }
 
-  .sec-label { color: #1f2a5c; display: flex; align-items: center; gap: 8px; }
-  .sec-label::before { content: ""; width: 5px; height: 16px; border-radius: 3px; background: linear-gradient(180deg, #c8aede, #1f2a5c); }
+  .sec-label { color: #4c33c7; display: flex; align-items: center; gap: 8px; }
+  .sec-label::before { content: ""; width: 5px; height: 16px; border-radius: 3px; background: linear-gradient(180deg, #7c5cff, #db2777); }
 
   .tap-btn { --tc: #7c3aed; --ts: #ede9fe; background: linear-gradient(160deg, #ffffff 0%, var(--ts) 100%); border: 2px solid var(--ts); box-shadow: 0 4px 12px rgba(30,27,46,0.08); }
   #btnOpenDish { --tc: #7c3aed; --ts: #ede9fe; }
   #btnOpenCart { --tc: #d97706; --ts: #fef3c7; }
+  #btnOpenTemp { --tc: #dc2626; --ts: #fee2e2; }
   #btnQuickTower { --tc: #db2777; --ts: #fce7f3; }
   #btnFreeNote { --tc: #0d9488; --ts: #ccfbf1; }
-
-  /* Card Scorte Reparto (icone e colori diversi rispetto a Cucina) */
-  #btnSrMonouso { --tc: #2563eb; --ts: #dbeafe; }
-  #btnSrBiancheria { --tc: #9333ea; --ts: #f3e8ff; }
-  #btnSrConforto { --tc: #ea580c; --ts: #ffedd5; }
-  #btnSrIso { --tc: #e11d48; --ts: #ffe4e6; }
-
   .tap-btn .tap-txt { display: flex; flex-direction: column; gap: 4px; }
   .tap-btn.wide { flex-direction: row; align-items: center; gap: 12px; }
   .ico { width: 42px; height: 42px; flex-shrink: 0; border-radius: 13px; background: var(--tc); display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.18); pointer-events: none; }
@@ -436,25 +398,29 @@
   .panel { --tc: #7c3aed; border-color: var(--tc); box-shadow: 0 8px 22px rgba(30,27,46,0.14); }
   #dishPanel { --tc: #7c3aed; }
   #cartPanel { --tc: #d97706; }
+  #tempPanel { --tc: #dc2626; }
   #notePanel { --tc: #0d9488; }
-  #isoPanel { --tc: #e11d48; }
-  #srCatPanel { --tc: #2563eb; }
   .panel-title { color: var(--tc); }
   .panel .chip.sel { background: var(--tc); border-color: var(--tc); }
   .panel .save-entry-btn { background: var(--tc); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-  .panel .close-x { background: #e9edf7; color: #1f2a5c; }
-  .photo-btn { background: #e6e9f7; color: #1f2a5c; border-color: #c9d1f0; }
+  .panel .close-x { background: #f1eef9; }
+  .photo-btn { background: #ede9fe; color: #5b3fd6; }
 
-  .list-card { border: none; box-shadow: 0 6px 18px rgba(31,42,92,0.12); }
-  .badge { background: #1f2a5c; color: #fff; }
-  .entry { --wc: #3b4a9a; border-left: 4px solid var(--wc); padding-left: 10px; margin-top: 6px; background: linear-gradient(90deg, rgba(200,174,222,0.18), transparent 60%); border-radius: 4px; border-top: none; }
+  .list-card { border: none; box-shadow: 0 6px 18px rgba(91,63,214,0.12); }
+  .badge { background: #5b3fd6; color: #fff; }
+  .entry { --wc: #7c5cff; border-left: 4px solid var(--wc); padding-left: 10px; margin-top: 6px; background: linear-gradient(90deg, rgba(124,92,255,0.05), transparent 60%); border-radius: 4px; border-top: none; }
+  .entry.w-Giuseppe { --wc: #0d9488; }
+  .entry.w-Gioia { --wc: #db2777; }
+  .entry.w-Massimiliano { --wc: #d97706; }
   .entry-meta strong { color: var(--wc); }
 
   .btn-wa { background: linear-gradient(135deg, #059669, #10b981); }
   .btn-rep { background: linear-gradient(135deg, #1f2a5c, #4338ca); }
   .panel .meals .meal-btn { flex: 1; padding: 11px 4px; font-size: 12px; min-width: 0; }
+  .bar { justify-content: flex-start; }
   .act-btn { box-shadow: 0 3px 8px rgba(0,0,0,0.12); }
 
+  /* ===== v7.3: titoli in risalto, scelta piano, operatori uniformi ===== */
   .sec-h { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: #92400e; background: #fef3c7; border-left: 5px solid #d97706; border-radius: 8px; padding: 8px 10px; margin: 14px 0 9px; }
   .sec-h small { font-size: 11px; font-weight: 600; text-transform: none; letter-spacing: 0; opacity: 0.85; }
   #towerPanel { --tc: #db2777; }
@@ -465,10 +431,35 @@
   .floor-btn span { pointer-events: none; }
   .floor-btn:active { background: #fce7f3; transform: scale(0.98); }
 
+  .who-btn, .who-btn[data-who="Giuseppe"], .who-btn[data-who="Gioia"], .who-btn[data-who="Massimiliano"] { --wc: #c8aede; }
+  .who-btn .av { border-color: #c8aede; }
+  .who-btn.active { background: #c8aede; color: #1f2a5c; border-color: #1f2a5c; }
+  .who-btn.active .av { border-color: #1f2a5c; }
+  .entry, .entry.w-Giuseppe, .entry.w-Gioia, .entry.w-Massimiliano { --wc: #6d4fc2; }
+
+  /* ===== v7.4: palette coerente con le divise (lilla + blu navy) e corridoio chiaro ===== */
+  body { background: linear-gradient(180deg, #e9edf7 0, #f3f4fa 260px, #f8f6fb 100%) fixed; }
+  .team-card { background: linear-gradient(135deg, #1f2a5c 0%, #2d3d7e 100%); box-shadow: 0 10px 24px rgba(31,42,92,0.35); }
+  .team-sub { color: #c9d1f0; }
+  .active-pill { background: #c8aede; color: #1f2a5c; box-shadow: none; }
+  .who-btn { box-shadow: 0 3px 8px rgba(0,0,0,0.25); }
+  .who-btn.active { background: #c8aede; color: #1f2a5c; border-color: #ffffff; box-shadow: 0 0 0 2px #c8aede, 0 6px 14px rgba(0,0,0,0.35); }
+  .who-btn.active .av { border-color: #1f2a5c; }
+  .bar { box-shadow: 0 4px 14px rgba(31,42,92,0.10); }
+  .sec-label { color: #1f2a5c; }
+  .sec-label::before { background: linear-gradient(180deg, #c8aede, #1f2a5c); }
+  .badge { background: #1f2a5c; color: #fff; }
+  .list-card { box-shadow: 0 6px 18px rgba(31,42,92,0.12); }
+  .entry, .entry.w-Giuseppe, .entry.w-Gioia, .entry.w-Massimiliano { --wc: #3b4a9a; }
+  .entry { background: linear-gradient(90deg, rgba(200,174,222,0.18), transparent 60%); }
+  .photo-btn { background: #e6e9f7; color: #1f2a5c; border-color: #c9d1f0; }
+  .panel .close-x { background: #e9edf7; color: #1f2a5c; }
+
   .meals.need { outline: 3px solid #dc2626; outline-offset: 4px; border-radius: 10px; }
   .meal-h { margin-top: 4px; }
 
-  .sync-chip { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; border: 2px solid #c9d1f0; background: #fff; color: #1f2a5c; border-radius: 999px; padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+  .bar { display: flex; align-items: center; gap: 10px; }
+  .sync-chip { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; border: 2px solid #c9d1f0; background: #fff; color: #1f2a5c; border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
   .sync-chip .dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa0b5; pointer-events: none; }
   .sync-chip span { pointer-events: none; }
   .sync-chip[data-state="ok"] .dot { background: #059669; }
@@ -498,40 +489,16 @@
 
   .who-row[data-cols="4"] .nm { font-size: 10.5px; }
   .who-row[data-cols="4"] .av { width: 50px; height: 50px; }
+  .bar { flex-wrap: nowrap; }
+  .sync-chip { padding: 8px 10px; font-size: 12px; white-space: nowrap; }
 
   .quick-btn { border: 2px solid #c9d1f0; background: #fff; color: #1f2a5c; border-radius: 999px; padding: 9px 13px; font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation; font-family: inherit; }
   .quick-btn:active { background: #c8aede; }
   #reportPanel { --tc: #1f2a5c; }
   #wipePanel { --tc: #dc2626; }
 
-  /* Scelta ambito PDF */
-  .pdf-scope-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .pdf-scope-btn {
-    border: 2px solid #c9d1f0;
-    background: linear-gradient(160deg, #ffffff 0%, #f3effb 100%);
-    color: #1f2a5c;
-    border-radius: 12px;
-    padding: 10px 8px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    text-align: center;
-    line-height: 1.25;
-    box-shadow: 0 2px 6px rgba(31,42,92,0.08);
-  }
-  .pdf-scope-btn.active {
-    background: linear-gradient(135deg, #1f2a5c 0%, #37478c 100%);
-    color: #fff;
-    border-color: #1f2a5c;
-    box-shadow: 0 4px 12px rgba(31,42,92,0.24);
-  }
-
   .bed-display { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 38px; font-weight: 800; background: #fff; border: 2px solid #c9d1f0; border-radius: 14px; padding: 8px 10px; margin-bottom: 4px; color: #1f2a5c; }
+  .bd-pre { color: #7c3aed; letter-spacing: 2px; }
   .bd-d { min-width: 30px; text-align: center; border-bottom: 4px solid #c8aede; line-height: 1.1; }
   .bed-display.bad .bd-d { color: #dc2626; border-color: #dc2626; }
   .bed-hint { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 8px; }
@@ -550,232 +517,72 @@
   .photo-row { display: flex; gap: 10px; justify-content: center; }
   .photo-row .photo-btn { padding: 12px 20px; font-size: 14px; }
 
-  /* ===== Sezione Scorte Reparto ===== */
-  .sr-alert {
-    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-    border-left: 5px solid #d97706;
-    color: #78350f;
-    padding: 11px 13px;
-    margin: 12px 0 0;
-    font-size: 13px;
-    font-weight: 800;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(217,119,6,0.14);
-  }
+  .main-tabs { display: flex; gap: 6px; margin: 10px 0; background: #fff; border-radius: 14px; padding: 5px; box-shadow: 0 4px 14px rgba(31,42,92,0.10); }
+  .mtab { flex: 1; border: none; background: transparent; padding: 12px 8px; border-radius: 10px; font-family: inherit; font-weight: 800; font-size: 14px; color: #1f2a5c; cursor: pointer; touch-action: manipulation; }
+  .mtab.active { background: #1f2a5c; color: #fff; }
+  .scorte-warn { position: sticky; top: 6px; z-index: 20; display: flex; align-items: center; gap: 10px; background: #fff3cd; border: 2px solid #f59e0b; color: #7a4b00; border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+  .scorte-warn svg { width: 26px; height: 26px; flex-shrink: 0; stroke: #d97706; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sc-tabs { display: flex; gap: 6px; margin: 10px 0; }
+  .sc-tab { flex: 1; padding: 10px 4px; border-radius: 12px; border: 2px solid #c9d1f0; background: #fff; font-family: inherit; font-weight: 800; font-size: 13px; line-height: 1.15; color: #1f2a5c; cursor: pointer; touch-action: manipulation; }
+  .sc-tab.active { background: #c8aede; border-color: #1f2a5c; }
+  .sc-badge { display: inline-block; margin-left: 4px; background: #dc2626; color: #fff; border-radius: 999px; font-size: 11px; padding: 1px 6px; pointer-events: none; }
+  .sc-item { background: #fff; border-radius: 12px; padding: 10px; margin-bottom: 8px; box-shadow: 0 3px 8px rgba(31,42,92,0.08); }
+  .sc-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 15px; color: #1f2a5c; margin-bottom: 8px; }
+  .sc-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .sc-opt { min-height: 46px; border-radius: 10px; border: 2px solid; background: #fff; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer; touch-action: manipulation; }
+  .sc-buona { border-color: #059669; color: #065f46; }
+  .sc-buona.on { background: #059669; color: #fff; }
+  .sc-suff { border-color: #f59e0b; color: #92400e; }
+  .sc-suff.on { background: #fbbf24; color: #451a03; }
+  .sc-ord { border-color: #dc2626; color: #991b1b; }
+  .sc-ord.on { background: #dc2626; color: #fff; }
+  .sc-del { width: 30px; height: 30px; flex-shrink: 0; border: none; border-radius: 50%; background: #f1eef9; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; }
+  .sc-del svg { width: 16px; height: 16px; stroke: #6b5b95; fill: none; stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
+  .sc-add { width: 100%; padding: 14px; border: 2px dashed #8e6bd0; background: #fff; color: #4c33c7; border-radius: 12px; font-family: inherit; font-weight: 800; font-size: 14px; cursor: pointer; touch-action: manipulation; }
+  .sc-addrow { display: flex; gap: 8px; align-items: center; }
+  .sc-addrow input { flex: 1; min-width: 0; }
+  .sc-addrow .save-entry-btn { width: auto; padding: 12px 16px; }
+  .sc-sync { margin: 14px auto 0; width: max-content; cursor: default; }
 
-  /* Striscia fissa stanze in isolamento in vista */
-  .iso-strip {
-    margin-top: 8px;
-    background: linear-gradient(135deg, #fff5f7 0%, #ffe4e6 100%);
-    border: 1.5px solid #fecdd3;
-    border-left: 5px solid #e11d48;
-    border-radius: 12px;
-    padding: 8px 11px;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    box-shadow: 0 3px 10px rgba(225,29,72,0.10);
-  }
-  .iso-strip-lbl {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: #9f1239;
-    margin-right: 2px;
-    white-space: nowrap;
-  }
-  .iso-strip-empty {
-    font-size: 12px;
-    font-weight: 700;
-    color: #66607a;
-  }
-  .iso-strip-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: #e11d48;
-    color: #fff;
-    border: none;
-    border-radius: 999px;
-    padding: 4px 8px 4px 10px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(225,29,72,0.22);
-  }
-  .iso-strip-chip:active { transform: scale(0.96); }
-  .iso-strip-x {
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1;
-    opacity: 0.9;
-  }
-
-  /* Blocco Stanze in Isolamento dentro il pannello */
-  .iso-form {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .iso-input {
-    flex: 1;
-    min-width: 0;
-    border: 2px solid #fecdd3;
-    background: #fff;
-    color: #1f2a5c;
-    border-radius: 11px;
-    padding: 9px 11px;
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .iso-input:focus {
-    outline: none;
-    border-color: #e11d48;
-  }
-  .iso-add-btn {
-    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-    color: #fff;
-    border: none;
-    border-radius: 11px;
-    padding: 10px 14px;
-    font-size: 12.5px;
-    font-weight: 800;
-    cursor: pointer;
-    white-space: nowrap;
-    box-shadow: 0 3px 8px rgba(225,29,72,0.25);
-  }
-  .iso-add-btn:active { transform: scale(0.97); }
-  .iso-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 10px;
-  }
-  .iso-empty {
-    font-size: 12px;
-    color: var(--muted);
-    font-style: italic;
-  }
-  .iso-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: #e11d48;
-    color: #fff;
-    border: 1.5px solid #fecdd3;
-    border-radius: 999px;
-    padding: 5px 10px 5px 12px;
-    font-size: 12.5px;
-    font-weight: 800;
-    box-shadow: 0 3px 8px rgba(225,29,72,0.20);
-  }
-  .iso-pill small {
-    color: #ffe4e6;
-    font-weight: 600;
-    font-size: 11px;
-  }
-  .iso-del-btn {
-    background: rgba(255,255,255,0.22);
-    color: #fff;
-    border: none;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1;
-    display: inline-grid;
-    place-items: center;
-    cursor: pointer;
-  }
-  .iso-del-btn:active { background: #1f2a5c; }
-
-  /* Righe dentro al pannello Scorte singolo */
-  .sr-add {
-    background: var(--tc, #1f2a5c);
-    color: #fff;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 800;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.16);
-  }
-  .sr-add:active { transform: scale(0.96); }
-  .sr-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 4px;
-    border-top: 1px solid rgba(31,42,92,0.10);
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .sr-row:first-of-type { border-top: none; }
-  .sr-name { font-size: 13.5px; font-weight: 700; flex: 1 1 150px; color: #1f2a5c; }
-  .sr-btns { display: flex; gap: 6px; }
-  .sr-btn {
-    border-radius: 999px;
-    padding: 6px 11px;
-    cursor: pointer;
-    font-size: 11.5px;
-    font-weight: 800;
-    transition: all 0.12s ease;
-    box-shadow: 0 2px 5px rgba(31,42,92,0.08);
-  }
-  .sr-btn[data-st="buona"] {
-    background: #ecfdf5;
-    border: 1.5px solid #6ee7b7;
-    color: #065f46;
-  }
-  .sr-btn[data-st="sufficiente"] {
-    background: #fefce8;
-    border: 1.5px solid #fde047;
-    color: #854d0e;
-  }
-  .sr-btn[data-st="ordinare"] {
-    background: #fef2f2;
-    border: 1.5px solid #fca5a5;
-    color: #991b1b;
-  }
-  .sr-btn.active[data-st="buona"] {
-    background: #059669;
-    border-color: #1f2a5c;
-    color: #fff;
-    box-shadow: 0 0 0 2px #c8aede, 0 3px 8px rgba(5,150,105,0.35);
-    transform: translateY(-1px);
-  }
-  .sr-btn.active[data-st="sufficiente"] {
-    background: #eab308;
-    border-color: #1f2a5c;
-    color: #1f2a5c;
-    box-shadow: 0 0 0 2px #c8aede, 0 3px 8px rgba(234,179,8,0.35);
-    transform: translateY(-1px);
-  }
-  .sr-btn.active[data-st="ordinare"] {
-    background: #dc2626;
-    border-color: #c8aede;
-    color: #fff;
-    box-shadow: 0 0 0 2px #1f2a5c, 0 3px 8px rgba(220,38,38,0.35);
-    transform: translateY(-1px);
-  }
-
-  /* Tag stato nel riepilogo Scorte */
-  .sr-tag {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin-right: 5px;
-  }
-  .sr-tag.ordinare { background: #fee2e2; color: #991b1b; }
-  .sr-tag.sufficiente { background: #fef3c7; color: #854d0e; }
-  .sr-tag.buona { background: #d1fae5; color: #065f46; }
-  .sr-tag.iso { background: #ffe4e6; color: #be123c; }
+  /* Scorte: look vivace */
+  .sc-tab { background: linear-gradient(160deg, #ffffff, #efeaf9); border-color: #c8aede; }
+  .sc-tab.active { background: linear-gradient(135deg, #1f2a5c, #2d3d7e); color: #fff; border-color: #1f2a5c; box-shadow: 0 4px 10px rgba(31,42,92,0.35); }
+  .sc-sum { display: flex; gap: 6px; margin-bottom: 10px; }
+  .sc-sum span { flex: 1; text-align: center; padding: 9px 4px; border-radius: 12px; font-weight: 800; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+  .sum-o { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+  .sum-s { background: linear-gradient(135deg, #fde68a, #fbbf24); color: #451a03; }
+  .sum-b { background: linear-gradient(135deg, #34d399, #059669); color: #fff; }
+  .sc-item { border-left: 6px solid #c8aede; background: linear-gradient(100deg, #efeaf9 0%, #ffffff 65%); }
+  .sc-item.st-buona { border-left-color: #059669; background: linear-gradient(100deg, #d1fae5 0%, #ffffff 65%); }
+  .sc-item.st-suff { border-left-color: #f59e0b; background: linear-gradient(100deg, #fef3c7 0%, #ffffff 65%); }
+  .sc-item.st-ord { border-left-color: #dc2626; background: linear-gradient(100deg, #fee2e2 0%, #ffffff 65%); }
+  .sc-right { display: flex; align-items: center; gap: 6px; }
+  .sc-state { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .sc-state.none { background: #e9e1f7; color: #4c33c7; }
+  .sc-state.buona { background: #059669; color: #fff; }
+  .sc-state.suff { background: #fbbf24; color: #451a03; }
+  .sc-state.ord { background: #dc2626; color: #fff; }
+  .sc-buona { background: #ecfdf5; }
+  .sc-suff { background: #fffbeb; }
+  .sc-ord { background: #fef2f2; }
+  .sc-buona.on { background: linear-gradient(135deg, #34d399, #059669); box-shadow: 0 4px 10px rgba(5,150,105,0.4); }
+  .sc-suff.on { background: linear-gradient(135deg, #fde68a, #fbbf24); box-shadow: 0 4px 10px rgba(245,158,11,0.4); }
+  .sc-ord.on { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 4px 10px rgba(220,38,38,0.4); }
+  .sc-opt.on { transform: translateY(-1px); }
+  .iso-card { margin-top: 10px; padding: 12px; border-radius: 14px; background: linear-gradient(135deg, #c8aede 0%, #e9e1f7 100%); border: 2px solid #1f2a5c; box-shadow: 0 4px 12px rgba(31,42,92,0.15); }
+  .iso-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: #1f2a5c; margin-bottom: 10px; }
+  .iso-title svg { width: 22px; height: 22px; stroke: #1f2a5c; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .iso-row { display: flex; gap: 8px; }
+  .iso-row input { flex: 1; min-width: 0; }
+  .iso-add { padding: 0 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #1f2a5c, #4338ca); color: #fff; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+  .iso-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .iso-pill { display: inline-flex; align-items: center; gap: 8px; background: #1f2a5c; color: #fff; font-weight: 800; font-size: 16px; padding: 6px 6px 6px 14px; border-radius: 999px; }
+  .iso-x { width: 26px; height: 26px; border: none; border-radius: 50%; background: rgba(255,255,255,0.22); display: grid; place-items: center; cursor: pointer; touch-action: manipulation; }
+  .iso-x svg { width: 14px; height: 14px; stroke: #fff; fill: none; stroke-width: 2.6; stroke-linecap: round; pointer-events: none; }
+  .iso-empty { font-size: 12px; color: #4c33c7; font-weight: 700; }
+  .rp-what { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+  .rp-opt { padding: 14px; border-radius: 12px; border: 2px solid #c9d1f0; background: #fff; color: #1f2a5c; font-family: inherit; font-weight: 800; font-size: 14px; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .rp-opt.active { background: linear-gradient(135deg, #1f2a5c, #2d3d7e); color: #fff; border-color: #1f2a5c; box-shadow: 0 4px 10px rgba(31,42,92,0.3); }
 </style>
 </head>
 <body>
@@ -784,14 +591,21 @@
   <!-- Operatore attivo -->
   <div class="team-card">
     <div class="team-head">
-      <h1 class="team-title" id="mainHeaderTitle">Segnalazioni Cucina</h1>
+      <h1 class="team-title">Segnalazioni Cucina</h1>
       <span class="active-pill" id="activeWhoBadge"><span id="pillAv"></span><span id="activeWhoName"></span></span>
     </div>
-    <div class="sub-row"><p class="team-sub">Tocca un nome per cambiare operatore</p><button type="button" class="gear-btn" id="btnSettings" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
-    <div class="who-row" id="whoRow"></div>
+    <div class="sub-row"><p class="team-sub">Tocca un nome per cambiare operatore</p><button type="button" class="gear-btn" id="btnSettings" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+    <div class="who-row" id="whoRow">
+    </div>
   </div>
 
-  <!-- Data e Sincronizzazione -->
+  <div class="main-tabs">
+    <button type="button" class="mtab active" data-view="segn">Segnalazioni</button>
+    <button type="button" class="mtab" data-view="scorte">Scorte reparto</button>
+  </div>
+
+  <div id="viewSegn">
+  <!-- Data e Fascia Pasto -->
   <div class="bar">
     <div class="date-box">
       <label for="workDate">Data:</label>
@@ -800,10 +614,24 @@
     <button type="button" class="sync-chip" id="btnSync" data-state="off"><span class="dot"></span><span id="syncLabel">Solo locale</span></button>
   </div>
 
-  <!-- Switch Sezioni: Cucina / Scorte Reparto -->
-  <div class="main-tabs">
-    <button type="button" class="main-tab-btn active" data-maintab="cucina">Cucina &amp; Turni</button>
-    <button type="button" class="main-tab-btn" data-maintab="scorte">Scorte Reparto</button>
+  <div class="sec-label">Tap-Tap-Tap Segnalazioni</div>
+
+  <div class="grid">
+    <button type="button" class="tap-btn primary" id="btnOpenDish"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 1.5-3 4-3 7 0 2 1 3 3 3v8"/></svg></span><span class="tap-txt"><span class="tap-title">Vassoio / Piatto / Prodotto</span>
+      <span class="tap-desc">Primo, secondo, colazione, mancanti, varianti, letto &amp; foto</span></span>
+    </button>
+
+    <button type="button" class="tap-btn warn" id="btnOpenCart"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/></svg></span><span class="tap-txt"><span class="tap-title">Carrello</span>
+      <span class="tap-desc">Ritardo, sporco, chiusura, temperatura non adeguata o altro</span></span>
+    </button>
+
+    <button type="button" class="tap-btn alert" id="btnQuickTower"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5 6.5-5s6.5 1.5 6.5 5M17 4.5a3.5 3.5 0 0 1 0 7M18 15c2.5.5 3.5 2.3 3.5 5"/></svg></span><span class="tap-txt"><span class="tap-title">Scopertura 2 su 3 piani</span>
+      <span class="tap-desc">Scegli il piano scoperto</span></span>
+    </button>
+
+    <button type="button" class="tap-btn" id="btnFreeNote"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></span><span class="tap-txt"><span class="tap-title">Altro / Nota libera</span>
+      <span class="tap-desc">Segnalazione aggiuntiva o dettaglio rapido</span></span>
+    </button>
   </div>
 
   <!-- Pannello Azzera con password -->
@@ -824,14 +652,13 @@
       <h2 class="panel-title">Report per il responsabile</h2>
       <button type="button" class="close-x" data-close="reportPanel">Chiudi</button>
     </div>
-
-    <div class="sec-h" style="margin-top:4px;">Cosa includere nel PDF?</div>
-    <div class="pdf-scope-grid" id="pdfScopeGrid">
-      <button type="button" class="pdf-scope-btn" data-pdfscope="cucina">Solo Cucina / Turni</button>
-      <button type="button" class="pdf-scope-btn" data-pdfscope="scorte">Solo Scorte Reparto</button>
-      <button type="button" class="pdf-scope-btn active" data-pdfscope="entrambi">Entrambi</button>
+    <div class="sec-h">Cosa stampare?</div>
+    <div class="rp-what" id="rpWhat">
+      <button type="button" class="rp-opt" data-rpwhat="cucina">Solo Cucina / Turni</button>
+      <button type="button" class="rp-opt" data-rpwhat="scorte">Solo Scorte Reparto</button>
+      <button type="button" class="rp-opt active" data-rpwhat="both">Entrambi</button>
     </div>
-
+    <div id="rpDates">
     <div class="sec-h">Quali giorni?</div>
     <div class="row-2">
       <div><label class="lbl" for="rpFrom">Dal</label><input type="date" id="rpFrom"></div>
@@ -842,6 +669,7 @@
       <button type="button" class="quick-btn" data-rp="settimana">Questa settimana</button>
       <button type="button" class="quick-btn" data-rp="mese">Questo mese</button>
       <button type="button" class="quick-btn" data-rp="mesescorso">Mese scorso</button>
+    </div>
     </div>
     <p id="rpInfo" style="font-size:13px; font-weight:700; margin:0 0 12px; color:#1f2a5c;"></p>
     <button type="button" class="save-entry-btn" id="btnMakePdf">Crea PDF</button>
@@ -884,303 +712,199 @@
     <button type="button" class="save-entry-btn" id="btnSyncSave">Attiva</button>
   </div>
 
-  <!-- ==================== VISTA 1: CUCINA & TURNI ==================== -->
-  <div id="viewCucina">
-    <div class="sec-label">Tap-Tap-Tap Segnalazioni</div>
-
-    <div class="grid">
-      <button type="button" class="tap-btn primary" id="btnOpenDish"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 1.5-3 4-3 7 0 2 1 3 3 3v8"/></svg></span><span class="tap-txt"><span class="tap-title">Vassoio / Piatto / Prodotto</span>
-        <span class="tap-desc">Primo, secondo, colazione, mancanti, varianti, letto &amp; foto</span></span>
-      </button>
-
-      <button type="button" class="tap-btn warn" id="btnOpenCart"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/></svg></span><span class="tap-txt"><span class="tap-title">Carrello</span>
-        <span class="tap-desc">Ritardo, sporco, chiusura, temperatura non adeguata o altro</span></span>
-      </button>
-
-      <button type="button" class="tap-btn alert" id="btnQuickTower"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5 6.5-5s6.5 1.5 6.5 5M17 4.5a3.5 3.5 0 0 1 0 7M18 15c2.5.5 3.5 2.3 3.5 5"/></svg></span><span class="tap-txt"><span class="tap-title">Scopertura 2 su 3 piani</span>
-        <span class="tap-desc">Scegli il piano scoperto</span></span>
-      </button>
-
-      <button type="button" class="tap-btn" id="btnFreeNote"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></span><span class="tap-txt"><span class="tap-title">Altro / Nota libera</span>
-        <span class="tap-desc">Segnalazione aggiuntiva o dettaglio rapido</span></span>
-      </button>
+  <!-- Pannello Carrello (con temperatura) -->
+  <div class="panel" id="cartPanel">
+    <div class="panel-head">
+      <h2 class="panel-title">Segnalazione Carrello</h2>
+      <button type="button" class="close-x" data-close="cartPanel">Chiudi</button>
+    </div>
+    <div class="sec-h meal-h">Fascia pasto <small>(scegli tu)</small></div>
+    <div class="meals">
+      <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
+      <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
+      <button type="button" class="meal-btn" data-meal="Merenda">Merenda</button>
+      <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
     </div>
 
-    <!-- Pannello Carrello (con temperatura) -->
-    <div class="panel" id="cartPanel">
-      <div class="panel-head">
-        <h2 class="panel-title">Segnalazione Carrello</h2>
-        <button type="button" class="close-x" data-close="cartPanel">Chiudi</button>
-      </div>
-      <div class="sec-h meal-h">Fascia pasto <small>(scegli tu)</small></div>
-      <div class="meals">
-        <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
-        <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
-        <button type="button" class="meal-btn" data-meal="Merenda">Merenda</button>
-        <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
-      </div>
 
-      <div class="sec-h">Problematiche carrello <small>(anche più di una)</small></div>
-      <div class="chips" id="cartChips">
-        <button type="button" class="chip" data-val="Carrello in ritardo">Carrello in ritardo</button>
-        <button type="button" class="chip" data-val="Carrello bagnato / sporco">Carrello bagnato / sporco</button>
-        <button type="button" class="chip" data-val="Chiusura / guarnizione carrello">Chiusura / guarnizione</button>
-        <button type="button" class="chip" data-val="Altra problematica carrello">Altra problematica</button>
-      </div>
-
-      <div class="sec-h">Temperatura carrello</div>
-      <div class="chips" id="tempChips">
-        <button type="button" class="chip" data-val="Sotto temperatura minima ottimale">Sotto min. ottimale</button>
-        <button type="button" class="chip" data-val="Sopra temperatura massima ottimale">Sopra max. ottimale</button>
-        <button type="button" class="chip" data-val="Fuori range min/max">Fuori range min/max</button>
-      </div>
-
-      <div class="row-2" style="grid-template-columns: 1fr 1fr 1fr;">
-        <div>
-          <label class="lbl" for="tempRilevata">Rilevata (°C)</label>
-          <input type="number" step="0.1" id="tempRilevata" placeholder="Es. 54.0">
-        </div>
-        <div>
-          <label class="lbl" for="tempMin">Min. (°C)</label>
-          <input type="number" step="0.1" id="tempMin" placeholder="Es. 60.0">
-        </div>
-        <div>
-          <label class="lbl" for="tempMax">Max. (°C)</label>
-          <input type="number" step="0.1" id="tempMax" placeholder="Es. 65.0">
-        </div>
-      </div>
-
-      <div style="margin-bottom:10px;">
-        <label class="lbl" for="cartNote">Dettaglio / orario / note</label>
-        <input type="text" id="cartNote" placeholder="Es. Arrivato 20 min dopo, comparto primi...">
-      </div>
-
-      <button type="button" class="save-entry-btn" id="btnSaveCart">Salva Segnalazione Carrello</button>
+    <div class="sec-h">Problematiche carrello <small>(anche più di una)</small></div>
+    <div class="chips" id="cartChips">
+      <button type="button" class="chip" data-val="Carrello in ritardo">Carrello in ritardo</button>
+      <button type="button" class="chip" data-val="Carrello bagnato / sporco">Carrello bagnato / sporco</button>
+      <button type="button" class="chip" data-val="Chiusura / guarnizione carrello">Chiusura / guarnizione</button>
+      <button type="button" class="chip" data-val="Altra problematica carrello">Altra problematica</button>
     </div>
 
-    <!-- Pannello Nota libera -->
-    <div class="panel" id="notePanel">
-      <div class="panel-head">
-        <h2 class="panel-title">Altro / Nota libera</h2>
-        <button type="button" class="close-x" data-close="notePanel">Chiudi</button>
-      </div>
-      <div class="sec-h meal-h">Fascia pasto <small>(scegli tu)</small></div>
-      <div class="meals">
-        <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
-        <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
-        <button type="button" class="meal-btn" data-meal="Merenda">Merenda</button>
-        <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
-      </div>
-
-      <label class="lbl" for="freeNoteText">Scrivi la nota per il reparto/cucina</label>
-      <textarea id="freeNoteText" rows="3" placeholder="Scrivi qui..." style="margin-bottom:10px;"></textarea>
-      <button type="button" class="save-entry-btn" id="btnSaveNote">Salva Nota</button>
+    <div class="sec-h">Temperatura carrello</div>
+    <div class="chips" id="tempChips">
+      <button type="button" class="chip" data-val="Sotto temperatura minima ottimale">Sotto min. ottimale</button>
+      <button type="button" class="chip" data-val="Sopra temperatura massima ottimale">Sopra max. ottimale</button>
+      <button type="button" class="chip" data-val="Fuori range min/max">Fuori range min/max</button>
     </div>
 
-    <!-- Pannello Scopertura -->
-    <div class="panel" id="towerPanel">
-      <div class="panel-head">
-        <h2 class="panel-title">Scopertura 2 su 3 piani</h2>
-        <button type="button" class="close-x" data-close="towerPanel">Chiudi</button>
+    <div class="row-2" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div>
+        <label class="lbl" for="tempRilevata">Rilevata (°C)</label>
+        <input type="number" step="0.1" id="tempRilevata" placeholder="Es. 54.0">
       </div>
-      <div class="sec-h meal-h">Fascia pasto <small>(scegli tu)</small></div>
-      <div class="meals">
-        <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
-        <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
-        <button type="button" class="meal-btn" data-meal="Merenda">Merenda</button>
-        <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
+      <div>
+        <label class="lbl" for="tempMin">Min. (°C)</label>
+        <input type="number" step="0.1" id="tempMin" placeholder="Es. 60.0">
       </div>
-
-      <div class="sec-h">Quale piano è scoperto?</div>
-      <div class="floor-grid" id="floorGrid"></div>
-    </div>
-
-    <!-- Scheda Vassoio / Piatto / Prodotto -->
-    <div class="panel" id="dishPanel">
-      <div class="panel-head">
-        <h2 class="panel-title">Dettaglio Vassoio / Piatto / Prodotto</h2>
-        <button type="button" class="close-x" data-close="dishPanel">Chiudi</button>
-      </div>
-
-      <label class="lbl">Fascia pasto</label>
-      <div class="meals" style="margin-bottom:12px;">
-        <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
-        <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
-        <button type="button" class="meal-btn" data-meal="Merenda">Merenda</button>
-        <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
-      </div>
-
-      <label class="lbl">Tap rapidi tipo anomalia / mancante / variante (anche più di uno)</label>
-      <div class="chips" id="typeChips">
-        <button type="button" class="chip" data-val="Primo sbagliato">Primo sbagliato</button>
-        <button type="button" class="chip" data-val="Secondo sbagliato">Secondo sbagliato</button>
-        <button type="button" class="chip" data-val="Colazione sbagliata">Colazione sbagliata</button>
-        <button type="button" class="chip" data-val="Manca pane">Manca pane</button>
-        <button type="button" class="chip" data-val="Manca grissini">Manca grissini</button>
-        <button type="button" class="chip" data-val="Manca frutta">Manca frutta</button>
-        <button type="button" class="chip" data-val="Manca zucchero">Manca zucchero</button>
-        <button type="button" class="chip" data-val="Manca caffè/tè">Manca caffè/tè</button>
-        <button type="button" class="chip" data-val="Frutta fresca ≠ Frullato">Frutta fresca ≠ Frullato</button>
-        <button type="button" class="chip" data-val="Fette normali ≠ Integrali/Senza sale">Fette normali ≠ Integrali/Senza sale</button>
-      </div>
-
-      <div style="margin-bottom:10px;">
-        <label class="lbl">Letto</label>
-        <div class="bed-display" id="bedDisplay"><button type="button" class="bd-pre" id="bedPrefix"><span id="bpText">43</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button><span class="bd-d" id="bd0">–</span><span class="bd-d" id="bd1">–</span></div>
-        <div class="bed-hint" id="bedHint"></div>
-        <div class="numpad" id="bedPad">
-          <button type="button" class="np" data-np="1">1</button>
-          <button type="button" class="np" data-np="2">2</button>
-          <button type="button" class="np" data-np="3">3</button>
-          <button type="button" class="np" data-np="4">4</button>
-          <button type="button" class="np" data-np="5">5</button>
-          <button type="button" class="np" data-np="6">6</button>
-          <button type="button" class="np" data-np="7">7</button>
-          <button type="button" class="np" data-np="8">8</button>
-          <button type="button" class="np" data-np="9">9</button>
-          <button type="button" class="np np-fn" data-np="back" aria-label="Cancella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M18 9l-6 6M12 9l6 6"/></svg></button>
-          <button type="button" class="np" data-np="0">0</button>
-          <button type="button" class="np np-fn" data-np="clear">Azzera</button>
-        </div>
-      </div>
-
-      <div class="row-2" style="grid-template-columns: 1fr 1fr;">
-        <div>
-          <label class="lbl" for="arrivedX">Arrivato (X)</label>
-          <input type="text" id="arrivedX" placeholder="Es. Frutta fresca / Pasta...">
-        </div>
-        <div>
-          <label class="lbl" for="expectedY">Al posto di / Previsto (Y)</label>
-          <input type="text" id="expectedY" placeholder="Es. Frullato / Semolino...">
-        </div>
-      </div>
-
-      <div class="photo-box">
-        <div class="photo-row">
-          <label class="photo-btn">Scatta foto<input type="file" id="ticketPhoto" accept="image/*" capture="environment"></label>
-          <label class="photo-btn">Galleria<input type="file" id="ticketPhotoGallery" accept="image/*"></label>
-        </div>
-        <div style="font-size:11px; color:var(--muted); margin-top:4px;">Scatta o allega la foto del bigliettino ordine paziente</div>
-        <img id="photoPreview" class="photo-prev" alt="Anteprima bigliettino">
-      </div>
-
-      <button type="button" class="save-entry-btn" id="btnSaveDish">Salva Segnalazione</button>
-    </div>
-
-    <!-- Elenco segnalazioni -->
-    <div class="list-card">
-      <div class="list-head">
-        <strong style="font-size:14px;">Segnalazioni della data</strong>
-        <span class="badge" id="countBadge">0 voci</span>
-      </div>
-      <div id="entriesList">
-        <div style="font-size:12px; color:var(--muted); padding:8px 0;">Nessuna segnalazione registrata per questa data.</div>
+      <div>
+        <label class="lbl" for="tempMax">Max. (°C)</label>
+        <input type="number" step="0.1" id="tempMax" placeholder="Es. 65.0">
       </div>
     </div>
+
+    <div style="margin-bottom:10px;">
+      <label class="lbl" for="cartNote">Dettaglio / orario / note</label>
+      <input type="text" id="cartNote" placeholder="Es. Arrivato 20 min dopo, comparto primi...">
+    </div>
+
+    <button type="button" class="save-entry-btn" id="btnSaveCart">Salva Segnalazione Carrello</button>
   </div>
 
-  <!-- ==================== VISTA 2: SCORTE REPARTO ==================== -->
-  <div id="viewScorte" style="display:none;">
-    <div class="sr-alert">⚠️ Limitare la quantità al minimo necessario in caso di isolamento</div>
-
-    <div class="iso-strip" id="isoStrip" aria-label="Stanze in isolamento della data">
-      <span class="iso-strip-lbl">Isolamento:</span>
-      <span class="iso-strip-empty">Nessuna stanza in isolamento</span>
+  <!-- Pannello Nota libera -->
+  <div class="panel" id="notePanel">
+    <div class="panel-head">
+      <h2 class="panel-title">Altro / Nota libera</h2>
+      <button type="button" class="close-x" data-close="notePanel">Chiudi</button>
+    </div>
+    <div class="sec-h meal-h">Fascia pasto <small>(scegli tu)</small></div>
+    <div class="meals">
+      <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
+      <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
+      <button type="button" class="meal-btn" data-meal="Merenda">Merenda</button>
+      <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
     </div>
 
-    <div class="sec-label">Tap-Tap-Tap Scorte &amp; Isolamento</div>
-
-    <div class="grid">
-      <button type="button" class="tap-btn" id="btnSrMonouso" data-open-srcat="Monouso">
-        <span class="tap-top">
-          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
-          <span class="tap-count" id="badgeSrMonouso">0 voci</span>
-        </span>
-        <span class="tap-txt">
-          <span class="tap-title">Monouso</span>
-          <span class="tap-desc">Pappagalli, padelle, traversine, pannolini, guanti</span>
-        </span>
-      </button>
-
-      <button type="button" class="tap-btn" id="btnSrBiancheria" data-open-srcat="Biancheria">
-        <span class="tap-top">
-          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span>
-          <span class="tap-count" id="badgeSrBiancheria">0 voci</span>
-        </span>
-        <span class="tap-txt">
-          <span class="tap-title">Biancheria</span>
-          <span class="tap-desc">Copriletti, lenzuola, federe, camici</span>
-        </span>
-      </button>
-
-      <button type="button" class="tap-btn" id="btnSrConforto" data-open-srcat="Generi di Conforto">
-        <span class="tap-top">
-          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span>
-          <span class="tap-count" id="badgeSrConforto">0 voci</span>
-        </span>
-        <span class="tap-txt">
-          <span class="tap-title">Generi di Conforto</span>
-          <span class="tap-desc">Grissini, acqua, zucchero, latte, caffè, tè, camomilla</span>
-        </span>
-      </button>
-
-      <button type="button" class="tap-btn" id="btnSrIso">
-        <span class="tap-top">
-          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
-          <span class="tap-count" id="badgeSrIso">0 stanze</span>
-        </span>
-        <span class="tap-txt">
-          <span class="tap-title">Stanza in Isolamento</span>
-          <span class="tap-desc">Aggiungi ed elenca le stanze in isolamento</span>
-        </span>
-      </button>
-    </div>
-
-    <!-- Pannello Categoria Scorte selezionata -->
-    <div class="panel" id="srCatPanel">
-      <div class="panel-head">
-        <h2 class="panel-title" id="srCatPanelTitle">Scorte</h2>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button type="button" class="sr-add" id="btnSrPanelAdd">+ Voce</button>
-          <button type="button" class="close-x" data-close="srCatPanel">Chiudi</button>
-        </div>
-      </div>
-      <div id="srCatPanelBody"></div>
-    </div>
-
-    <!-- Pannello Stanze in Isolamento -->
-    <div class="panel" id="isoPanel">
-      <div class="panel-head">
-        <h2 class="panel-title">Stanze in Isolamento</h2>
-        <button type="button" class="close-x" data-close="isoPanel">Chiudi</button>
-      </div>
-      <div class="iso-form">
-        <input type="text" class="iso-input" id="isoRoomInput" placeholder="Numero stanza (es. 4305)" maxlength="20" autocomplete="off">
-        <button type="button" class="iso-add-btn" id="btnAddIso">+ Aggiungi stanza</button>
-      </div>
-      <div class="iso-list" id="isoList"></div>
-    </div>
-
-    <!-- Riepilogo Scorte & Isolamento della data -->
-    <div class="list-card">
-      <div class="list-head">
-        <strong style="font-size:14px;">Riepilogo scorte &amp; isolamento</strong>
-        <span class="badge" id="srSummaryBadge">0 voci</span>
-      </div>
-      <div id="srSummaryList">
-        <div style="font-size:12px; color:var(--muted); padding:8px 0;">Nessuna scorta o stanza in isolamento registrata per questa data.</div>
-      </div>
-    </div>
+    <label class="lbl" for="freeNoteText">Scrivi la nota per il reparto/cucina</label>
+    <textarea id="freeNoteText" rows="3" placeholder="Scrivi qui..." style="margin-bottom:10px;"></textarea>
+    <button type="button" class="save-entry-btn" id="btnSaveNote">Salva Nota</button>
   </div>
 
-  <!-- ==================== AZIONI FINALI (COMUNI A ENTRAMBE LE SEZIONI) ==================== -->
+  <!-- Pannello Scopertura -->
+  <div class="panel" id="towerPanel">
+    <div class="panel-head">
+      <h2 class="panel-title">Scopertura 2 su 3 piani</h2>
+      <button type="button" class="close-x" data-close="towerPanel">Chiudi</button>
+    </div>
+    <div class="sec-h meal-h">Fascia pasto <small>(scegli tu)</small></div>
+    <div class="meals">
+      <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
+      <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
+      <button type="button" class="meal-btn" data-meal="Merenda">Merenda</button>
+      <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
+    </div>
+
+    <div class="sec-h">Quale piano è scoperto?</div>
+    <div class="floor-grid" id="floorGrid"></div>
+  </div>
+
+  <!-- Scheda Vassoio / Piatto / Prodotto -->
+  <div class="panel" id="dishPanel">
+    <div class="panel-head">
+      <h2 class="panel-title">Dettaglio Vassoio / Piatto / Prodotto</h2>
+      <button type="button" class="close-x" data-close="dishPanel">Chiudi</button>
+    </div>
+
+    <label class="lbl">Fascia pasto</label>
+    <div class="meals" style="margin-bottom:12px;">
+      <button type="button" class="meal-btn" data-meal="Colazione">Colazione</button>
+      <button type="button" class="meal-btn" data-meal="Pranzo">Pranzo</button>
+      <button type="button" class="meal-btn" data-meal="Merenda">Merenda</button>
+      <button type="button" class="meal-btn" data-meal="Cena">Cena</button>
+    </div>
+
+    <label class="lbl">Tap rapidi tipo anomalia / mancante / variante (anche più di uno)</label>
+    <div class="chips" id="typeChips">
+      <button type="button" class="chip" data-val="Primo sbagliato">Primo sbagliato</button>
+      <button type="button" class="chip" data-val="Secondo sbagliato">Secondo sbagliato</button>
+      <button type="button" class="chip" data-val="Colazione sbagliata">Colazione sbagliata</button>
+      <button type="button" class="chip" data-val="Manca pane">Manca pane</button>
+      <button type="button" class="chip" data-val="Manca grissini">Manca grissini</button>
+      <button type="button" class="chip" data-val="Manca frutta">Manca frutta</button>
+      <button type="button" class="chip" data-val="Manca zucchero">Manca zucchero</button>
+      <button type="button" class="chip" data-val="Manca caffè/tè">Manca caffè/tè</button>
+      <button type="button" class="chip" data-val="Frutta fresca ≠ Frullato">Frutta fresca ≠ Frullato</button>
+      <button type="button" class="chip" data-val="Fette normali ≠ Integrali/Senza sale">Fette normali ≠ Integrali/Senza sale</button>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label class="lbl">Letto</label>
+      <div class="bed-display" id="bedDisplay"><button type="button" class="bd-pre" id="bedPrefix"><span id="bpText">43</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button><span class="bd-d" id="bd0">–</span><span class="bd-d" id="bd1">–</span></div>
+      <div class="bed-hint" id="bedHint"></div>
+      <div class="numpad" id="bedPad">
+        <button type="button" class="np" data-np="1">1</button>
+        <button type="button" class="np" data-np="2">2</button>
+        <button type="button" class="np" data-np="3">3</button>
+        <button type="button" class="np" data-np="4">4</button>
+        <button type="button" class="np" data-np="5">5</button>
+        <button type="button" class="np" data-np="6">6</button>
+        <button type="button" class="np" data-np="7">7</button>
+        <button type="button" class="np" data-np="8">8</button>
+        <button type="button" class="np" data-np="9">9</button>
+        <button type="button" class="np np-fn" data-np="back" aria-label="Cancella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M18 9l-6 6M12 9l6 6"/></svg></button>
+        <button type="button" class="np" data-np="0">0</button>
+        <button type="button" class="np np-fn" data-np="clear">Azzera</button>
+      </div>
+    </div>
+
+    <div class="row-2" style="grid-template-columns: 1fr 1fr;">
+      <div>
+        <label class="lbl" for="arrivedX">Arrivato (X)</label>
+        <input type="text" id="arrivedX" placeholder="Es. Frutta fresca / Pasta...">
+      </div>
+      <div>
+        <label class="lbl" for="expectedY">Al posto di / Previsto (Y)</label>
+        <input type="text" id="expectedY" placeholder="Es. Frullato / Semolino...">
+      </div>
+    </div>
+
+    <div class="photo-box">
+      <div class="photo-row">
+        <label class="photo-btn">Scatta foto<input type="file" id="ticketPhoto" accept="image/*" capture="environment"></label>
+        <label class="photo-btn">Galleria<input type="file" id="ticketPhotoGallery" accept="image/*"></label>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-top:4px;">Scatta o allega la foto del bigliettino ordine paziente</div>
+      <img id="photoPreview" class="photo-prev" alt="Anteprima bigliettino">
+    </div>
+
+    <button type="button" class="save-entry-btn" id="btnSaveDish">Salva Segnalazione</button>
+  </div>
+
+  <!-- Elenco segnalazioni -->
   <div class="list-card">
-    <div class="actions" style="margin-top:0;">
+    <div class="list-head">
+      <strong style="font-size:14px;">Segnalazioni della data</strong>
+      <span class="badge" id="countBadge">0 voci</span>
+    </div>
+    <div id="entriesList">
+      <div style="font-size:12px; color:var(--muted); padding:8px 0;">Nessuna segnalazione registrata per questa data.</div>
+    </div>
+
+    <div class="actions">
       <button type="button" class="act-btn btn-rep" id="btnReport">Invia a responsabile (PDF)</button>
       <button type="button" class="act-btn btn-rst" id="btnClearDate" style="grid-column: 1 / -1;">Azzera Data</button>
     </div>
   </div>
+  </div>
 
+  <div id="viewScorte" hidden>
+    <div class="scorte-warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span>Limitare la quantità al minimo necessario in caso di isolamento</span></div>
+    <div class="iso-card">
+      <div class="iso-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Stanza in Isolamento</span></div>
+      <div class="iso-row">
+        <input type="text" id="isoNew" inputmode="numeric" maxlength="6" placeholder="N. stanza (es. 4312)" autocomplete="off">
+        <button type="button" class="iso-add" id="btnIsoAdd">+ Aggiungi stanza</button>
+      </div>
+      <div class="iso-list" id="isoList"></div>
+    </div>
+    <div class="sc-tabs" id="scTabs"></div>
+    <div id="scBody"></div>
+    <div class="sync-chip sc-sync" id="scSync" data-state="off"><span class="dot"></span><span>Solo locale</span></div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1189,15 +913,16 @@
 <script>
 (function() {
   const STORAGE_KEY = 'cucina_staffetta_v1';
-  const SCORTE_KEY = 'cucina_scorte_v1';
   const WHO_KEY = 'cucina_staffetta_who_v1';
 
+  // Avatar incorporati, tutto offline. Per scambiare i volti basta invertire i valori qui sotto.
   const AV = {
     Massimiliano: 'data:image/jpeg;base64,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',
-    Gioia: 'data:image/jpeg;base64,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',
-    Giuseppe: 'data:image/jpeg;base64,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'
+    Gioia: 'data:image/jpeg;base64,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',
+    Giuseppe: 'data:image/jpeg;base64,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'
   };
 
+  // Memoria locale con fallback in RAM se localStorage non e' disponibile
   const mem = {};
   const store = {
     get(k) {
@@ -1210,7 +935,7 @@
     }
   };
 
-  // ===== Operatori e impostazioni =====
+  // ===== Operatori e impostazioni (modificabili da chi usa l'app) =====
   const OPS_KEY = 'cucina_ops_v1';
   const CFG_KEY = 'cucina_cfg_v1';
   const DEF_OPS = [
@@ -1381,6 +1106,12 @@
     reader.readAsDataURL(file);
   }
 
+  document.getElementById('viewScorte').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'scNewName') { const b = document.getElementById('btnScAddOk'); if (b) b.click(); }
+    if (e.target.id === 'isoNew') isoAdd();
+  });
+
   const opListEl = document.getElementById('opList');
   opListEl.addEventListener('input', (e) => {
     const id = e.target.getAttribute('data-op-name');
@@ -1436,77 +1167,6 @@
 
   let currentMeal = '';
   let currentPhotoData = '';
-  let activeMainTab = 'cucina';
-  let activeSrCat = 'Monouso';
-  let pdfScope = 'entrambi';
-
-  // ===== Gestione tasto Indietro Android (PWA / WebView / Cordova) =====
-  let lastBackAt = 0;
-  function pushNavGuard() {
-    try {
-      if (!history.state || history.state.nav !== 'guard') {
-        history.pushState({ nav: 'guard' }, '');
-      }
-    } catch (e) {}
-  }
-  try {
-    history.replaceState({ nav: 'root' }, '');
-    history.pushState({ nav: 'guard' }, '');
-  } catch (e) {}
-
-  function hasOpenPanel() {
-    return !!document.querySelector('.panel.open');
-  }
-
-  function handleAppBack(fromPopstate) {
-    const openPanel = document.querySelector('.panel.open');
-    if (openPanel) {
-      openPanel.classList.remove('open');
-      if (fromPopstate) pushNavGuard();
-      return true;
-    }
-    if (activeMainTab !== 'cucina') {
-      switchMainTab('cucina', true);
-      if (fromPopstate) pushNavGuard();
-      return true;
-    }
-    const now = Date.now();
-    if (now - lastBackAt < 2000) {
-      if (navigator.app && typeof navigator.app.exitApp === 'function') {
-        navigator.app.exitApp();
-        return true;
-      }
-      if (!fromPopstate) {
-        try { history.back(); } catch (e) {}
-      }
-      return false;
-    }
-    lastBackAt = now;
-    showToast('Premi ancora Indietro per uscire');
-    if (fromPopstate) pushNavGuard();
-    return true;
-  }
-
-  window.addEventListener('popstate', function() {
-    handleAppBack(true);
-  });
-  document.addEventListener('backbutton', function(e) {
-    if (handleAppBack(false)) {
-      e.preventDefault();
-    }
-  }, false);
-
-  function switchMainTab(tab, skipPush) {
-    activeMainTab = tab;
-    document.querySelectorAll('.main-tab-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-maintab') === tab);
-    });
-    document.getElementById('viewCucina').style.display = tab === 'cucina' ? 'block' : 'none';
-    document.getElementById('viewScorte').style.display = tab === 'scorte' ? 'block' : 'none';
-    document.getElementById('mainHeaderTitle').textContent = tab === 'cucina' ? 'Segnalazioni Cucina' : 'Scorte Reparto';
-    showOnlyPanel('', true);
-    if (tab === 'scorte' && !skipPush) pushNavGuard();
-  }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -1551,270 +1211,15 @@
     return false;
   }
 
-  // ===== SCORTE REPARTO & STANZE IN ISOLAMENTO =====
-  const SCORTE_INIT = {
-    'Monouso': ['Pappagalli', 'Padella', 'Arcella', 'Bricchi Millesimati', 'Traversine', 'Pannolini L', 'Pannolini M', 'Pannolini S', 'Pannolini Donna', 'Salviettine umidificate', 'Pannetti', 'Guanti L', 'Guanti M', 'Guanti S'],
-    'Biancheria': ['Copriletti', 'Lenzuola', 'Federe', 'Camici'],
-    'Generi di Conforto': ['Grissini', 'Acqua naturale', 'Zucchero', 'Latte', 'Caffè', 'Tè', 'Camomilla', 'Bustine di limone', 'Aceto', "Caffè d'orzo", 'Marmellatine']
-  };
-  const SCORTE_COLORS = {
-    'Monouso': '#2563eb',
-    'Biancheria': '#9333ea',
-    'Generi di Conforto': '#ea580c'
-  };
-  const SCORTE_STATES = [['buona', 'Buona'], ['sufficiente', 'Sufficiente'], ['ordinare', 'Ordinare']];
-
-  function loadScorteMap() {
-    try {
-      const m = JSON.parse(store.get(SCORTE_KEY) || '{}');
-      return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
-    } catch (e) { return {}; }
-  }
-  function saveScorteMap(m) {
-    store.set(SCORTE_KEY, JSON.stringify(m));
-  }
-  function normalizeIsoList(raw) {
-    if (!Array.isArray(raw)) return [];
-    return raw.map(x => {
-      if (typeof x === 'string') return { room: x.trim(), who: '', ts: 0 };
-      if (x && typeof x === 'object' && x.room) return { room: String(x.room).trim(), who: x.who || '', ts: x.ts || 0 };
-      return null;
-    }).filter(x => x && x.room);
-  }
-  function getDayScorte(d) {
-    const m = loadScorteMap();
-    const cur = m[d] || {};
-    const out = {};
-    Object.keys(SCORTE_INIT).forEach(cat => {
-      out[cat] = {};
-      SCORTE_INIT[cat].forEach(it => {
-        out[cat][it] = (cur[cat] && cur[cat][it]) ? cur[cat][it] : null;
-      });
-      if (cur[cat] && typeof cur[cat] === 'object') {
-        Object.keys(cur[cat]).forEach(it => {
-          if (!(it in out[cat])) out[cat][it] = cur[cat][it];
-        });
-      }
-    });
-    out._isolamento = normalizeIsoList(cur._isolamento);
-    return out;
-  }
-  function setDayScorte(d, obj) {
-    const m = loadScorteMap();
-    m[d] = obj;
-    saveScorteMap(m);
-  }
-  function scorteKeyEnc(cat, item) {
-    return encodeURIComponent(cat) + '__' + encodeURIComponent(item);
-  }
-  function pushScorteItem(d, cat, item, val) {
-    if (!syncOn()) return;
-    const url = SYNC_URL + '/' + roomCode() + '/_scorte/' + d + '/' + scorteKeyEnc(cat, item) + '.json';
-    fetch(url, { method: 'PUT', body: JSON.stringify(val) }).catch(() => {});
-  }
-  function pushScorteIso(d, list) {
-    if (!syncOn()) return;
-    const url = SYNC_URL + '/' + roomCode() + '/_scorte/' + d + '/_isolamento.json';
-    fetch(url, { method: 'PUT', body: JSON.stringify(list) }).catch(() => {});
-  }
-  function removeRemoteScorte(d) {
-    if (!syncOn()) return;
-    const url = SYNC_URL + '/' + roomCode() + '/_scorte/' + d + '.json';
-    fetch(url, { method: 'DELETE' }).catch(() => {});
+  function detectMealByHour() {
+    const h = new Date().getHours();
+    if (h < 11) return 'Colazione';
+    if (h < 16) return 'Pranzo';
+    return 'Cena';
   }
 
-  function renderIso() {
-    const d = dateInput.value;
-    const data = getDayScorte(d);
-    const list = normalizeIsoList(data._isolamento);
-    const badge = document.getElementById('badgeSrIso');
-    if (badge) {
-      badge.textContent = list.length + (list.length === 1 ? ' stanza' : ' stanze');
-      badge.classList.toggle('has', list.length > 0);
-    }
-    const strip = document.getElementById('isoStrip');
-    if (strip) {
-      if (!list.length) {
-        strip.innerHTML = '<span class="iso-strip-lbl">Isolamento:</span><span class="iso-strip-empty">Nessuna stanza in isolamento</span>';
-      } else {
-        strip.innerHTML = '<span class="iso-strip-lbl">Isolamento:</span>' + list.map((item, idx) =>
-          '<button type="button" class="iso-strip-chip" data-iso-del="' + idx + '" title="Rimuovi Stanza ' + escapeHtml(item.room) + '">Stanza ' + escapeHtml(item.room) + ' <span class="iso-strip-x">×</span></button>'
-        ).join('');
-      }
-    }
-    const el = document.getElementById('isoList');
-    if (!el) return;
-    if (!list.length) {
-      el.innerHTML = '<span class="iso-empty">Nessuna stanza in isolamento per questa data.</span>';
-      return;
-    }
-    el.innerHTML = list.map((item, idx) =>
-      '<span class="iso-pill">Stanza ' + escapeHtml(item.room) +
-      (item.who ? ' <small>(' + escapeHtml(item.who) + ')</small>' : '') +
-      '<button type="button" class="iso-del-btn" data-iso-del="' + idx + '" aria-label="Rimuovi stanza ' + escapeHtml(item.room) + '">×</button></span>'
-    ).join('');
-  }
 
-  function addIsoRoom() {
-    const inp = document.getElementById('isoRoomInput');
-    if (!inp) return;
-    const room = inp.value.trim();
-    if (!room) {
-      showToast('Inserisci il numero della stanza');
-      inp.focus();
-      return;
-    }
-    const d = dateInput.value;
-    const data = getDayScorte(d);
-    const list = normalizeIsoList(data._isolamento);
-    if (list.some(x => x.room.toLowerCase() === room.toLowerCase())) {
-      showToast('Stanza ' + room + ' già presente');
-      return;
-    }
-    list.push({ room: room, who: currentWho, ts: Date.now() });
-    data._isolamento = list;
-    setDayScorte(d, data);
-    inp.value = '';
-    renderScorte();
-    pushScorteIso(d, list);
-    showToast('Stanza ' + room + ' aggiunta');
-  }
-
-  function removeIsoRoom(idx) {
-    const d = dateInput.value;
-    const data = getDayScorte(d);
-    const list = normalizeIsoList(data._isolamento);
-    if (idx < 0 || idx >= list.length) return;
-    const removed = list.splice(idx, 1)[0];
-    data._isolamento = list;
-    setDayScorte(d, data);
-    renderScorte();
-    pushScorteIso(d, list);
-    if (removed) showToast('Rimossa stanza ' + removed.room);
-  }
-
-  function openScorteCat(cat) {
-    activeSrCat = cat;
-    const panel = document.getElementById('srCatPanel');
-    const title = document.getElementById('srCatPanelTitle');
-    if (panel) panel.style.setProperty('--tc', SCORTE_COLORS[cat] || '#1f2a5c');
-    if (title) title.textContent = cat;
-    renderSrCatBody();
-    showOnlyPanel('srCatPanel');
-  }
-
-  function renderSrCatBody() {
-    const d = dateInput.value;
-    const data = getDayScorte(d);
-    const cat = activeSrCat;
-    const body = document.getElementById('srCatPanelBody');
-    if (!body || !data[cat]) return;
-    body.innerHTML = Object.entries(data[cat]).map(([item, st]) => {
-      const val = st && st.status ? st.status : null;
-      const who = st && st.who ? ' <small style="color:#4b5563;font-weight:700;">(' + escapeHtml(st.who) + ')</small>' : '';
-      const btns = SCORTE_STATES.map(([k, label]) =>
-        '<button type="button" class="sr-btn' + (val === k ? ' active' : '') + '" data-st="' + k + '" data-sr-cat="' + escapeHtml(cat) + '" data-sr-item="' + escapeHtml(item) + '">' + label + '</button>'
-      ).join('');
-      return '<div class="sr-row"><span class="sr-name">' + escapeHtml(item) + who + '</span><div class="sr-btns">' + btns + '</div></div>';
-    }).join('');
-  }
-
-  function renderScorte() {
-    renderIso();
-    renderSrCatBody();
-    const d = dateInput.value;
-    const data = getDayScorte(d);
-    const badgeIds = {
-      'Monouso': 'badgeSrMonouso',
-      'Biancheria': 'badgeSrBiancheria',
-      'Generi di Conforto': 'badgeSrConforto'
-    };
-    const summaryRows = [];
-    const stText = { ordinare: 'Ordinare', sufficiente: 'Sufficiente', buona: 'Buona' };
-    const stOrd = { ordinare: 0, sufficiente: 1, buona: 2 };
-
-    const isoList = normalizeIsoList(data._isolamento);
-    isoList.forEach((r, idx) => {
-      summaryRows.push({
-        ord: -1,
-        html: '<div class="entry" style="--wc:#e11d48;"><div class="entry-main"><div><span class="sr-tag iso">Isolamento</span><strong>Stanza ' + escapeHtml(r.room) + '</strong></div>' +
-              (r.who ? '<div class="entry-meta">' + avatarImg(r.who, 'entry-av') + '<strong>' + escapeHtml(r.who) + '</strong></div>' : '') +
-              '</div><button type="button" class="del-btn" data-iso-del="' + idx + '">Rimuovi</button></div>'
-      });
-    });
-
-    Object.keys(badgeIds).forEach(cat => {
-      const items = data[cat] || {};
-      let activeCount = 0;
-      Object.entries(items).forEach(([item, st]) => {
-        if (st && st.status) {
-          activeCount++;
-          summaryRows.push({
-            ord: stOrd[st.status] ?? 9,
-            html: '<div class="entry" style="--wc:' + (SCORTE_COLORS[cat] || '#1f2a5c') + ';"><div class="entry-main"><div><span class="sr-tag ' + escapeHtml(st.status) + '">' + escapeHtml(stText[st.status] || st.status) + '</span><strong>' + escapeHtml(item) + '</strong> <small style="color:var(--muted);">(' + escapeHtml(cat) + ')</small></div>' +
-                  (st.who ? '<div class="entry-meta">' + avatarImg(st.who, 'entry-av') + '<strong>' + escapeHtml(st.who) + '</strong></div>' : '') +
-                  '</div><button type="button" class="del-btn" data-sr-clear-cat="' + escapeHtml(cat) + '" data-sr-clear-item="' + escapeHtml(item) + '">Azzera</button></div>'
-          });
-        }
-      });
-      const bEl = document.getElementById(badgeIds[cat]);
-      if (bEl) {
-        bEl.textContent = activeCount + (activeCount === 1 ? ' voce' : ' voci');
-        bEl.classList.toggle('has', activeCount > 0);
-      }
-    });
-
-    summaryRows.sort((a, b) => a.ord - b.ord);
-    const sumBadge = document.getElementById('srSummaryBadge');
-    const sumList = document.getElementById('srSummaryList');
-    if (sumBadge) sumBadge.textContent = summaryRows.length + (summaryRows.length === 1 ? ' voce' : ' voci');
-    if (sumList) {
-      sumList.innerHTML = summaryRows.length
-        ? summaryRows.map(x => x.html).join('')
-        : '<div style="font-size:12px; color:var(--muted); padding:8px 0;">Nessuna scorta o stanza in isolamento registrata per questa data.</div>';
-    }
-  }
-
-  function toggleScorteState(cat, item, key) {
-    const d = dateInput.value;
-    const data = getDayScorte(d);
-    if (!data[cat]) data[cat] = {};
-    const cur = data[cat][item] && data[cat][item].status;
-    const next = cur === key ? null : { status: key, who: currentWho, ts: Date.now() };
-    data[cat][item] = next;
-    setDayScorte(d, data);
-    renderScorte();
-    pushScorteItem(d, cat, item, next);
-  }
-
-  function clearScorteItem(cat, item) {
-    const d = dateInput.value;
-    const data = getDayScorte(d);
-    if (!data[cat]) return;
-    data[cat][item] = null;
-    setDayScorte(d, data);
-    renderScorte();
-    pushScorteItem(d, cat, item, null);
-  }
-
-  function addScorteCustom(cat) {
-    const v = prompt('Nuova voce per ' + cat + ':');
-    if (!v) return;
-    const clean = v.trim();
-    if (!clean) return;
-    const d = dateInput.value;
-    const data = getDayScorte(d);
-    if (!data[cat]) data[cat] = {};
-    if (clean in data[cat]) { showToast('Voce già presente'); return; }
-    const val = { status: 'ordinare', who: currentWho, ts: Date.now() };
-    data[cat][clean] = val;
-    setDayScorte(d, data);
-    renderScorte();
-    pushScorteItem(d, cat, clean, val);
-    showToast('Aggiunto: ' + clean);
-  }
-
-  // Data odierna
+  // Data odierna e pasto automatico
   const dateInput = document.getElementById('workDate');
   const nowObj = new Date();
   const yyyy = nowObj.getFullYear();
@@ -1825,73 +1230,11 @@
   renderWho();
   renderBedPad();
   renderWards();
-  renderScorte();
-
-  const isoInputEl = document.getElementById('isoRoomInput');
-  if (isoInputEl) {
-    isoInputEl.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addIsoRoom();
-      }
-    });
-  }
 
   // Event delegation sul document
   document.addEventListener('click', function(ev) {
     const target = ev.target.closest('button');
     if (!target) return;
-
-    if (target.matches('.main-tab-btn')) {
-      switchMainTab(target.getAttribute('data-maintab'));
-      return;
-    }
-
-    if (target.hasAttribute('data-open-srcat')) {
-      openScorteCat(target.getAttribute('data-open-srcat'));
-      return;
-    }
-
-    if (target.id === 'btnSrPanelAdd') {
-      addScorteCustom(activeSrCat);
-      return;
-    }
-
-    if (target.id === 'btnSrIso') {
-      showOnlyPanel('isoPanel');
-      const inp = document.getElementById('isoRoomInput');
-      if (inp) inp.focus();
-      return;
-    }
-
-    if (target.id === 'btnAddIso') {
-      addIsoRoom();
-      return;
-    }
-
-    if (target.hasAttribute('data-iso-del')) {
-      removeIsoRoom(parseInt(target.getAttribute('data-iso-del'), 10));
-      return;
-    }
-
-    if (target.hasAttribute('data-sr-clear-cat')) {
-      clearScorteItem(target.getAttribute('data-sr-clear-cat'), target.getAttribute('data-sr-clear-item'));
-      return;
-    }
-
-    if (target.matches('.pdf-scope-btn')) {
-      pdfScope = target.getAttribute('data-pdfscope') || 'entrambi';
-      document.querySelectorAll('.pdf-scope-btn').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-pdfscope') === pdfScope);
-      });
-      updateRpInfo();
-      return;
-    }
-
-    if (target.matches('.sr-btn')) {
-      toggleScorteState(target.getAttribute('data-sr-cat'), target.getAttribute('data-sr-item'), target.getAttribute('data-st'));
-      return;
-    }
 
     if (target.matches('#whoRow .who-btn')) {
       const name = target.getAttribute('data-who');
@@ -1939,6 +1282,15 @@
     if (target.hasAttribute('data-rp')) { setRange(target.getAttribute('data-rp')); return; }
     if (target.id === 'btnSync') { openSyncPanel(); return; }
     if (target.hasAttribute('data-np')) { onPad(target.getAttribute('data-np')); return; }
+    if (target.hasAttribute('data-view')) { showView(target.getAttribute('data-view')); return; }
+    if (target.hasAttribute('data-sctab')) { scTab = target.getAttribute('data-sctab'); scAdding = false; renderScorte(); return; }
+    if (target.hasAttribute('data-scset')) { scSet(scTab, target.getAttribute('data-scid'), target.getAttribute('data-scset')); return; }
+    if (target.hasAttribute('data-scdel')) { scDel(scTab, target.getAttribute('data-scdel')); return; }
+    if (target.id === 'btnIsoAdd') { isoAdd(); return; }
+    if (target.hasAttribute('data-isodel')) { scDel('isolamento', target.getAttribute('data-isodel')); return; }
+    if (target.hasAttribute('data-rpwhat')) { setRpWhat(target.getAttribute('data-rpwhat')); return; }
+    if (target.id === 'btnScAdd') { scAdding = true; renderScorte(); const ni = document.getElementById('scNewName'); if (ni) ni.focus(); return; }
+    if (target.id === 'btnScAddOk') { if (scAdd(scTab, document.getElementById('scNewName').value)) { scAdding = false; renderScorte(); } return; }
     if (target.id === 'btnSettings') { openSettings(); return; }
     if (target.id === 'btnCfgSave') { saveSettings(); return; }
     if (target.id === 'btnOpAdd') { addOperator(); return; }
@@ -1952,7 +1304,7 @@
     }
   });
 
-  dateInput.addEventListener('change', () => { renderEntries(); renderScorte(); openStream(); });
+  dateInput.addEventListener('change', () => { renderEntries(); openStream(); });
 
   // Foto bigliettino
   function handlePhoto(e) {
@@ -1995,7 +1347,9 @@
     }
   }
 
-  function nowTime() { return ''; }
+  function nowTime() {
+    return '';
+  }
 
   function makeId() {
     return currentWho.slice(0, 3).toUpperCase() + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
@@ -2054,8 +1408,8 @@
     document.getElementById('notePanel').classList.remove('open');
   }
 
-  function showOnlyPanel(panelId, skipPush) {
-    ['cartPanel', 'dishPanel', 'notePanel', 'towerPanel', 'syncPanel', 'settingsPanel', 'reportPanel', 'wipePanel', 'srCatPanel', 'isoPanel'].forEach(id => {
+  function showOnlyPanel(panelId) {
+    ['cartPanel', 'dishPanel', 'notePanel', 'towerPanel', 'syncPanel', 'settingsPanel', 'reportPanel', 'wipePanel'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       if (id === panelId) {
@@ -2065,7 +1419,6 @@
         el.classList.remove('open');
       }
     });
-    if (panelId && !skipPush) pushNavGuard();
   }
 
   function saveCartEntry() {
@@ -2204,7 +1557,7 @@
   function clearDateEntries() {
     showOnlyPanel('wipePanel');
     document.getElementById('wipePwd').value = '';
-    document.getElementById('wipeInfo').textContent = 'Vuoi cancellare tutte le segnalazioni (cucina, isolamento e scorte) del ' + fmtDate(dateInput.value) + (syncOn() ? ' (per tutti i colleghi)' : '') + '? Scrivi la password.';
+    document.getElementById('wipeInfo').textContent = 'Vuoi cancellare tutte le segnalazioni del ' + fmtDate(dateInput.value) + (syncOn() ? ' (per tutti i colleghi)' : '') + '? Scrivi la password.';
     document.getElementById('wipePwd').focus();
   }
   function wipeDate() {
@@ -2216,12 +1569,8 @@
     }
     const d = dateInput.value;
     saveAll(loadAll().filter(x => x.date !== d));
-    const sm = loadScorteMap();
-    delete sm[d];
-    saveScorteMap(sm);
     renderEntries();
-    renderScorte();
-    if (syncOn()) { removeRemote(d, ''); removeRemoteScorte(d); }
+    if (syncOn()) removeRemote(d, '');
     pw.value = '';
     document.getElementById('wipePanel').classList.remove('open');
     showToast('Data azzerata');
@@ -2233,7 +1582,7 @@
     btn.textContent = syncOn() ? 'Azzera data (per tutti)' : 'Azzera Data';
   }
 
-  // ===== PDF scritto a mano =====
+  // ===== PDF scritto a mano (nessuna libreria, funziona offline) =====
   const HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
   const WIN = { '—': 0x97, '–': 0x96, '•': 0x95, '’': 0x92, '‘': 0x91, '“': 0x93, '”': 0x94, '…': 0x85, '€': 0x80 };
 
@@ -2283,101 +1632,57 @@
     return parts.join(' | ');
   }
 
-  function scorteEntriesInRange(a, b) {
-    const sm = loadScorteMap();
-    const out = [];
-    const stLabel = { ordinare: 'ORDINARE', sufficiente: 'Sufficiente', buona: 'Buona' };
-    const stOrd = { ordinare: 0, sufficiente: 1, buona: 2 };
-    Object.keys(sm).filter(d => d >= a && d <= b).sort().forEach(d => {
-      const dayObj = sm[d];
-      if (!dayObj || typeof dayObj !== 'object') return;
-      const isoList = normalizeIsoList(dayObj._isolamento);
-      isoList.forEach(roomObj => {
-        out.push({
-          date: d,
-          meal: 'Isolamento',
-          who: roomObj.who || '',
-          category: 'Stanza in Isolamento: ' + roomObj.room,
-          bed: '',
-          arrivedX: '',
-          expectedY: '',
-          note: '',
-          _ord: -1
-        });
-      });
-      Object.keys(dayObj).forEach(cat => {
-        if (cat === '_isolamento') return;
-        const items = dayObj[cat];
-        if (!items || typeof items !== 'object') return;
-        Object.keys(items).forEach(it => {
-          const val = items[it];
-          if (val && val.status) {
-            out.push({
-              date: d,
-              meal: 'Scorte',
-              who: val.who || '',
-              category: '[' + stLabel[val.status] + '] ' + cat + ': ' + it,
-              bed: '',
-              arrivedX: '',
-              expectedY: '',
-              note: '',
-              _ord: stOrd[val.status] ?? 9
-            });
-          }
-        });
-      });
-    });
-    return out.sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0) || (x._ord - y._ord));
-  }
-
-  function scopeTitleText() {
-    if (pdfScope === 'cucina') return 'Segnalazioni Cucina / Turni';
-    if (pdfScope === 'scorte') return 'Scorte Reparto & Isolamento';
-    return 'Segnalazioni Reparto (Cucina & Scorte)';
-  }
-
-  function makePdf(from, to, items) {
+  function makePdf(from, to, items, mode) {
+    mode = mode || 'both';
     const W = 595, H = 842, M = 40, SZ = 10, LH = 13, PAD = 5;
     const multi = new Set(items.map(e => e.date)).size > 1;
     const cols = multi ? [
       { x: M, w: 66, h: 'Data' },
-      { x: M + 66, w: 66, h: 'Ambito' },
-      { x: M + 132, w: 90, h: 'Segnalatore' },
-      { x: M + 222, w: W - 2 * M - 222, h: 'Segnalazione / Stato Scorta' }
+      { x: M + 66, w: 62, h: 'Fascia' },
+      { x: M + 128, w: 92, h: 'Segnalatore' },
+      { x: M + 220, w: W - 2 * M - 220, h: 'Segnalazione' }
     ] : [
-      { x: M, w: 74, h: 'Ambito' },
-      { x: M + 74, w: 96, h: 'Segnalatore' },
-      { x: M + 170, w: W - 2 * M - 170, h: 'Segnalazione / Stato Scorta' }
+      { x: M, w: 72, h: 'Fascia' },
+      { x: M + 72, w: 98, h: 'Segnalatore' },
+      { x: M + 170, w: W - 2 * M - 170, h: 'Segnalazione' }
     ];
-    const cellOf = (c, e) => c.h === 'Data' ? fmtDate(e.date) : c.h === 'Ambito' ? (e.meal || '') : c.h === 'Segnalatore' ? e.who : reportText(e);
+    const cellOf = (c, e) => c.h === 'Data' ? fmtDate(e.date) : c.h === 'Fascia' ? (e.meal || '') : c.h === 'Segnalatore' ? e.who : reportText(e);
     const pages = [];
     let ops = [];
     let y = 0;
     const txt = (t, x, yy, size, bold, color) =>
       ops.push((color || '0 g') + ' BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + x.toFixed(1) + ' ' + yy.toFixed(1) + ' Td (' + pe(t) + ') Tj ET');
 
-    const newPage = (first) => {
+    const newPage = (first, noHead) => {
       if (ops.length) pages.push(ops);
       ops = [];
       y = H - M;
       if (first) {
         ops.push('0.12 0.16 0.36 rg 0 ' + (H - 70) + ' ' + W + ' 70 re f');
-        txt(scopeTitleText(), M, H - 44, 18, true, '1 g');
+        txt(mode === 'scorte' ? 'Scorte Reparto' : mode === 'both' ? 'Segnalazioni Cucina e Scorte' : 'Segnalazioni Cucina', M, H - 44, 20, true, '1 g');
         y = H - 70 - 24;
-        txt(from === to ? 'Data: ' + fmtDate(from) : 'Periodo: dal ' + fmtDate(from) + ' al ' + fmtDate(to), M, y, 12, true);
-        y -= 16;
-        txt('Voci totali: ' + items.length, M, y, 11, false);
-        y -= 16;
-        const who = Array.from(new Set(items.map(e => e.who).filter(Boolean))).join(', ');
-        wrapText('Operatori: ' + who, 11, W - 2 * M).forEach(l => { txt(l, M, y, 11, false); y -= 15; });
-        y -= 8;
+        if (mode === 'scorte') {
+          txt('Stato al ' + fmtDate(ymd(new Date())), M, y, 12, true);
+          y -= 22;
+        } else {
+          txt(from === to ? 'Data: ' + fmtDate(from) : 'Periodo: dal ' + fmtDate(from) + ' al ' + fmtDate(to), M, y, 12, true);
+          y -= 16;
+          txt('Segnalazioni: ' + items.length, M, y, 11, false);
+          y -= 16;
+          const who = Array.from(new Set(items.map(e => e.who))).join(', ');
+          wrapText('Segnalatori: ' + who, 11, W - 2 * M).forEach(l => { txt(l, M, y, 11, false); y -= 15; });
+          y -= 8;
+        }
       }
-      ops.push('0.78 0.68 0.87 rg ' + M + ' ' + (y - 18) + ' ' + (W - 2 * M) + ' 18 re f');
-      cols.forEach(c => txt(c.h, c.x + PAD, y - 13, 10, true));
-      y -= 18;
+      if (!noHead && items.length) {
+        ops.push('0.78 0.68 0.87 rg ' + M + ' ' + (y - 18) + ' ' + (W - 2 * M) + ' 18 re f');
+        cols.forEach(c => txt(c.h, c.x + PAD, y - 13, 10, true));
+        y -= 18;
+      }
     };
 
     newPage(true);
+    if (mode !== 'scorte' && !items.length) { txt('Nessuna segnalazione nei giorni scelti.', M, y, 11, false); y -= 20; }
     items.forEach((e, i) => {
       const cells = cols.map(c => wrapText(cellOf(c, e), SZ, c.w - 2 * PAD));
       const n = Math.max.apply(null, cells.map(c => c.length));
@@ -2388,6 +1693,36 @@
       ops.push('0.8 G 0.5 w ' + M + ' ' + (y - h) + ' m ' + (W - M) + ' ' + (y - h) + ' l S');
       y -= h;
     });
+
+    const sc = scorteReport();
+    if (mode !== 'cucina' && (sc.ord.length || sc.suff.length || sc.good || sc.iso.length)) {
+      const need = (h) => { if (y - h < 50) newPage(false, true); };
+      need(110);
+      y -= 18;
+      if (mode !== 'scorte') {
+        ops.push('0.12 0.16 0.36 rg ' + M + ' ' + (y - 22) + ' ' + (W - 2 * M) + ' 22 re f');
+        txt('Scorte Reparto - stato al ' + fmtDate(ymd(new Date())), M + 8, y - 15, 12, true, '1 g');
+        y -= 36;
+      }
+      wrapText('Limitare la quantità al minimo necessario in caso di isolamento.', 10, W - 2 * M).forEach(l => { txt(l, M, y, 10, true, '0.55 0.3 0 rg'); y -= 13; });
+      y -= 6;
+      const block = (title, fill, head, groups, emptyMsg) => {
+        const lines = [];
+        groups.forEach(g => wrapText(g[0] + ': ' + g[1].join(', '), SZ, W - 2 * M - 2 * PAD).forEach(l => lines.push(l)));
+        if (!lines.length) lines.push(emptyMsg);
+        const h = 22 + lines.length * LH + PAD;
+        need(h + 6);
+        ops.push(fill + ' rg ' + M + ' ' + (y - h) + ' ' + (W - 2 * M) + ' ' + h + ' re f');
+        txt(title, M + PAD, y - 15, 11, true, head);
+        lines.forEach((l, i) => txt(l, M + PAD, y - 22 - SZ - i * LH + 4, SZ, false));
+        y -= h + 6;
+      };
+      block('STANZE IN ISOLAMENTO', '0.91 0.88 0.97', '0.3 0.2 0.6 rg', sc.iso.length ? [['Stanze', sc.iso]] : [], 'Nessuna stanza in isolamento.');
+      block('DA ORDINARE', '1 0.87 0.87', '0.7 0.1 0.1 rg', sc.ord, 'Nessuna voce da ordinare.');
+      block('SUFFICIENTI (da tenere d\'occhio)', '1 0.96 0.76', '0.55 0.4 0 rg', sc.suff, 'Nessuna voce sufficiente.');
+      need(20);
+      txt('Buone: ' + sc.good + ' voci   |   Non verificate: ' + sc.unk + ' voci', M, y - 10, 10, false, '0.3 g');
+    }
     pages.push(ops);
 
     const total = pages.length;
@@ -2426,27 +1761,29 @@
     if (!b) b = a;
     if (a > b) { const t = a; a = b; b = t; }
     const order = { Colazione: 0, Pranzo: 1, Merenda: 2, Cena: 3 };
-    const cucina = (pdfScope === 'cucina' || pdfScope === 'entrambi')
-      ? loadAll().filter(x => x.date >= a && x.date <= b)
-          .sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0) || ((order[x.meal] ?? 9) - (order[y.meal] ?? 9)) || ((x.ts || 0) - (y.ts || 0)))
-      : [];
-    const scorte = (pdfScope === 'scorte' || pdfScope === 'entrambi')
-      ? scorteEntriesInRange(a, b)
-      : [];
-    return { a: a, b: b, items: cucina.concat(scorte) };
+    const items = loadAll().filter(x => x.date >= a && x.date <= b)
+      .sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0) || ((order[x.meal] ?? 9) - (order[y.meal] ?? 9)) || ((x.ts || 0) - (y.ts || 0)));
+    return { a: a, b: b, items: items };
+  }
+  let rpWhat = 'both';
+  function scSummaryText() {
+    const sc = scorteReport();
+    const nOrd = sc.ord.reduce((a, g) => a + g[1].length, 0), nSuff = sc.suff.reduce((a, g) => a + g[1].length, 0);
+    return nOrd + ' da ordinare, ' + nSuff + ' sufficienti, ' + sc.good + ' buone' + (sc.iso.length ? ', ' + sc.iso.length + (sc.iso.length === 1 ? ' stanza' : ' stanze') + ' in isolamento' : '');
   }
   function updateRpInfo() {
     const r = rangeItems();
     const days = new Set(r.items.map(e => e.date)).size;
-    const btnMake = document.getElementById('btnMakePdf');
-    if (btnMake) {
-      if (pdfScope === 'cucina') btnMake.textContent = 'Crea PDF (Solo Cucina / Turni)';
-      else if (pdfScope === 'scorte') btnMake.textContent = 'Crea PDF (Solo Scorte Reparto)';
-      else btnMake.textContent = 'Crea PDF (Entrambi)';
-    }
-    document.getElementById('rpInfo').textContent = r.items.length
-      ? (r.items.length + (r.items.length === 1 ? ' voce' : ' voci') + ' in ' + days + (days === 1 ? ' giorno' : ' giorni'))
-      : 'Nessuna voce nei giorni scelti per la selezione corrente';
+    const seg = r.items.length
+      ? (r.items.length + (r.items.length === 1 ? ' segnalazione' : ' segnalazioni') + ' in ' + days + (days === 1 ? ' giorno' : ' giorni'))
+      : 'Nessuna segnalazione nei giorni scelti';
+    document.getElementById('rpInfo').textContent = rpWhat === 'cucina' ? seg : rpWhat === 'scorte' ? ('Scorte: ' + scSummaryText()) : (seg + ' | Scorte: ' + scSummaryText());
+  }
+  function setRpWhat(v) {
+    rpWhat = v;
+    document.querySelectorAll('.rp-opt').forEach(b => b.classList.toggle('active', b.getAttribute('data-rpwhat') === v));
+    document.getElementById('rpDates').style.display = v === 'scorte' ? 'none' : '';
+    updateRpInfo();
   }
   function setRange(kind) {
     const now = new Date();
@@ -2463,17 +1800,16 @@
     showOnlyPanel('reportPanel');
     document.getElementById('rpFrom').value = dateInput.value;
     document.getElementById('rpTo').value = dateInput.value;
-    document.querySelectorAll('.pdf-scope-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-pdfscope') === pdfScope);
-    });
     updateRpInfo();
     pullAllRemote().then(updateRpInfo);
   }
   document.getElementById('rpFrom').addEventListener('change', () => { updateRpInfo(); pullAllRemote().then(updateRpInfo); });
   document.getElementById('rpTo').addEventListener('change', () => { updateRpInfo(); pullAllRemote().then(updateRpInfo); });
 
+  // Scarica anche i giorni che questo telefono non ha ancora (colleghi), se la sincronizzazione e' attiva
   async function pullAllRemote() {
     if (!syncOn()) return;
+    await scPullOnce();
     try {
       const ctl = new AbortController();
       const t = setTimeout(() => ctl.abort(), 7000);
@@ -2486,49 +1822,33 @@
       const have = new Set(all.map(x => x.id));
       let added = 0;
       Object.keys(data).forEach(day => {
-        if (day === '_scorte') return;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
         const d = data[day];
         if (!d || typeof d !== 'object') return;
         Object.keys(d).forEach(id => { if (!have.has(id)) { upsertRemote(all, id, d[id]); added++; } });
       });
       if (added) { saveAll(all); renderEntries(); }
-
-      if (data._scorte && typeof data._scorte === 'object') {
-        const sm = loadScorteMap();
-        Object.keys(data._scorte).forEach(day => {
-          const raw = data._scorte[day];
-          if (!raw || typeof raw !== 'object') return;
-          if (!sm[day]) sm[day] = {};
-          Object.keys(raw).forEach(k => {
-            if (k === '_isolamento') {
-              sm[day]._isolamento = normalizeIsoList(raw._isolamento);
-              return;
-            }
-            const parts = k.split('__');
-            if (parts.length !== 2) return;
-            const cat = decodeURIComponent(parts[0]);
-            const it = decodeURIComponent(parts[1]);
-            if (!sm[day][cat]) sm[day][cat] = {};
-            sm[day][cat][it] = raw[k];
-          });
-        });
-        saveScorteMap(sm);
-        renderScorte();
-      }
     } catch (e) {}
   }
 
   async function sendReportPdf() {
     await pullAllRemote();
     const r = rangeItems();
-    if (!r.items.length) { showToast('Nessun dato nei giorni scelti'); updateRpInfo(); return; }
-    const suffix = pdfScope === 'cucina' ? '-cucina' : (pdfScope === 'scorte' ? '-scorte' : '-reparto');
-    const name = 'segnalazioni' + suffix + '-' + (r.a === r.b ? r.a : r.a + '_' + r.b) + '.pdf';
-    const bytes = makePdf(r.a, r.b, r.items);
+    const scr = scorteReport();
+    const hasSc = !!(scr.ord.length || scr.suff.length || scr.good || scr.iso.length);
+    const mode = rpWhat;
+    if (mode === 'cucina' && !r.items.length) { showToast('Nessuna segnalazione nei giorni scelti'); updateRpInfo(); return; }
+    if (mode === 'scorte' && !hasSc) { showToast('Nessuna scorta ancora verificata'); return; }
+    if (mode === 'both' && !r.items.length && !hasSc) { showToast('Niente da stampare nei giorni scelti'); return; }
+    const today = ymd(new Date());
+    const name = mode === 'scorte' ? ('scorte-reparto-' + today + '.pdf')
+      : (mode === 'both' ? 'segnalazioni-scorte-' : 'segnalazioni-cucina-') + (r.a === r.b ? r.a : r.a + '_' + r.b) + '.pdf';
+    const bytes = makePdf(r.a, r.b, mode === 'scorte' ? [] : r.items, mode);
     const file = new File([bytes], name, { type: 'application/pdf' });
+    const title = mode === 'scorte' ? 'Scorte Reparto ' + fmtDate(today) : 'Segnalazioni Cucina ' + fmtDate(r.a) + (r.a === r.b ? '' : ' – ' + fmtDate(r.b));
     try {
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: scopeTitleText() + ' ' + fmtDate(r.a) + (r.a === r.b ? '' : ' – ' + fmtDate(r.b)) });
+        await navigator.share({ files: [file], title: title });
         return;
       }
     } catch (err) {
@@ -2545,11 +1865,229 @@
     showToast('PDF salvato nei download');
   }
 
-  // ===== Sincronizzazione in tempo reale tra telefoni =====
+  // ===== Scorte reparto (sincronizzate in tempo reale come le segnalazioni) =====
+  const SC_KEY = 'cucina_scorte_v1';
+  const SC_PEND = 'cucina_scorte_pend_v1';
+  const SC_SEC = [['monouso', 'Monouso'], ['biancheria', 'Biancheria'], ['conforto', 'Generi di Conforto']];
+  const SC_DEF = {
+    monouso: ['Pappagalli', 'Padella', 'Arcella', 'Bricchi Millesimati', 'Traversine', 'Pannolini L', 'Pannolini M', 'Pannolini S', 'Pannolini Donna', 'Salviettine umidificate', 'Pannetti', 'Guanti L', 'Guanti M', 'Guanti S'],
+    biancheria: ['Copriletti', 'Lenzuola', 'Federe', 'Camici'],
+    conforto: ['Grissini', 'Acqua naturale', 'Zucchero', 'Latte', 'Caffè', 'Tè', 'Camomilla', 'Bustine di limone', 'Aceto', 'Caffè d\'orzo', 'Marmellatine']
+  };
+  const SC_LAB = { buona: 'Buona', suff: 'Sufficiente', ord: 'Ordinare' };
+  let scMirror = loadJson(SC_KEY, {});
+  if (!scMirror || typeof scMirror !== 'object' || Array.isArray(scMirror)) scMirror = {};
+  const scPend = new Set(loadJson(SC_PEND, []));
+  let scTab = SC_SEC[0][0];
+  let scAdding = false;
+  let scEs = null;
+  let scEsUrl = '';
+
+  function scSave() {
+    store.set(SC_KEY, JSON.stringify(scMirror));
+    store.set(SC_PEND, JSON.stringify(Array.from(scPend)));
+  }
+  function scRoot() { return SYNC_URL + '/' + roomCode() + '/_scorte'; }
+  function scItems(sec) {
+    const m = scMirror[sec] || {};
+    const out = SC_DEF[sec].map((n, i) => ({ id: 'd' + i, name: n, s: (m['d' + i] && m['d' + i].s) || '', custom: false }));
+    Object.keys(m).filter(id => m[id] && m[id].c && m[id].n).sort()
+      .forEach(id => out.push({ id: id, name: m[id].n, s: m[id].s || '', custom: true }));
+    return out;
+  }
+  function scPut(sec, id) {
+    if (!syncOn()) return;
+    const it = (scMirror[sec] || {})[id];
+    if (!it) return;
+    fetch(scRoot() + '/' + sec + '/' + id + '.json', { method: 'PUT', body: JSON.stringify(it) })
+      .then(r => { if (r.ok) { scPend.delete(sec + '/' + id); scSave(); } })
+      .catch(() => { if (!scRetry) scRetry = setTimeout(() => { scRetry = 0; scFlush(); }, 6000); });
+  }
+  function scSet(sec, id, st) {
+    scMirror[sec] = scMirror[sec] || {};
+    scMirror[sec][id] = Object.assign({}, scMirror[sec][id] || {}, { s: st, t: Date.now() });
+    scPend.add(sec + '/' + id);
+    scSave();
+    renderScorte();
+    scPut(sec, id);
+  }
+  function scAdd(sec, name) {
+    name = String(name || '').trim().slice(0, 40);
+    if (!name) { showToast('Scrivi il nome della voce'); return false; }
+    if (scItems(sec).some(x => x.name.toLowerCase() === name.toLowerCase())) { showToast('Voce già presente'); return false; }
+    const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    scMirror[sec] = scMirror[sec] || {};
+    scMirror[sec][id] = { n: name, c: 1, s: '', t: Date.now() };
+    scPend.add(sec + '/' + id);
+    scSave();
+    renderScorte();
+    scPut(sec, id);
+    return true;
+  }
+  function isoRooms() {
+    const m = scMirror.isolamento || {};
+    return Object.keys(m).filter(id => m[id] && m[id].n)
+      .sort((a, b) => (m[a].t || 0) - (m[b].t || 0))
+      .map(id => ({ id: id, n: String(m[id].n) }));
+  }
+  function renderIso() {
+    const box = document.getElementById('isoList');
+    if (!box) return;
+    const r = isoRooms();
+    box.innerHTML = r.length
+      ? r.map(x => '<span class="iso-pill">' + escapeHtml(x.n) + '<button type="button" class="iso-x" data-isodel="' + x.id + '" aria-label="Rimuovi stanza"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>').join('')
+      : '<span class="iso-empty">Nessuna stanza in isolamento</span>';
+  }
+  function isoAdd() {
+    const inp = document.getElementById('isoNew');
+    const v = inp.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 6);
+    if (!v) { showToast('Scrivi il numero della stanza'); return; }
+    if (isoRooms().some(r => r.n === v)) { showToast('Stanza già presente'); return; }
+    const id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    scMirror.isolamento = scMirror.isolamento || {};
+    scMirror.isolamento[id] = { n: v, t: Date.now() };
+    scPend.add('isolamento/' + id);
+    scSave();
+    renderIso();
+    scPut('isolamento', id);
+    inp.value = '';
+  }
+  function scFlush() {
+    Array.from(scPend).forEach(k => { const kk = k.split('/'); scPut(kk[0], kk[1]); });
+  }
+  let scRetry = 0;
+
+  function scDel(sec, id) {
+    if (scMirror[sec]) delete scMirror[sec][id];
+    scPend.delete(sec + '/' + id);
+    scSave();
+    renderScorte();
+    if (syncOn()) fetch(scRoot() + '/' + sec + '/' + id + '.json', { method: 'DELETE' }).catch(() => {});
+  }
+
+  function renderScorte() {
+    const tabs = document.getElementById('scTabs');
+    const body = document.getElementById('scBody');
+    if (!tabs || !body) return;
+    const inp = document.getElementById('scNewName');
+    const keepVal = inp ? inp.value : '';
+    const hadFocus = !!inp && document.activeElement === inp;
+    tabs.innerHTML = SC_SEC.map(x => {
+      const n = scItems(x[0]).filter(i => i.s === 'ord').length;
+      return '<button type="button" class="sc-tab' + (x[0] === scTab ? ' active' : '') + '" data-sctab="' + x[0] + '">' + escapeHtml(x[1]) + (n ? '<span class="sc-badge">' + n + '</span>' : '') + '</button>';
+    }).join('');
+    const cur = scItems(scTab);
+    const cnt = { ord: 0, suff: 0, buona: 0 };
+    cur.forEach(i => { if (cnt[i.s] !== undefined) cnt[i.s]++; });
+    const STL = { buona: 'Buona', suff: 'Sufficiente', ord: 'Ordinare', '': 'Da verificare' };
+    body.innerHTML = '<div class="sc-sum"><span class="sum-o">Ordinare ' + cnt.ord + '</span><span class="sum-s">Sufficiente ' + cnt.suff + '</span><span class="sum-b">Buona ' + cnt.buona + '</span></div>' + cur.map(it =>
+      '<div class="sc-item st-' + (it.s || 'none') + '"><div class="sc-name"><span>' + escapeHtml(it.name) + '</span><span class="sc-right"><span class="sc-state ' + (it.s || 'none') + '">' + STL[it.s || ''] + '</span>' +
+      (it.custom ? '<button type="button" class="sc-del" data-scdel="' + it.id + '" aria-label="Elimina voce"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '') +
+      '</span></div><div class="sc-opts">' +
+      ['buona', 'suff', 'ord'].map(k => '<button type="button" class="sc-opt sc-' + k + (it.s === k ? ' on' : '') + '" data-scset="' + k + '" data-scid="' + it.id + '">' + SC_LAB[k] + '</button>').join('') +
+      '</div></div>'
+    ).join('') + (scAdding
+      ? '<div class="sc-addrow"><input type="text" id="scNewName" maxlength="40" placeholder="Nome nuova voce" autocomplete="off"><button type="button" class="save-entry-btn" id="btnScAddOk">Aggiungi</button></div>'
+      : '<button type="button" class="sc-add" id="btnScAdd">+ Aggiungi voce</button>');
+    const ni = document.getElementById('scNewName');
+    if (ni) { ni.value = keepVal; if (hadFocus) ni.focus(); }
+    renderIso();
+  }
+
+  function showView(v) {
+    document.getElementById('viewSegn').hidden = v !== 'segn';
+    document.getElementById('viewScorte').hidden = v !== 'scorte';
+    document.querySelectorAll('.mtab').forEach(b => b.classList.toggle('active', b.getAttribute('data-view') === v));
+    if (v === 'scorte') { renderScorte(); openScStream(); }
+    window.scrollTo(0, 0);
+  }
+
+  function scApplyAt(parts, data, isPut) {
+    if (!parts.length) {
+      if (isPut) {
+        const local = scMirror;
+        scMirror = (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
+        Array.from(scPend).forEach(k => {
+          const kk = k.split('/');
+          const it = local[kk[0]] && local[kk[0]][kk[1]];
+          if (it) { (scMirror[kk[0]] = scMirror[kk[0]] || {})[kk[1]] = it; scPut(kk[0], kk[1]); }
+          else scPend.delete(k);
+        });
+      } else if (data && typeof data === 'object') {
+        Object.keys(data).forEach(k => scApplyAt([k], data[k], true));
+      }
+      return;
+    }
+    let o = scMirror;
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {};
+      o = o[parts[i]];
+    }
+    const last = parts[parts.length - 1];
+    if (data === null || data === undefined) delete o[last]; else o[last] = data;
+  }
+  function scFlush() {
+    Array.from(scPend).forEach(k => {
+      const kk = k.split('/');
+      if ((scMirror[kk[0]] || {})[kk[1]]) scPut(kk[0], kk[1]); else scPend.delete(k);
+    });
+  }
+  function openScStream(force) {
+    if (!SYNC_URL || !roomCode() || typeof EventSource === 'undefined') {
+      if (scEs) { scEs.close(); scEs = null; scEsUrl = ''; }
+      return;
+    }
+    const url = scRoot() + '.json';
+    if (!force && scEs && scEsUrl === url && scEs.readyState !== 2) return;
+    if (scEs) scEs.close();
+    scEsUrl = url;
+    scEs = new EventSource(url);
+    const on = (ev) => {
+      let m;
+      try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (!m) return;
+      scApplyAt(String(m.path || '/').split('/').filter(Boolean).map(decodeURIComponent), m.data, ev.type === 'put');
+      scSave();
+      renderScorte();
+    };
+    scEs.addEventListener('put', on);
+    scEs.addEventListener('patch', on);
+    scEs.addEventListener('open', scFlush);
+  }
+  async function scPullOnce() {
+    if (!syncOn()) return;
+    try {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 6000);
+      const r = await fetch(scRoot() + '.json', { signal: ctl.signal });
+      clearTimeout(t);
+      if (!r.ok) return;
+      scApplyAt([], await r.json(), true);
+      scSave();
+      renderScorte();
+    } catch (e) {}
+  }
+  function scorteReport() {
+    const ord = [], suff = [];
+    let good = 0, unk = 0;
+    SC_SEC.forEach(x => {
+      const o = [], sf = [];
+      scItems(x[0]).forEach(it => {
+        if (it.s === 'ord') o.push(it.name);
+        else if (it.s === 'suff') sf.push(it.name);
+        else if (it.s === 'buona') good++;
+        else unk++;
+      });
+      if (o.length) ord.push([x[1], o]);
+      if (sf.length) suff.push([x[1], sf]);
+    });
+    return { ord: ord, suff: suff, good: good, unk: unk, iso: isoRooms().map(r => r.n) };
+  }
+
+  // ===== Sincronizzazione in tempo reale tra telefoni (Firebase Realtime Database, via REST) =====
   const SYNC_URL = ((window.CUCINA_SYNC && window.CUCINA_SYNC.url) || '').replace(/\/+$/, '');
   const ROOM_KEY = 'cucina_sync_room_v1';
   let es = null;
-  let esScorte = null;
   let esDate = '';
 
   function roomCode() { return (store.get(ROOM_KEY) || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, ''); }
@@ -2557,6 +2095,7 @@
   function remotePath(date, id) {
     return SYNC_URL + '/' + roomCode() + '/' + date + (id ? '/' + encodeURIComponent(id) : '') + '.json';
   }
+  // nome paziente e foto restano solo su questo telefono
   function toRemote(e) {
     const r = Object.assign({}, e);
     delete r.photo; delete r.patient; delete r.hasPhoto; delete r.synced;
@@ -2570,13 +2109,15 @@
     const map = {
       none: ['Solo locale', 'off', 'La sincronizzazione tra colleghi non è ancora attiva: manca l’indirizzo del database nel file config.js.'],
       nocode: ['Imposta codice', 'warn', 'Scrivi il codice reparto: uguale su tutti i telefoni dei colleghi.'],
-      on: ['Sincronizzato', 'ok', 'Cucina e scorte arrivano in tempo reale a tutti i telefoni con lo stesso codice.'],
-      offline: ['Senza rete', 'warn', 'Senza connessione: i dati restano sul telefono e partono appena torna la rete.'],
+      on: ['Sincronizzato', 'ok', 'Le segnalazioni arrivano in tempo reale a tutti i telefoni con lo stesso codice.'],
+      offline: ['Senza rete', 'warn', 'Senza connessione: le segnalazioni restano sul telefono e partono appena torna la rete.'],
       error: ['Errore sync', 'bad', 'Il database non risponde: controlla indirizzo e regole.']
     };
     const m = map[state] || map.none;
     chip.setAttribute('data-state', m[1]);
     lab.textContent = m[0];
+    const scs = document.getElementById('scSync');
+    if (scs) { scs.setAttribute('data-state', m[1]); scs.lastElementChild.textContent = m[0]; }
     if (info) info.textContent = m[2];
   }
 
@@ -2632,6 +2173,7 @@
     if (msg.path === '/') {
       const data = msg.data && typeof msg.data === 'object' ? msg.data : {};
       if (ev.type === 'put') {
+        // istantanea completa: tolgo le voci gia' sincronizzate che non esistono piu' in remoto
         for (let i = all.length - 1; i >= 0; i--) {
           const x = all[i];
           if (x.date === esDate && x.synced && !(x.id in data)) all.splice(i, 1);
@@ -2646,40 +2188,10 @@
     renderEntries();
   }
 
-  function applyScorteKey(dayObj, k, val) {
-    if (k === '_isolamento') {
-      dayObj._isolamento = normalizeIsoList(val);
-      return;
-    }
-    const parts = k.split('__');
-    if (parts.length !== 2) return;
-    const cat = decodeURIComponent(parts[0]);
-    const it = decodeURIComponent(parts[1]);
-    if (!dayObj[cat]) dayObj[cat] = {};
-    dayObj[cat][it] = val || null;
-  }
-
-  function onScorteStream(ev) {
-    let msg;
-    try { msg = JSON.parse(ev.data); } catch (err) { return; }
-    if (!msg) return;
-    const sm = loadScorteMap();
-    if (!sm[esDate]) sm[esDate] = {};
-    if (msg.path === '/') {
-      const data = msg.data && typeof msg.data === 'object' ? msg.data : {};
-      if (ev.type === 'put') sm[esDate] = {};
-      Object.keys(data).forEach(k => applyScorteKey(sm[esDate], k, data[k]));
-    } else {
-      const k = String(msg.path).replace(/^\//, '').split('/')[0];
-      if (k) applyScorteKey(sm[esDate], k, msg.data);
-    }
-    saveScorteMap(sm);
-    renderScorte();
-  }
-
   function openStream() {
+    openScStream();
+    scFlush();
     if (es) { es.close(); es = null; }
-    if (esScorte) { esScorte.close(); esScorte = null; }
     if (!SYNC_URL) { setSync('none'); return; }
     if (!roomCode()) { setSync('nocode'); return; }
     if (typeof EventSource === 'undefined') { setSync('error'); return; }
@@ -2691,13 +2203,9 @@
     es.addEventListener('cancel', () => setSync('error'));
     es.addEventListener('auth_revoked', () => setSync('error'));
     es.onerror = () => setSync(navigator.onLine === false ? 'offline' : 'offline');
-
-    esScorte = new EventSource(SYNC_URL + '/' + roomCode() + '/_scorte/' + esDate + '.json');
-    esScorte.addEventListener('put', onScorteStream);
-    esScorte.addEventListener('patch', onScorteStream);
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) openStream(); });
-  window.addEventListener('online', () => openStream());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { openStream(); openScStream(true); } });
+  window.addEventListener('online', () => { openStream(); openScStream(true); scFlush(); });
   window.addEventListener('offline', () => { if (syncOn()) setSync('offline'); });
 
   function escapeHtml(s) {
@@ -2705,6 +2213,7 @@
   }
 
   renderEntries();
+  renderScorte();
   resetClearBtn();
   openStream();
 })();
