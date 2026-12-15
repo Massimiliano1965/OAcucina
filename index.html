@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>OA Cucina</title>
+<title>Tap Reparto</title>
 <style>
   :root {
     --bg: #f4f3f8;
@@ -794,7 +794,7 @@
   <!-- Operatore attivo -->
   <div class="team-card">
     <div class="team-head">
-      <h1 class="team-title">Segnalazioni Cucina</h1>
+      <h1 class="team-title">Tap Reparto</h1>
       <span class="active-pill" id="activeWhoBadge"><span id="pillAv"></span><span id="activeWhoName"></span></span>
     </div>
     <div class="sub-row"><p class="team-sub">Tocca un nome per cambiare operatore</p><button type="button" class="gear-btn" id="btnSettings" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
@@ -2092,7 +2092,7 @@
       y = H - M;
       if (first) {
         ops.push('0.12 0.16 0.36 rg 0 ' + (H - 70) + ' ' + W + ' 70 re f');
-        txt(mode === 'scorte' ? 'Scorte Reparto' : mode === 'both' ? 'Segnalazioni Cucina e Scorte' : 'Segnalazioni Cucina', M, H - 44, 20, true, '1 g');
+        txt(mode === 'scorte' ? 'Scorte Reparto' : mode === 'both' ? 'Segnalazioni Reparto e Scorte' : 'Segnalazioni Reparto', M, H - 44, 20, true, '1 g');
         y = H - 70 - 24;
         if (mode === 'scorte') {
           txt('Stato al ' + fmtDate(ymd(new Date())), M, y, 12, true);
@@ -2314,11 +2314,11 @@
     if (mode === 'both' && !r.items.length && !hasSc) { showToast('Niente da stampare nei giorni scelti'); return; }
     const today = ymd(new Date());
     const name = mode === 'scorte' ? ('scorte-reparto-' + today + '.pdf')
-      : (mode === 'both' ? 'segnalazioni-scorte-' : 'segnalazioni-cucina-') + (r.a === r.b ? r.a : r.a + '_' + r.b) + '.pdf';
+      : (mode === 'both' ? 'segnalazioni-scorte-' : 'segnalazioni-reparto-') + (r.a === r.b ? r.a : r.a + '_' + r.b) + '.pdf';
     window.__rpSc = so;
     const bytes = makePdf(r.a, r.b, mode === 'scorte' ? [] : r.items, mode);
     const file = new File([bytes], name, { type: 'application/pdf' });
-    const title = mode === 'scorte' ? 'Scorte Reparto ' + fmtDate(today) : 'Segnalazioni Cucina ' + fmtDate(r.a) + (r.a === r.b ? '' : ' – ' + fmtDate(r.b));
+    const title = mode === 'scorte' ? 'Scorte Reparto ' + fmtDate(today) : 'Segnalazioni Reparto ' + fmtDate(r.a) + (r.a === r.b ? '' : ' – ' + fmtDate(r.b));
     try {
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: title });
