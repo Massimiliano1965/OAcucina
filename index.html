@@ -800,6 +800,48 @@
   html[data-theme] .sc-clr { background: var(--card2); color: var(--ink); border: 1.5px solid var(--border); }
   html[data-theme] .iso-title svg { stroke: var(--ink); }
   html[data-theme] .sc-state.none { background: var(--accent-soft); color: var(--accent); }
+
+  /* ===== Versione sobria: colore della divisa (viola-azzurro) ===== */
+  html[data-theme] { --p: #6B5ECD; --hd: #6B5ECD; --pink: #ffffff; }
+  html[data-theme="night"] { --hd: #241D55; --p: #6B5ECD; }
+  html[data-theme="night"] body { background: #15122B !important; }
+  html[data-theme="day"] body { background: #EEEBFA !important; }
+  html[data-theme="night"] .panel { background: #15122B !important; }
+  html[data-theme] .team-card { background: var(--hd) !important; box-shadow: none !important; }
+  html[data-theme] .who-btn .av { border-color: rgba(255,255,255,0.5) !important; }
+  html[data-theme] .who-btn.active .av { box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(0,0,0,0.25) !important; }
+  html[data-theme] .tap-btn { box-shadow: 0 2px 6px rgba(30,20,80,0.18) !important; border-radius: 18px !important; }
+  html[data-theme] .tap-btn.primary { background: #6B5ECD !important; }
+  html[data-theme] .tap-btn.warn { background: #4F6FD6 !important; }
+  html[data-theme] .tap-btn.alert { background: #8E81E6 !important; color: #fff !important; }
+  html[data-theme] .tap-btn.alert .ico { background: rgba(255,255,255,0.22) !important; }
+  html[data-theme] .tap-btn#btnFreeNote { background: #4B3FA8 !important; }
+  html[data-theme="night"] .tap-btn.primary { background: #5A4DB8 !important; }
+  html[data-theme="night"] .tap-btn#btnFreeNote { background: #3A3085 !important; }
+  html[data-theme] .mtab.active, html[data-theme] .mtab#navInvia.active { background: var(--p) !important; color: #fff !important; }
+  html[data-theme] .mtab#navInvia { background: transparent !important; color: inherit !important; }
+  html[data-theme="night"] .mtab#navInvia { color: #cfc8f5 !important; }
+  html[data-theme="day"] .mtab#navInvia { color: #6A5F9A !important; }
+  html[data-theme] .mtab#navInvia.active { color: #fff !important; }
+  html[data-theme] .nav-n { background: var(--p) !important; }
+  html[data-theme] .mtab.active .nav-n { background: #fff !important; color: var(--p) !important; }
+  html[data-theme] .sc-tab.active, html[data-theme] .chip.sel, html[data-theme] .panel .chip.sel,
+  html[data-theme] .quick-btn.active, html[data-theme] .quick-btn[data-state=on] { background: var(--p) !important; color: #fff !important; border-color: transparent !important; }
+  html[data-theme] .meal-btn.active { background: var(--p) !important; color: #fff !important; border-color: transparent !important; }
+  html[data-theme] .floor-btn b { background: var(--p) !important; color: #fff !important; }
+  html[data-theme] .save-entry-btn, html[data-theme] .panel .save-entry-btn { background: var(--p) !important; }
+  html[data-theme] .btn-rep { background: var(--p) !important; }
+  html[data-theme] .iso-add { background: var(--p) !important; }
+  .pin-av { box-shadow: 0 0 0 3px #B9AFFF, 0 8px 18px rgba(0,0,0,0.3); }
+  .pin-dots i.on { background: var(--p); }
+  html[data-theme] .sum-o { background: #fff !important; color: #B42343 !important; border: 1.5px solid #E0364F; box-shadow: none; }
+  html[data-theme] .sum-s { background: #fff !important; color: #8a5a00 !important; border: 1.5px solid #F5A300; box-shadow: none; }
+  html[data-theme] .sum-b { background: #fff !important; color: #1f7a33 !important; border: 1.5px solid #34a847; box-shadow: none; }
+  html[data-theme="night"] .sum-o, html[data-theme="night"] .sum-s, html[data-theme="night"] .sum-b { background: var(--card) !important; }
+  html[data-theme="night"] .sum-o { color: #ff8da2 !important; }
+  html[data-theme="night"] .sum-s { color: #ffc65a !important; }
+  html[data-theme="night"] .sum-b { color: #6fe08a !important; }
+  html[data-theme] .sc-sum b { color: inherit; }
 </style>
 </head>
 <body>
