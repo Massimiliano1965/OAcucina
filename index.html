@@ -305,6 +305,30 @@
   .photo-del[hidden] { display: none; }
   .floor-btn.sel { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+  /* Pagina Tutto (storico) */
+  .tt-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 14px; margin: 12px 0; color: var(--ink); }
+  .tt-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .tt-mode button { border: 1.5px solid var(--border); background: transparent; color: var(--ink); border-radius: 14px; padding: 12px 6px; font-size: 15px; font-weight: 800; cursor: pointer; touch-action: manipulation; font-family: inherit; }
+  .tt-mode button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tt-nav { display: flex; align-items: center; gap: 6px; position: relative; }
+  .tt-arrow { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 14px; border: 1.5px solid var(--border); background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .tt-arrow svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .tt-lbl { flex: 1 1 auto; text-align: center; font-size: 17px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; }
+  .tt-nav input[type=date] { position: absolute; left: 56px; right: 56px; top: 0; bottom: 0; opacity: 0; width: auto; }
+  .tt-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tt-filters .chip { padding: 10px 12px; font-size: 14px; }
+  .tt-head { display: flex; justify-content: space-between; align-items: center; margin: 6px 4px 4px; }
+  .tt-day { font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 14px 4px 6px; }
+  .tt-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-right: 4px; }
+  .tt-sent { background: rgba(120,120,140,0.16); color: var(--muted); }
+  .tt-log { flex-wrap: wrap; }
+  .tt-st { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .tt-st button { border: 1.5px solid var(--border); background: transparent; color: var(--ink); border-radius: 12px; padding: 12px 4px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .tt-st button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tt-empty { font-size: 14px; color: var(--muted); padding: 12px 4px; }
+  html[data-theme] .mtab { flex-direction: column; gap: 3px; padding: 8px 2px; font-size: 12px; line-height: 1.1; }
+  html[data-theme] .mtab .nav-n { position: absolute; margin-left: 30px; margin-top: -6px; }
+
   /* Azioni export & staffetta */
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
   .act-btn {
@@ -879,6 +903,7 @@
   <div class="main-tabs">
     <button type="button" class="mtab active" data-view="segn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a2 2 0 0 1 2 2v14H7V6a2 2 0 0 1 2-2z"/><path d="M10 9h4M10 13h4M10 17h2"/></svg>Segnalazioni</button>
     <button type="button" class="mtab" data-view="scorte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7l8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>Scorte</button>
+    <button type="button" class="mtab" data-view="tutto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>Tutto</button>
     <button type="button" class="mtab" id="navInvia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg>Invia<span class="nav-n" id="navCount"></span></button>
   </div>
 
@@ -1214,6 +1239,24 @@
     <div class="sc-tabs" id="scTabs"></div>
     <div id="scBody"></div>
     <div class="sync-chip sc-sync" id="scSync" data-state="off"><span class="dot"></span><span>Solo locale</span></div>
+  </div>
+
+  <div id="viewTutto" hidden>
+    <div class="tt-card">
+      <div class="tt-mode">
+        <button type="button" data-ttmode="day">Giorno</button>
+        <button type="button" data-ttmode="month">Mese</button>
+      </div>
+      <div class="tt-nav">
+        <button type="button" class="tt-arrow" data-ttstep="-1" aria-label="Prima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="tt-lbl" id="ttLabel"></span>
+        <input type="date" id="ttDate">
+        <button type="button" class="tt-arrow" data-ttstep="1" aria-label="Dopo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="tt-filters" id="ttFilters"></div>
+    </div>
+    <div class="tt-head"><div class="sec-label" style="margin:0;">Storico</div><span class="badge" id="ttCount">0 voci</span></div>
+    <div id="ttList"></div>
   </div>
 </div>
 
@@ -1722,6 +1765,11 @@
     if (target.id === 'dayPrev' || target.id === 'dayNext') { shiftDay(target.id === 'dayPrev' ? -1 : 1); return; }
     if (target.hasAttribute('data-rpq')) { rpQuick(target.getAttribute('data-rpq')); return; }
     if (target.hasAttribute('data-rppart')) { rpTogglePart(target.getAttribute('data-rppart')); return; }
+    if (target.hasAttribute('data-ttmode')) { ttSetMode(target.getAttribute('data-ttmode')); return; }
+    if (target.hasAttribute('data-ttstep')) { ttStep(parseInt(target.getAttribute('data-ttstep'), 10)); return; }
+    if (target.hasAttribute('data-ttf')) { ttToggle(target.getAttribute('data-ttf')); return; }
+    if (target.hasAttribute('data-ttlog')) { ttOpenLog = ttOpenLog === target.getAttribute('data-ttlog') ? '' : target.getAttribute('data-ttlog'); renderTutto(); return; }
+    if (target.hasAttribute('data-ttlogst')) { scLogEdit(target.getAttribute('data-ttlogid'), target.getAttribute('data-ttlogst')); return; }
     if (target.hasAttribute('data-scok')) { scOkOpen = !scOkOpen; renderScorte(); return; }
 
     if (target.matches('.meal-btn')) {
@@ -2029,6 +2077,7 @@
   }
 
   function renderEntries() {
+    if (typeof curView !== 'undefined' && curView === 'tutto') renderTutto();
     const d = dateInput.value;
     const items = loadAll().filter(x => x.date === d).sort((a, b) => (a.ts || 0) - (b.ts || 0));
     const listEl = document.getElementById('entriesList');
@@ -2046,11 +2095,11 @@
         <div class="entry-main">
           <div><strong>${escapeHtml(e.category)}</strong></div>
           <div>${escapeHtml(formatEntryText(e).replace(e.category, '').replace(/^\s*\|\s*/, ''))}</div>
-          <div class="entry-meta">${e.meal} • ${avatarImg(e.who, 'entry-av')}<strong>${escapeHtml(e.who)}</strong>${e.edited ? ' • <span class="entry-edited">Modificata</span>' : ''}</div>
+          <div class="entry-meta">${e.meal} • ${avatarImg(e.who, 'entry-av')}<strong>${escapeHtml(e.who)}</strong>${e.edited ? ' • <span class="entry-edited">Modificata</span>' : ''}${e.sent ? ' • <span class="entry-edited">Inviata</span>' : ''}</div>
           ${e.photo ? `<img class="entry-thumb" src="${e.photo}" alt="Bigliettino">` : ''}
         </div>
         <div class="entry-acts">
-          ${e.who === currentWho ? `<button type="button" class="edit-btn" data-edit-id="${escapeHtml(e.id)}">Modifica</button>` : ''}
+          ${e.who === currentWho && !e.sent ? `<button type="button" class="edit-btn" data-edit-id="${escapeHtml(e.id)}">Modifica</button>` : ''}
           <button type="button" class="del-btn" data-del-id="${escapeHtml(e.id)}">Elimina</button>
         </div>
       </div>
@@ -2130,6 +2179,7 @@
     const e = loadAll().find(x => x.id === id);
     if (!e) { showToast('Segnalazione non trovata'); return; }
     if (e.who !== currentWho) { showToast('Può modificarla solo ' + e.who); return; }
+    if (e.sent) { showToast('Già inviata nel PDF: non si modifica più'); return; }
     resetEntryForms();
     const k = entryKind(e);
     editingId = id;
@@ -2510,6 +2560,7 @@
       if (!r.ok) return;
       const data = await r.json();
       if (!data || typeof data !== 'object') return;
+      scLogMerge(data._scolog);
       const all = loadAll();
       const have = new Set(all.map(x => x.id));
       let added = 0;
@@ -2541,14 +2592,17 @@
     const bytes = makePdf(r.a, r.b, mode === 'scorte' ? [] : r.items, mode);
     const file = new File([bytes], name, { type: 'application/pdf' });
     const title = mode === 'scorte' ? 'Scorte Reparto ' + fmtDate(today) : 'Segnalazioni Reparto ' + fmtDate(r.a) + (r.a === r.b ? '' : ' – ' + fmtDate(r.b));
+    const markSent = () => markReportSent(mode === 'scorte' ? [] : r.items, mode !== 'cucina');
     try {
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: title });
+        markSent();
         return;
       }
     } catch (err) {
       if (err && err.name === 'AbortError') return;
     }
+    markSent();
     const url = URL.createObjectURL(file);
     const a = document.createElement('a');
     a.href = url;
@@ -2598,7 +2652,8 @@
       .then(r => { if (r.ok) { scPend.delete(sec + '/' + id); scSave(); } })
       .catch(() => { if (!scRetry) scRetry = setTimeout(() => { scRetry = 0; scFlush(); }, 6000); });
   }
-  function scSet(sec, id, st) {
+  function scSet(sec, id, st, noLog) {
+    if (!noLog) scLogAdd(sec, id, st);
     scMirror[sec] = scMirror[sec] || {};
     scMirror[sec][id] = Object.assign({}, scMirror[sec][id] || {}, { s: st, t: Date.now() });
     scPend.add(sec + '/' + id);
@@ -2738,9 +2793,20 @@
     renderIso();
   }
 
-  function showView(v) {
+  let curView = 'segn';
+  function showView(v, fromPop) {
+    if (!fromPop) {
+      try {
+        if (v !== 'segn' && curView === 'segn') history.pushState({ v: v }, '');
+        else if (v !== 'segn') history.replaceState({ v: v }, '');
+        else if (curView !== 'segn' && history.state && history.state.v) { history.back(); }
+      } catch (e) {}
+    }
+    curView = v;
     document.getElementById('viewSegn').hidden = v !== 'segn';
     document.getElementById('viewScorte').hidden = v !== 'scorte';
+    document.getElementById('viewTutto').hidden = v !== 'tutto';
+    if (v === 'tutto') openTutto();
     document.querySelectorAll('.mtab').forEach(b => b.classList.toggle('active', b.getAttribute('data-view') === v));
     if (v === 'scorte') { renderScorte(); openScStream(); }
     document.documentElement.setAttribute('data-view', v);
@@ -2807,6 +2873,177 @@
       renderScorte();
     } catch (e) {}
   }
+  window.addEventListener('popstate', () => {
+    if (curView !== 'segn' && !(history.state && history.state.v) && !document.querySelector('.panel.open')) showView('segn', true);
+  });
+
+  // ===== Storico scorte: ogni cambio di stato resta registrato (data, ora, chi) =====
+  const SCLOG_KEY = 'cucina_scorte_log_v1';
+  let scLog = loadJson(SCLOG_KEY, []);
+  if (!Array.isArray(scLog)) scLog = [];
+  function scLogSave() { store.set(SCLOG_KEY, JSON.stringify(scLog)); }
+  function scItemName(sec, id) { const it = scItems(sec).find(x => x.id === id); return it ? it.name : id; }
+  function scLogPush(l) {
+    if (!syncOn()) return;
+    const r = Object.assign({}, l); delete r.synced;
+    tfetch(SYNC_URL + '/' + roomCode() + '/_scolog/' + encodeURIComponent(l.id) + '.json', { method: 'PUT', body: JSON.stringify(r) })
+      .then(x => { if (x.ok) { l.synced = true; scLogSave(); } }).catch(() => {});
+  }
+  function scLogPushPending() { scLog.filter(l => !l.synced).forEach(scLogPush); }
+  function scLogAdd(sec, id, st) {
+    if (sec === 'isolamento') return;
+    const prev = ((scMirror[sec] || {})[id] || {}).s || '';
+    const now = Date.now();
+    // stessa voce toccata più volte di fila dalla stessa persona: aggiorno l'ultima riga invece di farne tante
+    const last = scLog.filter(l => l.sec === sec && l.item === id).sort((a, b) => b.ts - a.ts)[0];
+    if (last && !last.sent && last.who === currentWho && now - last.ts < 10 * 60 * 1000) {
+      last.s = st; last.ts = now; last.date = ymd(new Date(now)); last.synced = false;
+    } else {
+      scLog.push({ id: 'L' + now.toString(36) + Math.random().toString(36).slice(2, 5), date: ymd(new Date(now)), ts: now, who: currentWho, sec: sec, item: id, name: scItemName(sec, id), s: st, prev: prev, sent: 0, synced: false });
+    }
+    scLogSave();
+    const l = last && last.ts === now ? last : scLog[scLog.length - 1];
+    scLogPush(l);
+    if (curView === 'tutto') renderTutto();
+  }
+  function scLogMerge(data) {
+    if (!data || typeof data !== 'object') return;
+    let ch = false;
+    Object.keys(data).forEach(id => {
+      const v = data[id];
+      if (!v || typeof v !== 'object') return;
+      const i = scLog.findIndex(l => l.id === id);
+      const nv = Object.assign({}, v, { id: id, synced: true });
+      if (i < 0) { scLog.push(nv); ch = true; }
+      else if (scLog[i].synced && JSON.stringify(scLog[i]) !== JSON.stringify(nv)) { scLog[i] = nv; ch = true; }
+    });
+    if (ch) scLogSave();
+  }
+  function scLogEdit(id, st) {
+    const l = scLog.find(x => x.id === id);
+    if (!l) return;
+    if (l.who !== currentWho) { showToast('Può modificarla solo ' + l.who); return; }
+    if (l.sent) { showToast('Già inviata nel PDF: non si modifica più'); return; }
+    l.s = st; l.edited = Date.now(); l.synced = false;
+    scLogSave();
+    scLogPush(l);
+    const newest = scLog.filter(x => x.sec === l.sec && x.item === l.item).sort((a, b) => b.ts - a.ts)[0];
+    if (newest === l) scSet(l.sec, l.item, st, true);
+    ttOpenLog = '';
+    renderTutto();
+    showToast('Modifica salvata');
+  }
+  // Dopo l'invio del PDF: quello che è dentro non si modifica più
+  function markReportSent(items, scorte) {
+    const now = Date.now();
+    if (items.length) {
+      const ids = new Set(items.map(x => x.id));
+      const all = loadAll();
+      all.forEach(e => { if (ids.has(e.id) && !e.sent) { e.sent = now; e.synced = false; } });
+      saveAll(all);
+      if (syncOn()) all.filter(e => ids.has(e.id)).forEach(pushEntry);
+      renderEntries();
+    }
+    if (scorte) {
+      scLog.forEach(l => { if (!l.sent && l.ts <= now) { l.sent = now; l.synced = false; } });
+      scLogSave();
+      scLogPushPending();
+    }
+  }
+
+  // ===== Pagina Tutto: storico per giorno o per mese =====
+  const TT_KEY = 'cucina_tutto_v1';
+  const TT_F = [['dish', 'Cucina'], ['cart', 'Carrello'], ['tower', 'Scopertura'], ['note', 'Note'], ['monouso', 'Monouso'], ['biancheria', 'Biancheria'], ['conforto', 'Conforto']];
+  const GIORNI = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
+  let tt = loadJson(TT_KEY, {});
+  if (!tt || typeof tt !== 'object') tt = {};
+  tt.mode = tt.mode === 'month' ? 'month' : 'day';
+  if (!tt.f || typeof tt.f !== 'object') tt.f = {};
+  TT_F.forEach(x => { if (!(x[0] in tt.f)) tt.f[x[0]] = 1; });
+  tt.d = ymd(new Date());
+  let ttOpenLog = '';
+  function ttSave() { store.set(TT_KEY, JSON.stringify({ mode: tt.mode, f: tt.f })); }
+  function ttRange() {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tt.d);
+    if (tt.mode === 'day') return [tt.d, tt.d];
+    const last = new Date(+m[1], +m[2], 0).getDate();
+    return [m[1] + '-' + m[2] + '-01', m[1] + '-' + m[2] + '-' + pad2(last)];
+  }
+  function ttSetMode(mo) { tt.mode = mo; ttSave(); renderTutto(); }
+  function ttStep(n) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tt.d);
+    const d = tt.mode === 'day' ? new Date(+m[1], +m[2] - 1, +m[3] + n) : new Date(+m[1], +m[2] - 1 + n, 1);
+    tt.d = ymd(d);
+    renderTutto();
+  }
+  function ttToggle(k) {
+    tt.f[k] = tt.f[k] ? 0 : 1;
+    if (!TT_F.some(x => tt.f[x[0]])) { tt.f[k] = 1; showToast('Lascia almeno una voce accesa'); }
+    ttSave(); renderTutto();
+  }
+  function ttDayTitle(d) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+    const o = new Date(+m[1], +m[2] - 1, +m[3]);
+    return GIORNI[o.getDay()] + ' ' + o.getDate() + ' ' + MESI[o.getMonth()];
+  }
+  function hhmm(ts) { const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  async function openTutto() {
+    renderTutto();
+    if (syncOn()) { await pullAllRemote(); renderTutto(); }
+  }
+  function renderTutto() {
+    const box = document.getElementById('ttList');
+    if (!box) return;
+    document.querySelectorAll('[data-ttmode]').forEach(b => b.classList.toggle('active', b.getAttribute('data-ttmode') === tt.mode));
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tt.d);
+    const mese = MESI[+m[2] - 1];
+    document.getElementById('ttLabel').textContent = tt.mode === 'day' ? ttDayTitle(tt.d) : mese.charAt(0).toUpperCase() + mese.slice(1) + ' ' + m[1];
+    document.getElementById('ttDate').value = tt.d;
+    document.getElementById('ttFilters').innerHTML = TT_F.map(x => '<button type="button" class="chip' + (tt.f[x[0]] ? ' sel' : '') + '" data-ttf="' + x[0] + '">' + x[1] + '</button>').join('');
+    const [a, b] = ttRange();
+    const order = { Colazione: 0, Pranzo: 1, Merenda: 2, Cena: 3 };
+    const rows = [];
+    loadAll().filter(e => e.date >= a && e.date <= b && tt.f[entryPart(e)]).forEach(e => rows.push({ k: 'e', d: e.date, o: (order[e.meal] ?? 9) * 1e13 + (e.ts || 0), e: e }));
+    scLog.filter(l => l.date >= a && l.date <= b && tt.f[l.sec]).forEach(l => rows.push({ k: 'l', d: l.date, o: 5e13 + l.ts, l: l }));
+    rows.sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : 0) || (x.o - y.o));
+    document.getElementById('ttCount').textContent = rows.length + (rows.length === 1 ? ' voce' : ' voci');
+    if (!rows.length) { box.innerHTML = '<div class="list-card"><div class="tt-empty">Niente di scritto in questo periodo.</div></div>'; return; }
+    const secLab = {}; SC_SEC.forEach(x => { secLab[x[0]] = x[1]; });
+    let html = '', day = '';
+    rows.forEach(r => {
+      if (r.d !== day) { if (day) html += '</div>'; day = r.d; html += '<div class="tt-day">' + ttDayTitle(day) + '</div><div class="list-card" style="margin-top:0;">'; }
+      if (r.k === 'e') {
+        const e = r.e;
+        const tag = (TT_F.find(x => x[0] === entryPart(e)) || ['', ''])[1];
+        html += '<div class="entry w-' + escapeHtml(e.who) + '"><div class="entry-main">' +
+          '<div><span class="tt-tag">' + tag + '</span>' + (e.sent ? '<span class="tt-tag tt-sent">Inviata</span>' : '') + '</div>' +
+          '<div><strong>' + escapeHtml(e.category) + '</strong></div>' +
+          '<div>' + escapeHtml(formatEntryText(e).replace(e.category, '').replace(/^\s*\|\s*/, '')) + '</div>' +
+          '<div class="entry-meta">' + escapeHtml(e.meal || '') + ' • ' + avatarImg(e.who, 'entry-av') + '<strong>' + escapeHtml(e.who) + '</strong>' + (e.edited ? ' • <span class="entry-edited">Modificata</span>' : '') + '</div>' +
+          (e.photo ? '<img class="entry-thumb" src="' + e.photo + '" alt="Bigliettino">' : '') +
+          '</div><div class="entry-acts">' +
+          (e.who === currentWho && !e.sent ? '<button type="button" class="edit-btn" data-edit-id="' + escapeHtml(e.id) + '">Modifica</button>' : '') +
+          '</div></div>';
+      } else {
+        const l = r.l;
+        const can = l.who === currentWho && !l.sent;
+        const open = can && ttOpenLog === l.id;
+        html += '<div class="entry tt-log w-' + escapeHtml(l.who) + '"><div class="entry-main" style="flex:1 1 0; min-width:0;">' +
+          '<div><span class="tt-tag">' + escapeHtml(secLab[l.sec] || l.sec) + '</span>' + (l.sent ? '<span class="tt-tag tt-sent">Inviata</span>' : '') + '</div>' +
+          '<div><strong>' + escapeHtml(l.name) + ': ' + (SC_LAB[l.s] || 'Da verificare') + '</strong></div>' +
+          (l.prev && l.prev !== l.s ? '<div>Prima: ' + (SC_LAB[l.prev] || 'Da verificare') + '</div>' : '') +
+          '<div class="entry-meta">Ore ' + hhmm(l.ts) + ' • ' + avatarImg(l.who, 'entry-av') + '<strong>' + escapeHtml(l.who) + '</strong>' + (l.edited ? ' • <span class="entry-edited">Modificata</span>' : '') + '</div>' +
+          '</div><div class="entry-acts">' +
+          (can ? '<button type="button" class="edit-btn" data-ttlog="' + l.id + '">' + (open ? 'Chiudi' : 'Modifica') + '</button>' : '') +
+          '</div>' +
+          (open ? '<div class="tt-st">' + ['buona', 'suff', 'ord'].map(k => '<button type="button" class="' + (l.s === k ? 'on' : '') + '" data-ttlogid="' + l.id + '" data-ttlogst="' + k + '">' + SC_LAB[k] + '</button>').join('') + '</div>' : '') +
+          '</div>';
+      }
+    });
+    box.innerHTML = html + '</div>';
+  }
+  document.getElementById('ttDate').addEventListener('change', ev => { if (/^\d{4}-\d{2}-\d{2}$/.test(ev.target.value)) { tt.d = ev.target.value; renderTutto(); } });
+
   function scorteReport() {
     const ord = [], suff = [];
     let good = 0, unk = 0;
@@ -2939,7 +3176,7 @@
     if (typeof EventSource === 'undefined') { setSync('error'); return; }
     esDate = dateInput.value;
     es = new EventSource(remotePath(esDate));
-    es.addEventListener('open', () => { setSync('on'); pushPending(); });
+    es.addEventListener('open', () => { setSync('on'); pushPending(); scLogPushPending(); });
     es.addEventListener('put', onStream);
     es.addEventListener('patch', onStream);
     es.addEventListener('cancel', () => setSync('error'));
