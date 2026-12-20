@@ -296,6 +296,7 @@
     touch-action: manipulation;
   }
 
+  .del-btn.del-armed, html[data-theme] .del-btn.del-armed { background: #E0364F; color: #fff; border-color: #E0364F; font-weight: 800; }
   .entry-acts { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; width: 86px; }
   .entry-acts .del-btn, .entry-acts .edit-btn { width: 100%; text-align: center; }
   .edit-btn { background: none; border: 1.5px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
@@ -1747,9 +1748,27 @@
   renderWards();
 
   // Event delegation sul document
+  // Elimina chiede conferma: primo tocco «Conferma», secondo tocco elimina (entro 4 secondi)
+  let delArm = null, delTimer = 0;
+  function delDisarm() {
+    if (delArm) { delArm.textContent = delArm.getAttribute('data-orig-txt') || 'Elimina'; delArm.classList.remove('del-armed'); }
+    delArm = null; clearTimeout(delTimer);
+  }
   document.addEventListener('click', function(ev) {
     const target = ev.target.closest('button');
-    if (!target) return;
+    if (!target) { delDisarm(); return; }
+    if (target.classList.contains('del-btn')) {
+      if (delArm !== target) {
+        delDisarm();
+        delArm = target;
+        target.setAttribute('data-orig-txt', target.textContent);
+        target.textContent = 'Conferma';
+        target.classList.add('del-armed');
+        delTimer = setTimeout(delDisarm, 4000);
+        return;
+      }
+      delArm = null; clearTimeout(delTimer);
+    } else delDisarm();
 
     if (target.matches('#whoRow .who-btn')) {
       const name = target.getAttribute('data-who');
