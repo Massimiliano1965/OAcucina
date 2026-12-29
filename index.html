@@ -1517,6 +1517,17 @@
   if (!Array.isArray(ops) || !ops.length) ops = DEF_OPS.map(o => Object.assign({}, o));
   const cfg = Object.assign({}, DEF_CFG, loadJson(CFG_KEY, {}));
   function saveOps() { store.set(OPS_KEY, JSON.stringify(ops)); }
+  // Una volta sola: i volti nuovi prendono il posto delle foto salvate prima (la vecchia resta da parte)
+  if (store.get('cucina_volti') !== '1') {
+    ops.forEach(o => {
+      const n = Object.keys(AV).find(k => k.toLowerCase() === String(o.name || '').trim().toLowerCase()) || (AV[o.def] ? o.def : '');
+      if (!n) return;
+      if (o.photo) { o.photoOld = o.photo; o.photo = ''; }
+      o.def = n;
+    });
+    saveOps();
+    store.set('cucina_volti', '1');
+  }
   function saveCfg() { store.set(CFG_KEY, JSON.stringify(cfg)); }
 
   let currentWho = ops[0].name;
