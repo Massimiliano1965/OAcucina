@@ -3456,7 +3456,7 @@
     NUMW.cento = 100; NUMW.duecento = 200; NUMW.trecento = 300; NUMW.cinquecento = 500;
   })();
   function norm(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
-  const SAY = { elle: 'l', large: 'l', grandi: 'l', grande: 'l', emme: 'm', medium: 'm', medi: 'm', medie: 'm', media: 'm', esse: 's', small: 's', piccoli: 's', piccole: 's', piccola: 's' };
+  const SAY = { elle: 'l', large: 'l', grandi: 'l', grande: 'l', emme: 'm', medium: 'm', medi: 'm', medie: 'm', media: 'm', esse: 's', small: 's', piccoli: 's', piccole: 's', piccola: 's', salviette: 'salviettin', salvietta: 'salviettin' };
   function stem(w) { return SAY[w] || (w.length > 3 ? w.replace(/[aeiou]+$/, '') : w); }
   function parseOrder(text) {
     const tk = norm(text).split(' ').filter(Boolean);
@@ -3503,7 +3503,7 @@
   function renderVoice() {
     document.getElementById('vList').innerHTML = vItems.length
       ? '<div class="pv-card ord">' + vItems.map((x, i) => '<div class="pv-row"><span>' + escapeHtml(x.name) + '</span><b style="margin-left:auto;">' + (qTxt(x.q, x.u) || 'Senza quantità') + '</b><button type="button" class="v-x" data-vdel="' + i + '" aria-label="Togli"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>').join('') + '</div>'
-      : '<div class="pv-card"><div class="pv-none">Non ho riconosciuto nessuna voce. Prova così: «guanti L dieci scatole, lenzuola venti».</div></div>';
+      : '<div class="pv-card"><div class="pv-none">Non ho riconosciuto nessuna voce. Prova così: «guanti L dieci scatole, lenzuola venti». Per guanti e pannolini di’ anche la misura.</div></div>';
     document.getElementById('btnVSave').style.display = vItems.length ? '' : 'none';
   }
   function saveVoice() {
@@ -3730,8 +3730,8 @@
         if (!on) return;
         out += '<div class="pv-card" style="margin-bottom:6px;">' + l.slice(0, pvN).map(e => {
           const t = formatEntryText(e).slice(e.category.length).replace(/^\s*\|\s*/, '').replace('[Foto bigliettino allegata]', '').replace(/\s*\|\s*$/, '');
-          return '<div class="pv-seg"><span><b>' + escapeHtml(e.category) + '</b>' + (t ? ' · ' + escapeHtml(t) : '') + '<small>' + pvDay(e.date) + ' • ' + escapeHtml(e.meal || '') + (e.sent ? ' • Inviata' : '') + (e.done ? ' • Risolta da ' + escapeHtml(e.doneBy || '') : '') + '</small></span>' +
-            (pvFresh.has(e.id) ? '<span class="pv-new">Nuova</span>' : '') +
+          return '<div class="pv-seg"><span>' + (pvFresh.has(e.id) ? '<i class="pv-new" style="font-style:normal; margin-right:6px;">Nuova</i>' : '') + '<b>' + escapeHtml(e.category) + '</b>' + (t ? ' · ' + escapeHtml(t) : '') + '<small>' + pvDay(e.date) + ' • ' + escapeHtml(e.meal || '') + (e.sent ? ' • Inviata' : '') + (e.done ? ' • Risolta da ' + escapeHtml(e.doneBy || '') : '') + '</small></span>' +
+
             (e.photo ? '<img class="entry-thumb" src="' + e.photo + '" alt="Bigliettino">' : '') +
             (e.who === currentWho && !e.sent ? '<button type="button" class="edit-btn" data-edit-id="' + escapeHtml(e.id) + '">Modifica</button>' : '') + (rep ? '' : doneBtn(e)) + '</div>';
         }).join('') + (l.length > pvN ? '<button type="button" class="pv-more" data-pvmore="1">Mostra Altre ' + Math.min(10, l.length - pvN) + ' di ' + (l.length - pvN) + '</button>' : '') + '</div>';
