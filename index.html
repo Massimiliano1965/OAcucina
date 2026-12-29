@@ -876,6 +876,31 @@
   html[data-theme="night"] .sum-s { color: #ffc65a !important; }
   html[data-theme="night"] .sum-b { color: #6fe08a !important; }
   html[data-theme] .sc-sum b { color: inherit; }
+
+  /* Quantita' da ordinare */
+  .q-row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 14px; font-weight: 800; color: var(--ink); }
+  .q-box { display: grid; grid-template-columns: 46px 58px 46px; gap: 6px; flex: 0 0 auto; }
+  .q-box button { height: 46px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--card2); color: var(--ink); font-size: 24px; font-weight: 800; font-family: inherit; line-height: 1; padding: 0; cursor: pointer; touch-action: manipulation; }
+  html[data-theme] .q-box input { width: 58px; height: 46px; padding: 0; margin: 0; text-align: center; font-size: 19px; font-weight: 800; font-family: inherit; box-sizing: border-box; border: 1.5px solid var(--accent); }
+
+  /* Anteprima */
+  .pv-bar { display: grid; grid-template-columns: 36px 1fr 60px 72px; align-items: center; gap: 8px; width: 100%; height: 72px; margin: 14px 0 0; padding: 0 12px; border-radius: 18px; border: 2px solid var(--p); background: var(--card); color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .pv-bar svg { width: 34px; height: 34px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pv-bar strong { font-size: 18px; }
+  .pv-n { white-space: nowrap; text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.15; }
+  .pv-n b { display: block; font-size: 22px; line-height: 1.1; color: var(--ink); }
+  .pv-date { font-size: 16px; font-weight: 800; margin: 0 2px 10px; color: var(--ink); }
+  .pv-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pv-sum .pv-n { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 2px; }
+  .pv-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 4px 12px; }
+  .pv-card.ord { border-color: #E0364F; }
+  .pv-card.suff { border-color: #F5A300; }
+  .pv-grp { font-size: 13px; font-weight: 800; color: var(--accent); padding: 10px 0 2px; }
+  .pv-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 5px 0; font-size: 16px; font-weight: 700; border-top: 1px solid var(--border); }
+  .pv-grp + .pv-row, .pv-row:first-child { border-top: none; }
+  .pv-row > span { min-width: 0; overflow-wrap: anywhere; }
+  .pv-none { color: var(--muted); font-size: 14px; padding: 12px 0; }
+  .pv-see { width: 100%; min-height: 52px; margin: 0 0 10px; border-radius: 18px; border: 2px solid var(--p); background: var(--card); color: var(--ink); font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -914,6 +939,8 @@
     <button type="button" class="lb-btn" id="btnBannerSync">Attiva</button>
   </div>
 
+  <button type="button" class="pv-bar" id="btnPreview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><strong>Anteprima</strong><span class="pv-n"><b id="pvNSeg">0</b>Segnalate</span><span class="pv-n"><b id="pvNOrd">0</b>Da Ordinare</span></button>
+
   <div class="sec-label">Tap-Tap-Tap Segnalazioni</div>
 
   <div class="grid">
@@ -944,6 +971,16 @@
     <label class="lbl" for="wipePwd">Password</label>
     <input type="password" id="wipePwd" autocomplete="off" style="margin-bottom:10px;">
     <button type="button" class="save-entry-btn" id="btnWipeDo">Azzera</button>
+  </div>
+
+  <!-- Pannello Anteprima -->
+  <div class="panel" id="previewPanel">
+    <div class="panel-head">
+      <h2 class="panel-title">Anteprima</h2>
+      <button type="button" class="close-x" id="btnPvClose">Chiudi</button>
+    </div>
+    <div id="pvBody"></div>
+    <button type="button" class="save-entry-btn" id="btnPvGo" style="margin-top:16px;">Invia PDF</button>
   </div>
 
   <!-- Pannello Report responsabile -->
@@ -982,6 +1019,7 @@
     </div>
     <p id="rpInfo" class="rp-info"></p>
     <p id="rpLocalNote" class="rp-local" hidden>Questo telefono è in modalità “Solo locale”: nel PDF ci sono solo le segnalazioni fatte qui.</p>
+    <button type="button" class="pv-see" id="btnRpPreview">Guarda Anteprima</button>
     <button type="button" class="save-entry-btn" id="btnMakePdf">Crea PDF</button>
   </div>
 
@@ -1277,7 +1315,7 @@
   };
 
   // I pannelli stanno fuori dalle viste, cosi' si aprono a tutto schermo da qualunque scheda
-  ['cartPanel', 'dishPanel', 'notePanel', 'towerPanel', 'syncPanel', 'settingsPanel', 'reportPanel', 'wipePanel', 'pinPanel'].forEach(function(id) {
+  ['cartPanel', 'dishPanel', 'notePanel', 'towerPanel', 'syncPanel', 'settingsPanel', 'reportPanel', 'previewPanel', 'wipePanel', 'pinPanel'].forEach(function(id) {
     const e = document.getElementById(id);
     if (e) document.body.appendChild(e);
   });
@@ -1676,10 +1714,11 @@
     document.querySelectorAll('.panel').forEach(p => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
     window.addEventListener('popstate', () => {
       if (ignore) { ignore = false; sync(); return; }
-      if (pushed) { pushed = false; document.querySelectorAll('.panel.open').forEach(p => p.classList.remove('open')); document.documentElement.classList.remove('panel-open'); }
+      if (pushed) { const pv = document.getElementById('previewPanel').classList.contains('open') && pvMode === 'report'; pushed = false; if (pv) { showOnlyPanel('reportPanel'); return; } document.querySelectorAll('.panel.open').forEach(p => p.classList.remove('open')); document.documentElement.classList.remove('panel-open'); }
     });
   })();
 
+  let pvMode = 'day';
   let currentMeal = '';
   let currentPhotoData = '';
 
@@ -1780,6 +1819,11 @@
     if (target.hasAttribute('data-op-code')) { opCode(target.getAttribute('data-op-code')); return; }
     if (target.hasAttribute('data-theme-set')) { store.set(THEME_KEY, target.getAttribute('data-theme-set')); applyTheme(); return; }
     if (target.id === 'navInvia') { openReportPanel(); return; }
+    if (target.id === 'btnPreview') { openPreview('day'); return; }
+    if (target.id === 'btnRpPreview') { openPreview('report'); return; }
+    if (target.id === 'btnPvClose') { if (pvMode === 'report') showOnlyPanel('reportPanel'); else document.getElementById('previewPanel').classList.remove('open'); return; }
+    if (target.id === 'btnPvGo') { if (pvMode === 'report') sendReportPdf(); else openReportPanel(); return; }
+    if (target.hasAttribute('data-scq')) { const k = target.getAttribute('data-scq').split('/'); scQty(k[0], k[1], ((scMirror[k[0]] || {})[k[1]] || {}).q || 0, parseInt(target.getAttribute('data-d'), 10)); return; }
     if (target.id === 'btnBannerSync') { openSyncPanel(); return; }
     if (target.id === 'dayPrev' || target.id === 'dayNext') { shiftDay(target.id === 'dayPrev' ? -1 : 1); return; }
     if (target.hasAttribute('data-rpq')) { rpQuick(target.getAttribute('data-rpq')); return; }
@@ -1986,7 +2030,7 @@
   }
 
   function showOnlyPanel(panelId) {
-    ['cartPanel', 'dishPanel', 'notePanel', 'towerPanel', 'syncPanel', 'settingsPanel', 'reportPanel', 'wipePanel', 'scWipePanel', 'pinPanel'].forEach(id => {
+    ['cartPanel', 'dishPanel', 'notePanel', 'towerPanel', 'syncPanel', 'settingsPanel', 'reportPanel', 'previewPanel', 'wipePanel', 'scWipePanel', 'pinPanel'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       if (id === panelId) {
@@ -2103,6 +2147,7 @@
     document.getElementById('countBadge').textContent = items.length + (items.length === 1 ? ' voce' : ' voci');
     const nc = document.getElementById('navCount');
     if (nc) nc.textContent = items.length ? String(items.length) : '';
+    renderPreview();
 
     if (!items.length) {
       listEl.innerHTML = '<div style="font-size:12px; color:var(--muted); padding:8px 0;">Nessuna segnalazione registrata per questa data.</div>';
@@ -2446,7 +2491,34 @@
         y -= h + 6;
       };
       if (so.iso) block('STANZE IN ISOLAMENTO', '0.91 0.88 0.97', '0.3 0.2 0.6 rg', sc.iso.length ? [['Stanze', sc.iso]] : [], 'Nessuna stanza in isolamento.');
-      if (so.ord) block('DA ORDINARE', '1 0.87 0.87', '0.7 0.1 0.1 rg', sc.ord, 'Nessuna voce da ordinare.');
+      if (so.ord && !sc.ord.length) block('DA ORDINARE', '1 0.87 0.87', '0.7 0.1 0.1 rg', [], 'Nessuna voce da ordinare.');
+      if (so.ord && sc.ord.length) {
+        // Una voce per riga, con la sua quantita'
+        const RH = 19, QX = W - M - 90;
+        const top = (cont) => {
+          ops.push('0.7 0.1 0.1 rg ' + M + ' ' + (y - 22) + ' ' + (W - 2 * M) + ' 22 re f');
+          txt('DA ORDINARE' + (cont ? ' (segue)' : ''), M + PAD, y - 15, 11, true, '1 g');
+          txt('Quantità', QX + PAD, y - 15, 11, true, '1 g');
+          y -= 22;
+        };
+        need(22 + 18 + RH);
+        top(false);
+        const room = (h) => { if (y - h < 50) { newPage(false, true); top(true); } };
+        sc.ord.forEach(g => {
+          room(18 + RH);
+          ops.push('1 0.87 0.87 rg ' + M + ' ' + (y - 18) + ' ' + (W - 2 * M) + ' 18 re f');
+          txt(g[0], M + PAD, y - 13, 10, true, '0.7 0.1 0.1 rg');
+          y -= 18;
+          g[2].forEach(it => {
+            room(RH);
+            txt(it.name, M + PAD + 8, y - 13, 11, false);
+            txt(it.q ? String(it.q) : '-', QX + PAD, y - 13, 11, true);
+            ops.push('0.8 G 0.5 w ' + M + ' ' + (y - RH) + ' m ' + (W - M) + ' ' + (y - RH) + ' l S');
+            y -= RH;
+          });
+        });
+        y -= 10;
+      }
       if (so.full) {
         block('SUFFICIENTI (da tenere d\'occhio)', '1 0.96 0.76', '0.55 0.4 0 rg', sc.suff, 'Nessuna voce sufficiente.');
         need(20);
@@ -2658,9 +2730,9 @@
   function scRoot() { return SYNC_URL + '/' + roomCode() + '/_scorte'; }
   function scItems(sec) {
     const m = scMirror[sec] || {};
-    const out = SC_DEF[sec].map((n, i) => ({ id: 'd' + i, name: n, s: (m['d' + i] && m['d' + i].s) || '', custom: false }));
+    const out = SC_DEF[sec].map((n, i) => ({ id: 'd' + i, name: n, s: (m['d' + i] && m['d' + i].s) || '', q: (m['d' + i] && m['d' + i].q) || 0, custom: false }));
     Object.keys(m).filter(id => m[id] && m[id].c && m[id].n).sort()
-      .forEach(id => out.push({ id: id, name: m[id].n, s: m[id].s || '', custom: true }));
+      .forEach(id => out.push({ id: id, name: m[id].n, s: m[id].s || '', q: m[id].q || 0, custom: true }));
     return out;
   }
   function scPut(sec, id) {
@@ -2668,18 +2740,61 @@
     const it = (scMirror[sec] || {})[id];
     if (!it) return;
     tfetch(scRoot() + '/' + sec + '/' + id + '.json', { method: 'PUT', body: JSON.stringify(it) })
-      .then(r => { if (r.ok) { scPend.delete(sec + '/' + id); scSave(); } })
+      .then(r => { if (r.ok && (scMirror[sec] || {})[id] === it) { scPend.delete(sec + '/' + id); scSave(); } })
       .catch(() => { if (!scRetry) scRetry = setTimeout(() => { scRetry = 0; scFlush(); }, 6000); });
   }
   function scSet(sec, id, st, noLog) {
     if (!noLog) scLogAdd(sec, id, st);
     scMirror[sec] = scMirror[sec] || {};
     scMirror[sec][id] = Object.assign({}, scMirror[sec][id] || {}, { s: st, t: Date.now() });
+    if (st !== 'ord') delete scMirror[sec][id].q;
     scPend.add(sec + '/' + id);
     scSave();
     renderScorte();
     scPut(sec, id);
   }
+  // Quantita' da ordinare: si salva subito qui, ai colleghi parte dopo l'ultimo tocco
+  const scQT = {};
+  function scQty(sec, id, base, delta) {
+    const cur = (scMirror[sec] || {})[id];
+    if (!cur || cur.s !== 'ord') return;
+    const q = Math.max(0, Math.min(999, (parseInt(base, 10) || 0) + (delta || 0)));
+    if (q === (cur.q || 0)) { renderScorte(); return; }
+    const it = Object.assign({}, cur, { t: Date.now() });
+    if (q) it.q = q; else delete it.q;
+    scMirror[sec][id] = it;
+    const k = sec + '/' + id;
+    scPend.add(k);
+    scSave();
+    renderScorte();
+    clearTimeout(scQT[k]);
+    scQT[k] = setTimeout(() => {
+      delete scQT[k];
+      scPut(sec, id);
+      const l = scLog.filter(x => x.sec === sec && x.item === id).sort((a, b) => b.ts - a.ts)[0];
+      if (l && l.s === 'ord' && l.who === currentWho && !l.sent) { l.q = q; l.synced = false; scLogSave(); scLogPush(l); if (curView === 'tutto') renderTutto(); }
+    }, 700);
+  }
+  function qBox(sec, it) {
+    const k = sec + '/' + it.id;
+    return '<span class="q-box"><button type="button" data-scq="' + k + '" data-d="-1" aria-label="Meno">−</button>' +
+      '<input type="text" inputmode="numeric" maxlength="3" placeholder="–" data-scqin="' + k + '" value="' + (it.q || '') + '" aria-label="Quantità ' + escapeHtml(it.name) + '">' +
+      '<button type="button" data-scq="' + k + '" data-d="1" aria-label="Più">+</button></span>';
+  }
+  document.addEventListener('change', ev => {
+    const k = ev.target.getAttribute && ev.target.getAttribute('data-scqin');
+    if (k) { const p = k.split('/'); scQty(p[0], p[1], String(ev.target.value).replace(/\D/g, ''), 0); }
+  });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.hasAttribute && ev.target.hasAttribute('data-scqin')) ev.target.blur(); });
+  // Se sto scrivendo una quantita' e arriva un aggiornamento, non perdo quello che scrivo
+  function keepQ(box, html) {
+    const a = document.activeElement;
+    const k = a && box.contains(a) && a.getAttribute('data-scqin'), v = k ? a.value : '';
+    box.innerHTML = html;
+    const n = k && box.querySelector('[data-scqin="' + k + '"]');
+    if (n) { n.focus(); n.value = v; }
+  }
+
   function scAdd(sec, name) {
     name = String(name || '').trim().slice(0, 40);
     if (!name) { showToast('Scrivi il nome della voce'); return false; }
@@ -2798,18 +2913,19 @@
     const okN = sorted.filter(i => i.s === 'buona').length;
     const shown = scOkOpen ? sorted : sorted.filter(i => i.s !== 'buona');
     const okBar = okN ? '<button type="button" class="sc-okbar" data-scok="1">' + (scOkOpen ? 'Nascondi le voci a posto' : 'Tutto a posto: ' + okN + (okN === 1 ? ' voce' : ' voci') + ' · Mostra') + '</button>' : '';
-    body.innerHTML = '<div class="sc-sum"><span class="sum-o"><b>' + cnt.ord + '</b>Da ordinare</span><span class="sum-s"><b>' + cnt.suff + '</b>Poca scorta</span><span class="sum-b"><b>' + cnt.buona + '</b>Tutto ok</span></div><button type="button" class="sc-clear-all" id="btnScClearAll">Cancella tutto</button>' + shown.map(it =>
+    keepQ(body, '<div class="sc-sum"><span class="sum-o"><b>' + cnt.ord + '</b>Da ordinare</span><span class="sum-s"><b>' + cnt.suff + '</b>Poca scorta</span><span class="sum-b"><b>' + cnt.buona + '</b>Tutto ok</span></div><button type="button" class="sc-clear-all" id="btnScClearAll">Cancella tutto</button>' + shown.map(it =>
       '<div class="sc-item st-' + (it.s || 'none') + '"><div class="sc-name"><span>' + escapeHtml(it.name) + '</span><span class="sc-right"><span class="sc-state ' + (it.s || 'none') + '">' + STL[it.s || ''] + '</span>' + (it.s ? '<button type="button" class="sc-clr" data-scclr="' + it.id + '">Cancella</button>' : '') +
       (it.custom ? '<button type="button" class="sc-del" data-scdel="' + it.id + '" aria-label="Elimina voce"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '') +
       '</span></div><div class="sc-opts">' +
       ['buona', 'suff', 'ord'].map(k => '<button type="button" class="sc-opt sc-' + k + (it.s === k ? ' on' : '') + '" data-scset="' + k + '" data-scid="' + it.id + '">' + SC_LAB[k] + '</button>').join('') +
-      '</div></div>'
+      '</div>' + (it.s === 'ord' ? '<div class="q-row"><span>Quantità</span>' + qBox(scTab, it) + '</div>' : '') + '</div>'
     ).join('') + okBar + (scAdding
       ? '<div class="sc-addrow"><input type="text" id="scNewName" maxlength="40" placeholder="Nome nuova voce" autocomplete="off"><button type="button" class="save-entry-btn" id="btnScAddOk">Aggiungi</button></div>'
-      : '<button type="button" class="sc-add" id="btnScAdd">+ Aggiungi voce</button>');
+      : '<button type="button" class="sc-add" id="btnScAdd">+ Aggiungi voce</button>'));
     const ni = document.getElementById('scNewName');
     if (ni) { ni.value = keepVal; if (hadFocus) ni.focus(); }
     renderIso();
+    renderPreview();
   }
 
   let curView = 'segn';
@@ -2855,6 +2971,7 @@
       o = o[parts[i]];
     }
     const last = parts[parts.length - 1];
+    if (parts.length === 2 && scPend.has(parts.join('/')) && o[last] && data && (data.t || 0) < (o[last].t || 0)) return;
     if (data === null || data === undefined) delete o[last]; else o[last] = data;
   }
   function openScStream(force) {
@@ -2916,7 +3033,7 @@
     // stessa voce toccata più volte di fila dalla stessa persona: aggiorno l'ultima riga invece di farne tante
     const last = scLog.filter(l => l.sec === sec && l.item === id).sort((a, b) => b.ts - a.ts)[0];
     if (last && !last.sent && last.who === currentWho && now - last.ts < 10 * 60 * 1000) {
-      last.s = st; last.ts = now; last.date = ymd(new Date(now)); last.synced = false;
+      last.s = st; if (st !== 'ord') delete last.q; last.ts = now; last.date = ymd(new Date(now)); last.synced = false;
     } else {
       scLog.push({ id: 'L' + now.toString(36) + Math.random().toString(36).slice(2, 5), date: ymd(new Date(now)), ts: now, who: currentWho, sec: sec, item: id, name: scItemName(sec, id), s: st, prev: prev, sent: 0, synced: false });
     }
@@ -2943,7 +3060,7 @@
     if (!l) return;
     if (l.who !== currentWho) { showToast('Può modificarla solo ' + l.who); return; }
     if (l.sent) { showToast('Già inviata nel PDF: non si modifica più'); return; }
-    l.s = st; l.edited = Date.now(); l.synced = false;
+    l.s = st; if (st !== 'ord') delete l.q; l.edited = Date.now(); l.synced = false;
     scLogSave();
     scLogPush(l);
     const newest = scLog.filter(x => x.sec === l.sec && x.item === l.item).sort((a, b) => b.ts - a.ts)[0];
@@ -3049,7 +3166,7 @@
         const open = can && ttOpenLog === l.id;
         html += '<div class="entry tt-log w-' + escapeHtml(l.who) + '"><div class="entry-main" style="flex:1 1 0; min-width:0;">' +
           '<div><span class="tt-tag">' + escapeHtml(secLab[l.sec] || l.sec) + '</span>' + (l.sent ? '<span class="tt-tag tt-sent">Inviata</span>' : '') + '</div>' +
-          '<div><strong>' + escapeHtml(l.name) + ': ' + (SC_LAB[l.s] || 'Da verificare') + '</strong></div>' +
+          '<div><strong>' + escapeHtml(l.name) + ': ' + (SC_LAB[l.s] || 'Da verificare') + (l.s === 'ord' && l.q ? ' · Quantità ' + l.q : '') + '</strong></div>' +
           (l.prev && l.prev !== l.s ? '<div>Prima: ' + (SC_LAB[l.prev] || 'Da verificare') + '</div>' : '') +
           '<div class="entry-meta">Ore ' + hhmm(l.ts) + ' • ' + avatarImg(l.who, 'entry-av') + '<strong>' + escapeHtml(l.who) + '</strong>' + (l.edited ? ' • <span class="entry-edited">Modificata</span>' : '') + '</div>' +
           '</div><div class="entry-acts">' +
@@ -3067,17 +3184,64 @@
     const ord = [], suff = [];
     let good = 0, unk = 0;
     SC_SEC.forEach(x => {
-      const o = [], sf = [];
+      const o = [], sf = [], full = [];
       scItems(x[0]).forEach(it => {
-        if (it.s === 'ord') o.push(it.name);
+        if (it.s === 'ord') { o.push(it.name); full.push(it); }
         else if (it.s === 'suff') sf.push(it.name);
         else if (it.s === 'buona') good++;
         else unk++;
       });
-      if (o.length) ord.push([x[1], o]);
+      if (o.length) ord.push([x[1], o, full, x[0]]);
       if (sf.length) suff.push([x[1], sf]);
     });
     return { ord: ord, suff: suff, good: good, unk: unk, iso: isoRooms().map(r => r.n) };
+  }
+
+  // ===== Anteprima: tutto quello che c'e', in una pagina sola =====
+  function openPreview(mode) {
+    pvMode = mode;
+    showOnlyPanel('previewPanel');
+    renderPreview();
+    if (mode === 'day') pullAllRemote().then(renderPreview);
+  }
+  function renderPreview() {
+    const sc = scorteReport();
+    const nOf = a => a.reduce((n, g) => n + g[1].length, 0);
+    const dayItems = loadAll().filter(x => x.date === dateInput.value);
+    document.getElementById('pvNSeg').textContent = dayItems.length;
+    document.getElementById('pvNOrd').textContent = nOf(sc.ord);
+    if (!document.getElementById('previewPanel').classList.contains('open')) return;
+    const rep = pvMode === 'report', so = rep ? rpScOpts() : { ord: true, iso: true, full: true };
+    const order = { Colazione: 0, Pranzo: 1, Merenda: 2, Cena: 3 };
+    const rg = rep ? rangeItems() : null;
+    const items = rep ? rg.items : dayItems.sort((x, y) => ((order[x.meal] ?? 9) - (order[y.meal] ?? 9)) || ((x.ts || 0) - (y.ts || 0)));
+    const seg = !rep || rpWhat !== 'scorte';
+    const num = (n, l) => '<span class="pv-n"><b>' + n + '</b>' + l + '</span>';
+    const none = t => '<div class="pv-card"><div class="pv-none">' + t + '</div></div>';
+    const h = t => '<div class="sec-h">' + t + '</div>';
+    let out = '<div class="pv-date">' + (!rep ? ttDayTitle(dateInput.value) : !seg ? 'Scorte di oggi' : rg.a === rg.b ? (rg.a ? ttDayTitle(rg.a) : '') : 'Dal ' + fmtDate(rg.a) + ' al ' + fmtDate(rg.b)) + '</div>' +
+      '<div class="pv-sum">' + num(seg ? items.length : '–', 'Segnalate') + num(so.ord ? nOf(sc.ord) : '–', 'Da Ordinare') + num(so.full ? nOf(sc.suff) : '–', 'Poca Scorta') + num(so.iso ? sc.iso.length : '–', 'Isolate') + '</div>';
+    if (seg) {
+      out += h('Segnalazioni');
+      if (!items.length) out += none('Nessuna segnalazione.');
+      TT_F.slice(0, 4).forEach(f => {
+        const l = items.filter(e => entryPart(e) === f[0]);
+        if (!l.length) return;
+        out += '<div class="pv-card" style="margin-bottom:8px;"><div class="pv-grp">' + f[1] + '</div>' + l.map(e =>
+          '<div class="pv-row"><span>' + escapeHtml(e.category) +
+          '<div class="entry-main" style="font-weight:400;">' + escapeHtml(formatEntryText(e).slice(e.category.length).replace(/^\s*\|\s*/, '')) + '</div>' +
+          '<div class="entry-meta" style="font-weight:400;">' + (rg && rg.a !== rg.b ? fmtDate(e.date) + ' • ' : '') + escapeHtml(e.meal || '') + ' • ' + escapeHtml(e.who) + (e.sent ? ' • Inviata' : '') + '</div></span>' +
+          (e.photo ? '<img class="entry-thumb" src="' + e.photo + '" alt="Bigliettino">' : '') +
+          (e.who === currentWho && !e.sent ? '<button type="button" class="edit-btn" data-edit-id="' + escapeHtml(e.id) + '">Modifica</button>' : '') + '</div>').join('') + '</div>';
+      });
+    }
+    if (so.ord) out += h('Da Ordinare') + (sc.ord.length ? '<div class="pv-card ord">' + sc.ord.map(g => '<div class="pv-grp">' + g[0] + '</div>' +
+      g[2].map(it => '<div class="pv-row"><span>' + escapeHtml(it.name) + '</span>' + qBox(g[3], it) + '</div>').join('')).join('') + '</div>' : none('Niente da ordinare.'));
+    if (so.full) out += h('Poca Scorta') + (sc.suff.length ? '<div class="pv-card suff">' + sc.suff.map(g => '<div class="pv-grp">' + g[0] + '</div>' +
+      g[1].map(n => '<div class="pv-row"><span>' + escapeHtml(n) + '</span></div>').join('')).join('') + '</div>' : none('Nessuna voce.'));
+    if (so.iso) out += h('Stanze in Isolamento') + (sc.iso.length ? '<div class="pv-card">' + sc.iso.map(n => '<div class="pv-row"><span>' + escapeHtml(n) + '</span></div>').join('') + '</div>' : none('Nessuna stanza.'));
+    document.getElementById('btnPvGo').textContent = rep ? 'Crea PDF' : 'Invia PDF';
+    keepQ(document.getElementById('pvBody'), out);
   }
 
   // ===== Sincronizzazione in tempo reale tra telefoni (Firebase Realtime Database, via REST) =====
