@@ -891,7 +891,11 @@
   .pv-n b { display: block; font-size: 22px; line-height: 1.1; color: var(--ink); }
   .pv-date { font-size: 16px; font-weight: 800; margin: 0 2px 10px; color: var(--ink); }
   .pv-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .pv-sum .pv-n { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 2px; }
+  .pv-sum button { font-family: inherit; cursor: pointer; touch-action: manipulation; background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 9px 0; font-size: 10.5px; }
+  .pv-sum button.on { background: var(--p); border-color: var(--p); color: #fff; }
+  .pv-sum button.on b { color: #fff; }
+  .pv-sum button:disabled { opacity: 0.45; }
+  .pv-list { margin-top: 10px; }
   .pv-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 4px 12px; }
   .pv-card.ord { border-color: #E0364F; }
   .pv-card.suff { border-color: #F5A300; }
@@ -899,17 +903,29 @@
   .pv-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 5px 0; font-size: 16px; font-weight: 700; border-top: 1px solid var(--border); }
   .pv-grp + .pv-row, .pv-row:first-child { border-top: none; }
   .pv-row > span { min-width: 0; overflow-wrap: anywhere; }
+  .pv-pills { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0 12px; }
+  .pv-pills span { padding: 8px 12px; border-radius: 999px; background: var(--card2); border: 1px solid var(--border); font-size: 15px; font-weight: 700; }
   .pv-none { color: var(--muted); font-size: 14px; padding: 12px 0; }
-  .pv-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .pv-chips .quick-btn { min-height: 46px; padding: 0 2px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pv-chips { display: flex; gap: 5px; }
+  .pv-chips .quick-btn { flex: 1 1 auto; min-height: 42px; padding: 0 7px; font-size: 13px; white-space: nowrap; }
+  html[data-theme] #previewPanel { padding-bottom: 14px; }
+  html[data-theme] #previewPanel .panel-head { padding-top: 8px; padding-bottom: 6px; margin-bottom: 4px; }
   .pv-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
   html[data-theme] .pv-dates input { width: 100%; height: 46px; padding: 0 8px; box-sizing: border-box; font-size: 14px; font-weight: 700; font-family: inherit; }
   .pv-local { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; }
-  #pvWho .quick-btn { grid-column: span 2; }
-  #pvWho .quick-btn:nth-child(-n+2) { grid-column: span 3; }
-  .pv-per { display: flex; align-items: center; gap: 10px; padding: 10px 0 6px; font-size: 17px; font-weight: 800; color: var(--ink); }
+  .pv-per { display: flex; align-items: center; gap: 10px; width: 100%; height: 58px; padding: 0 12px; margin-bottom: 6px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--card); font-family: inherit; font-size: 17px; font-weight: 800; color: var(--ink); text-align: left; cursor: pointer; touch-action: manipulation; }
+  .pv-per.on { border-color: var(--p); border-width: 2px; }
+  .pv-per:disabled { opacity: 0.55; }
   .pv-per .entry-av { width: 38px; height: 38px; margin: 0; }
-  .pv-per .badge { margin-left: auto; }
+  .pv-per .badge { margin-left: auto; font-size: 15px; min-width: 34px; text-align: center; }
+  .pv-per svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pv-per.on svg { transform: rotate(180deg); }
+  .pv-seg { padding: 7px 0; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 1.3; }
+  .pv-seg:first-child { border-top: none; }
+  .pv-seg > span { min-width: 0; overflow-wrap: anywhere; }
+  .pv-seg small { display: block; font-size: 12px; color: var(--muted); }
+  .pv-seg .entry-thumb { margin: 0; flex: 0 0 46px; }
+  .pv-more { width: 100%; min-height: 44px; border: none; border-top: 1px solid var(--border); background: none; color: var(--accent); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
   .pv-by { font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 2px; }
   .pv-see { width: 100%; min-height: 52px; margin: 0 0 10px; border-radius: 18px; border: 2px solid var(--p); background: var(--card); color: var(--ink); font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer; }
 </style>
@@ -991,22 +1007,20 @@
       <button type="button" class="close-x" id="btnPvClose">Chiudi</button>
     </div>
     <div id="pvFilt">
-      <div class="sec-h" style="margin-top:4px;">Periodo</div>
       <div class="pv-chips">
         <button type="button" class="quick-btn" data-pvp="tutto">Tutto</button>
         <button type="button" class="quick-btn" data-pvp="oggi">Oggi</button>
         <button type="button" class="quick-btn" data-pvp="settimana">Settimana</button>
         <button type="button" class="quick-btn" data-pvp="mese">Mese</button>
+        <button type="button" class="quick-btn" data-pvp="date">Date</button>
       </div>
-      <div class="pv-dates">
+      <div class="pv-dates" id="pvDates">
         <div><label class="lbl" for="pvFrom">Dal</label><input type="date" id="pvFrom"></div>
         <div><label class="lbl" for="pvTo">Al</label><input type="date" id="pvTo"></div>
       </div>
-      <div class="sec-h">Chi</div>
-      <div class="pv-chips" id="pvWho" style="grid-template-columns:repeat(6, 1fr);"></div>
-      <div class="rp-local pv-local" id="pvLocal" hidden><span>Manca il codice reparto: vedi solo le segnalazioni fatte su questo telefono.</span><button type="button" class="lb-btn" data-pvsync="1">Attiva</button></div>
+      <div class="rp-local pv-local" id="pvLocal"><span>Manca il codice reparto: vedi solo questo telefono.</span><button type="button" class="lb-btn" data-pvsync="1">Attiva</button></div>
     </div>
-    <div id="pvBody" style="margin-top:14px;"></div>
+    <div id="pvBody" style="margin-top:10px;"></div>
     <button type="button" class="save-entry-btn" id="btnPvGo" style="margin-top:16px;">Invia PDF</button>
   </div>
 
@@ -1849,7 +1863,9 @@
     if (target.id === 'btnPreview') { openPreview('day'); return; }
     if (target.id === 'btnRpPreview') { openPreview('report'); return; }
     if (target.hasAttribute('data-pvp')) { pvSetPeriod(target.getAttribute('data-pvp')); return; }
-    if (target.hasAttribute('data-pvw')) { pvF.w = target.getAttribute('data-pvw'); pvSave(); return; }
+    if (target.hasAttribute('data-pvt')) { pvTab = target.getAttribute('data-pvt'); renderPreview(); return; }
+    if (target.hasAttribute('data-pvw')) { const w = target.getAttribute('data-pvw'); pvWho = pvWho === w ? '' : w; pvN = 4; renderPreview(); return; }
+    if (target.hasAttribute('data-pvmore')) { pvN += 10; renderPreview(); return; }
     if (target.hasAttribute('data-pvsync')) { openSyncPanel(); return; }
     if (target.id === 'btnPvClose') { if (pvMode === 'report') showOnlyPanel('reportPanel'); else document.getElementById('previewPanel').classList.remove('open'); return; }
     if (target.id === 'btnPvGo') { if (pvMode === 'report') sendReportPdf(); else { const g = pvRange(); openReportPanel(); document.getElementById('rpFrom').value = g[0]; document.getElementById('rpTo').value = g[1]; updateRpInfo(); } return; }
@@ -3229,7 +3245,7 @@
 
   // ===== Anteprima: tutto quello che c'e', in una pagina sola =====
   const PV_KEY = 'cucina_anteprima_v1';
-  let pvF = Object.assign({ p: 'tutto', a: '', b: '', w: '' }, loadJson(PV_KEY, {}));
+  let pvF = Object.assign({ p: 'tutto', a: '', b: '' }, loadJson(PV_KEY, {}));
   function pvSave() { store.set(PV_KEY, JSON.stringify(pvF)); renderPreview(); }
   function pvRange() {
     const now = new Date(), t = ymd(now);
@@ -3240,7 +3256,12 @@
     const d = loadAll().map(e => e.date).filter(Boolean).concat(t).sort();
     return [d[0], d[d.length - 1]];
   }
-  function pvSetPeriod(k) { pvF.p = k; pvSave(); }
+  let pvTab = 'seg', pvWho = null, pvN = 4; // pvWho null: apre da solo il primo collega con segnalazioni
+  function pvSetPeriod(k) {
+    if (k === 'date' && pvF.p !== 'date') { const g = pvRange(); pvF.a = g[0]; pvF.b = g[1]; }
+    pvF.p = k; pvWho = null; pvN = 4; pvSave();
+  }
+  function pvDay(d) { const f = fmtDate(d); return String(d).slice(0, 4) === String(new Date().getFullYear()) ? f.slice(0, 5) : f; }
   ['pvFrom', 'pvTo'].forEach(id => document.getElementById(id).addEventListener('change', () => {
     const a = document.getElementById('pvFrom').value, b = document.getElementById('pvTo').value;
     if (!a && !b) return;
@@ -3249,10 +3270,10 @@
   // Chi ha segnato per ultimo la voce, e quando
   function pvBy(sec, id) {
     const l = scLog.filter(x => x.sec === sec && x.item === id).sort((a, b) => b.ts - a.ts)[0];
-    return l ? '<div class="pv-by">' + escapeHtml(l.who) + ' • ' + fmtDate(l.date) + '</div>' : '';
+    return l ? '<div class="pv-by">' + escapeHtml(l.who) + ' • ' + pvDay(l.date) + '</div>' : '';
   }
   function openPreview(mode) {
-    pvMode = mode;
+    pvMode = mode; pvTab = mode === 'report' && rpWhat === 'scorte' ? (rpParts.ord ? 'ord' : 'iso') : 'seg'; pvWho = null; pvN = 4;
     showOnlyPanel('previewPanel');
     renderPreview();
     if (mode === 'day') pullAllRemote().then(renderPreview);
@@ -3263,8 +3284,7 @@
     const pr = pvRange();
     const inPer = loadAll().filter(x => x.date >= pr[0] && x.date <= pr[1]);
     const names = Array.from(new Set(ops.map(o => o.name).concat(loadAll().map(e => e.who)).filter(Boolean)));
-    if (pvF.w && pvF.w !== '*' && !names.includes(pvF.w)) pvF.w = '';
-    const dayItems = inPer.filter(x => !pvF.w || (pvF.w === '*' ? x.who !== currentWho : x.who === pvF.w));
+    const dayItems = inPer;
     document.getElementById('pvNSeg').textContent = dayItems.length;
     document.getElementById('pvNOrd').textContent = nOf(sc.ord);
     if (!document.getElementById('previewPanel').classList.contains('open')) return;
@@ -3276,35 +3296,37 @@
     document.getElementById('pvFrom').value = pr[0];
     document.getElementById('pvTo').value = pr[1];
     document.getElementById('pvLocal').style.display = syncOn() ? 'none' : '';
-    document.getElementById('pvLocal').hidden = syncOn();
-    document.getElementById('pvWho').innerHTML = ['', '*'].concat(names).map(n => '<button type="button" class="quick-btn' + (pvF.w === n ? ' active' : '') + '" data-pvw="' + escapeHtml(n) + '">' + (n === '*' ? 'Colleghi' : escapeHtml(n || 'Tutti')) + '</button>').join('');
+    document.getElementById('pvDates').style.display = pvF.p === 'date' ? '' : 'none';
     const items = rep ? rg.items : dayItems.sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0) || ((order[x.meal] ?? 9) - (order[y.meal] ?? 9)) || ((x.ts || 0) - (y.ts || 0)));
     const seg = !rep || rpWhat !== 'scorte';
-    const num = (n, l) => '<span class="pv-n"><b>' + n + '</b>' + l + '</span>';
+    const tab = (k, on, n, l) => '<button type="button" class="pv-n' + (pvTab === k ? ' on' : '') + '" data-pvt="' + k + '"' + (on ? '' : ' disabled') + '><b>' + (on ? n : '–') + '</b>' + l + '</button>';
     const none = t => '<div class="pv-card"><div class="pv-none">' + t + '</div></div>';
-    const h = t => '<div class="sec-h">' + t + '</div>';
-    let out = '<div class="pv-date">' + (!seg ? 'Scorte di oggi' : rg.a === rg.b ? (rg.a ? ttDayTitle(rg.a) : '') : 'Dal ' + fmtDate(rg.a) + ' al ' + fmtDate(rg.b)) + '</div>' +
-      '<div class="pv-sum">' + num(seg ? items.length : '–', 'Segnalate') + num(so.ord ? nOf(sc.ord) : '–', 'Da Ordinare') + num(so.full ? nOf(sc.suff) : '–', 'Poca Scorta') + num(so.iso ? sc.iso.length : '–', 'Isolate') + '</div>';
-    if (seg) {
-      out += h('Segnalazioni');
-      if (!items.length) out += none('Nessuna segnalazione.');
-      // Divise per persona: prima i colleghi, io per ultimo
-      Array.from(new Set(names.concat(items.map(e => e.who)))).sort((x, y) => (x === currentWho) - (y === currentWho)).forEach(w => {
-        const l = items.filter(e => e.who === w);
-        if (!l.length) return;
-        out += '<div class="pv-card" style="margin-bottom:10px;"><div class="pv-per">' + avatarImg(w, 'entry-av') + '<span>' + escapeHtml(w) + '</span><span class="badge">' + l.length + '</span></div>' + l.map(e =>
-          '<div class="pv-row"><span><span class="tt-tag">' + (TT_F.find(f => f[0] === entryPart(e)) || ['', ''])[1] + '</span><div>' + escapeHtml(e.category) + '</div>' +
-          '<div class="entry-main" style="font-weight:400;">' + escapeHtml(formatEntryText(e).slice(e.category.length).replace(/^\s*\|\s*/, '')) + '</div>' +
-          '<div class="entry-meta" style="font-weight:400;">' + fmtDate(e.date) + ' • ' + escapeHtml(e.meal || '') + (e.sent ? ' • Inviata' : '') + '</div></span>' +
-          (e.photo ? '<img class="entry-thumb" src="' + e.photo + '" alt="Bigliettino">' : '') +
-          (e.who === currentWho && !e.sent ? '<button type="button" class="edit-btn" data-edit-id="' + escapeHtml(e.id) + '">Modifica</button>' : '') + '</div>').join('') + '</div>';
+    let out = (rep ? '<div class="pv-date">' + (!seg ? 'Scorte di oggi' : rg.a === rg.b ? (rg.a ? ttDayTitle(rg.a) : '') : 'Dal ' + fmtDate(rg.a) + ' al ' + fmtDate(rg.b)) + '</div>' : '') +
+      '<div class="pv-sum">' + tab('seg', seg, items.length, 'Segnalate') + tab('ord', so.ord, nOf(sc.ord), 'Da Ordinare') + tab('suff', so.full, nOf(sc.suff), 'Poca Scorta') + tab('iso', so.iso, sc.iso.length, 'Isolate') + '</div><div class="pv-list">';
+    if (pvTab === 'seg') {
+      // Una riga per persona: prima i colleghi, io per ultimo. Un tocco apre o chiude
+      const ppl = names.slice().sort((x, y) => (x === currentWho) - (y === currentWho));
+      const by = w => items.filter(e => e.who === w);
+      let open = pvWho;
+      if (open === null) open = ppl.find(w => by(w).length) || '';
+      if (pvWho === null && open) pvWho = open;
+      ppl.forEach(w => {
+        const l = by(w), on = open === w && l.length > 0;
+        out += '<button type="button" class="pv-per' + (on ? ' on' : '') + '" data-pvw="' + escapeHtml(w) + '"' + (l.length ? '' : ' disabled') + '>' + avatarImg(w, 'entry-av') + '<span>' + escapeHtml(w) + '</span><span class="badge">' + l.length + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>';
+        if (!on) return;
+        out += '<div class="pv-card" style="margin-bottom:6px;">' + l.slice(0, pvN).map(e => {
+          const t = formatEntryText(e).slice(e.category.length).replace(/^\s*\|\s*/, '').replace('[Foto bigliettino allegata]', '').replace(/\s*\|\s*$/, '');
+          return '<div class="pv-seg"><span><b>' + escapeHtml(e.category) + '</b>' + (t ? ' · ' + escapeHtml(t) : '') + '<small>' + pvDay(e.date) + ' • ' + escapeHtml(e.meal || '') + (e.sent ? ' • Inviata' : '') + '</small></span>' +
+            (e.photo ? '<img class="entry-thumb" src="' + e.photo + '" alt="Bigliettino">' : '') +
+            (e.who === currentWho && !e.sent ? '<button type="button" class="edit-btn" data-edit-id="' + escapeHtml(e.id) + '">Modifica</button>' : '') + '</div>';
+        }).join('') + (l.length > pvN ? '<button type="button" class="pv-more" data-pvmore="1">Mostra Altre ' + Math.min(10, l.length - pvN) + ' di ' + (l.length - pvN) + '</button>' : '') + '</div>';
       });
     }
-    if (so.ord) out += h('Da Ordinare') + (sc.ord.length ? '<div class="pv-card ord">' + sc.ord.map(g => '<div class="pv-grp">' + g[0] + '</div>' +
-      g[2].map(it => '<div class="pv-row"><span>' + escapeHtml(it.name) + pvBy(g[3], it.id) + '</span>' + qBox(g[3], it) + '</div>').join('')).join('') + '</div>' : none('Niente da ordinare.'));
-    if (so.full) out += h('Poca Scorta') + (sc.suff.length ? '<div class="pv-card suff">' + sc.suff.map(g => '<div class="pv-grp">' + g[0] + '</div>' +
-      g[1].map(n => '<div class="pv-row"><span>' + escapeHtml(n) + '</span></div>').join('')).join('') + '</div>' : none('Nessuna voce.'));
-    if (so.iso) out += h('Stanze in Isolamento') + (sc.iso.length ? '<div class="pv-card">' + sc.iso.map(n => '<div class="pv-row"><span>' + escapeHtml(n) + '</span></div>').join('') + '</div>' : none('Nessuna stanza.'));
+    if (pvTab === 'ord') out += sc.ord.length ? '<div class="pv-card ord">' + sc.ord.map(g => '<div class="pv-grp">' + g[0] + '</div>' +
+      g[2].map(it => '<div class="pv-row"><span>' + escapeHtml(it.name) + pvBy(g[3], it.id) + '</span>' + qBox(g[3], it) + '</div>').join('')).join('') + '</div>' : none('Niente da ordinare.');
+    if (pvTab === 'suff') out += sc.suff.length ? '<div class="pv-card suff">' + sc.suff.map(g => '<div class="pv-grp">' + g[0] + '</div><div class="pv-pills">' + g[1].map(n => '<span>' + escapeHtml(n) + '</span>').join('') + '</div>').join('') + '</div>' : none('Nessuna voce.');
+    if (pvTab === 'iso') out += sc.iso.length ? '<div class="pv-card"><div class="pv-pills" style="padding-top:12px;">' + sc.iso.map(n => '<span>' + escapeHtml(n) + '</span>').join('') + '</div></div>' : none('Nessuna stanza.');
+    out += '</div>';
     document.getElementById('btnPvGo').textContent = rep ? 'Crea PDF' : 'Invia PDF';
     keepQ(document.getElementById('pvBody'), out);
   }
