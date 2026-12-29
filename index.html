@@ -971,6 +971,25 @@
   .mo-row i { display: block; height: 7px; border-radius: 4px; background: var(--p); margin-top: 5px; }
   .rp-last { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 10px; }
 
+  /* Isolamento in Home */
+  html[data-theme] .iso-card { margin: 14px 0 0; padding: 12px 14px; border: 2px solid #F5A300; }
+  .iso-card .iso-title { margin-bottom: 8px; font-size: 16px; }
+  .iso-card .iso-list { margin-top: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  html[data-theme] .iso-pill { height: 46px; box-sizing: border-box; padding: 0 5px 0 0; gap: 0; justify-content: space-between; font-size: 18px; min-width: 0; border: 1.5px solid #F5A300; background: rgba(245,163,0,0.14); color: var(--ink); }
+  html[data-theme] .iso-pill > span { flex: 1 1 0; text-align: center; min-width: 0; }
+  html[data-theme] .iso-x { width: 34px; height: 34px; flex: 0 0 34px; background: var(--card2); }
+  html[data-theme] .iso-x svg { width: 16px; height: 16px; stroke: var(--ink); }
+  .iso-yes { height: 46px; width: 100%; border: none; border-radius: 999px; background: #E0364F; color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; padding: 0; cursor: pointer; }
+  .iso-plus { margin-left: auto; width: 98px; height: 42px; border-radius: 999px; border: 1.5px dashed var(--accent); background: transparent; color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 800; padding: 0; cursor: pointer; touch-action: manipulation; }
+  .iso-card .iso-empty { grid-column: 1 / -1; padding: 6px 0; font-size: 14px; color: var(--muted); }
+  .iso-card .iso-row { margin-top: 10px; align-items: center; }
+  .iso-card .iso-row[hidden] { display: none; }
+  html[data-theme] #isoNew { height: 54px; box-sizing: border-box; font-size: 18px; font-weight: 700; padding: 0 12px; font-family: inherit; }
+  .iso-card .iso-add { height: 54px; font-size: 14px; }
+  .iso-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .iso-foot .old { color: #B26A00; } html[data-theme="night"] .iso-foot .old { color: #ffc65a; }
+  .iso-ok { height: 40px; border-radius: 12px; border: 1.5px solid #34a847; background: transparent; color: #34a847; font-family: inherit; font-size: 13px; font-weight: 800; padding: 0 12px; white-space: nowrap; cursor: pointer; }
+
   /* Splash */
   #splash { position: fixed; inset: 0; z-index: 1000; overflow: hidden; color: #fff; text-align: center; background: #6A5DCB; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(40px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); box-sizing: border-box; }
   #splash .sp-img { flex: 0 1 auto; aspect-ratio: 756 / 960; min-height: 0; width: 100%; background: url(splash.webp) center/contain no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 95%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 95%, transparent); }
@@ -1025,6 +1044,17 @@
     <span class="lb-txt"><b>Manca il codice reparto.</b> Tocca Attiva per condividere le segnalazioni con i colleghi.</span>
     <button type="button" class="lb-btn" id="btnBannerSync">Attiva</button>
   </div>
+
+  <div id="isoSlotHome"><div class="iso-card" id="isoCard">
+    <div class="iso-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Stanze in Isolamento</span><button type="button" class="iso-plus" id="btnIsoOpen">+ Stanza</button></div>
+    <div class="iso-list" id="isoList"></div>
+    <div class="iso-row" id="isoRow" hidden>
+      <input type="text" id="isoNew" inputmode="numeric" maxlength="6" placeholder="Es. 15 o 4315" autocomplete="off">
+      <button type="button" class="mic-sq" data-isomic="1" aria-label="Detta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
+      <button type="button" class="iso-add" id="btnIsoAdd">Aggiungi</button>
+    </div>
+    <div class="iso-foot"><span id="isoWhen"></span><button type="button" class="iso-ok" id="btnIsoOk">Confermo Oggi</button></div>
+  </div></div>
 
   <button type="button" class="pv-bar" id="btnPreview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><strong>Anteprima</strong><small id="pvNNew">Nessuna Novità</small></span><span class="pv-n"><b id="pvNSeg">0</b>Aperte</span><span class="pv-n"><b id="pvNOrd">0</b>Da Ordinare</span></button>
 
@@ -1137,7 +1167,7 @@
       <button type="button" class="rp-part on" data-rppart="tower"><span class="rp-box"></span>Scopertura</button>
       <button type="button" class="rp-part on" data-rppart="note"><span class="rp-box"></span>Altro e note</button>
       <button type="button" class="rp-part on" data-rppart="ord"><span class="rp-box"></span>Scorte da ordinare</button>
-      <button type="button" class="rp-part on" data-rppart="iso"><span class="rp-box"></span>Stanze in isolamento</button>
+      <button type="button" class="rp-part on" data-rppart="suff"><span class="rp-box"></span>Poca scorta</button>
     </div>
     <div id="rpDates">
     <div class="sec-h">Quali giorni?</div>
@@ -1395,14 +1425,7 @@
   <div id="viewScorte" hidden>
     <div class="scorte-warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span>Limitare la quantità al minimo necessario in caso di isolamento</span></div>
     <button type="button" class="mic-wide" data-vorder="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>Detta Ordine</button>
-    <div class="iso-card">
-      <div class="iso-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Stanza in Isolamento</span></div>
-      <div class="iso-row">
-        <input type="text" id="isoNew" inputmode="numeric" maxlength="6" placeholder="N. stanza (es. 4312)" autocomplete="off">
-        <button type="button" class="iso-add" id="btnIsoAdd">+ Aggiungi stanza</button>
-      </div>
-      <div class="iso-list" id="isoList"></div>
-    </div>
+    <div id="isoSlotSc"></div>
     <div class="panel" id="scWipePanel">
       <div class="panel-head">
         <h2 class="panel-title">Cancella tutto</h2>
@@ -2030,7 +2053,11 @@
     if (target.id === 'btnScClearAll') { showOnlyPanel('scWipePanel'); const wp = document.getElementById('scWipePanel'); wp.scrollIntoView({ behavior: 'smooth', block: 'center' }); document.getElementById('scWipePwd').focus(); return; }
     if (target.id === 'btnScWipeDo') { scWipe(); return; }
     if (target.id === 'btnIsoAdd') { isoAdd(); return; }
-    if (target.hasAttribute('data-isodel')) { scDel('isolamento', target.getAttribute('data-isodel')); return; }
+    if (target.hasAttribute('data-isodel')) { isoAsk = target.getAttribute('data-isodel'); renderIso(); clearTimeout(isoAskT); isoAskT = setTimeout(() => { isoAsk = ''; renderIso(); }, 4000); return; }
+    if (target.hasAttribute('data-isoyes')) { clearTimeout(isoAskT); isoRemove(target.getAttribute('data-isoyes')); return; }
+    if (target.hasAttribute('data-isomic')) { isoMic(target); return; }
+    if (target.id === 'btnIsoOpen') { const w = document.getElementById('isoRow'); w.hidden = !w.hidden; renderIso(); if (!w.hidden) document.getElementById('isoNew').focus(); return; }
+    if (target.id === 'btnIsoOk') { isoStamp(); scSave(); renderIso(); scPut('isolamento', '_chk'); showToast('Confermate per oggi'); return; }
     if (target.hasAttribute('data-rpwhat')) { setRpWhat(target.getAttribute('data-rpwhat')); return; }
     if (target.id === 'btnScAdd') { scAdding = true; renderScorte(); const ni = document.getElementById('scNewName'); if (ni) ni.focus(); return; }
     if (target.id === 'btnScAddOk') { if (scAdd(scTab, document.getElementById('scNewName').value)) { scAdding = false; renderScorte(); } return; }
@@ -2613,12 +2640,11 @@
       y -= h;
     });
 
-    const so = window.__rpSc || { ord: true, iso: true, full: true };
+    const so = window.__rpSc || { ord: true, full: true };
     const sc = scorteReport();
     if (!so.ord) sc.ord = [];
-    if (!so.iso) sc.iso = [];
     if (!so.full) { sc.suff = []; sc.good = 0; }
-    if (mode !== 'cucina' && (sc.ord.length || sc.suff.length || sc.good || sc.iso.length || so.ord || so.iso)) {
+    if (mode !== 'cucina' && (sc.ord.length || sc.suff.length || sc.good || so.ord || so.full)) {
       const need = (h) => { if (y - h < 50) newPage(false, true); };
       need(110);
       y -= 18;
@@ -2627,8 +2653,6 @@
         txt('Scorte Reparto - stato al ' + fmtDate(ymd(new Date())), M + 8, y - 15, 12, true, '1 g');
         y -= 36;
       }
-      wrapText('Limitare la quantità al minimo necessario in caso di isolamento.', 10, W - 2 * M).forEach(l => { txt(l, M, y, 10, true, '0.55 0.3 0 rg'); y -= 13; });
-      y -= 6;
       const block = (title, fill, head, groups, emptyMsg) => {
         const lines = [];
         groups.forEach(g => wrapText(g[0] + ': ' + g[1].join(', '), SZ, W - 2 * M - 2 * PAD).forEach(l => lines.push(l)));
@@ -2640,7 +2664,6 @@
         lines.forEach((l, i) => txt(l, M + PAD, y - 22 - SZ - i * LH + 4, SZ, false));
         y -= h + 6;
       };
-      if (so.iso) block('STANZE IN ISOLAMENTO', '0.91 0.88 0.97', '0.3 0.2 0.6 rg', sc.iso.length ? [['Stanze', sc.iso]] : [], 'Nessuna stanza in isolamento.');
       if (so.ord && !sc.ord.length) block('DA ORDINARE', '1 0.87 0.87', '0.7 0.1 0.1 rg', [], 'Nessuna voce da ordinare.');
       if (so.ord && sc.ord.length) {
         // Una voce per riga, con la sua quantita'
@@ -2722,8 +2745,12 @@
   }
   let rpWhat = 'both';
   const RP_KEY = 'cucina_report_sel';
-  const RP_ALL = { dish: 1, cart: 1, tower: 1, note: 1, ord: 1, iso: 1 };
-  let rpParts = Object.assign({}, RP_ALL, loadJson(RP_KEY, {}));
+  const RP_ALL = { dish: 1, cart: 1, tower: 1, note: 1, ord: 1, suff: 1 };
+  let rpParts = (function () {
+    const o = loadJson(RP_KEY, {}) || {};
+    if ('iso' in o) { if (!('suff' in o)) o.suff = o.iso; delete o.iso; } // l'isolamento non va piu' nel PDF
+    return Object.assign({}, RP_ALL, o);
+  })();
   function entryPart(e) {
     const c = String(e.category || '');
     if (c.indexOf('Scopertura') === 0) return 'tower';
@@ -2733,11 +2760,11 @@
   }
   function rpApply() {
     const cuc = !!(rpParts.dish || rpParts.cart || rpParts.tower || rpParts.note);
-    const sc = !!(rpParts.ord || rpParts.iso);
+    const sc = !!(rpParts.ord || rpParts.suff);
     rpWhat = cuc && sc ? 'both' : sc ? 'scorte' : 'cucina';
     document.querySelectorAll('.rp-part').forEach(b => b.classList.toggle('on', !!rpParts[b.getAttribute('data-rppart')]));
-    const full = rpParts.dish && rpParts.cart && rpParts.tower && rpParts.note, scAll = rpParts.ord && rpParts.iso;
-    const sel = !cuc && !sc ? '' : (full && scAll) ? 'tutto' : (full && !sc) ? 'cucina' : (!cuc && scAll) ? 'scorte' : (!cuc && rpParts.ord && !rpParts.iso) ? 'ordinare' : '-';
+    const full = rpParts.dish && rpParts.cart && rpParts.tower && rpParts.note, scAll = rpParts.ord && rpParts.suff;
+    const sel = !cuc && !sc ? '' : (full && scAll) ? 'tutto' : (full && !sc) ? 'cucina' : (!cuc && scAll) ? 'scorte' : (!cuc && rpParts.ord && !rpParts.suff) ? 'ordinare' : '-';
     document.querySelectorAll('[data-rpq]').forEach(b => b.classList.toggle('active', b.getAttribute('data-rpq') === sel));
     document.getElementById('rpDates').style.display = (!cuc && sc) ? 'none' : '';
     store.set(RP_KEY, JSON.stringify(rpParts));
@@ -2745,10 +2772,10 @@
   }
   function rpTogglePart(k) { rpParts[k] = rpParts[k] ? 0 : 1; rpApply(); }
   function rpQuick(k) {
-    const z = { dish: 0, cart: 0, tower: 0, note: 0, ord: 0, iso: 0 };
+    const z = { dish: 0, cart: 0, tower: 0, note: 0, ord: 0, suff: 0 };
     if (k === 'tutto') rpParts = Object.assign({}, RP_ALL);
     else if (k === 'cucina') rpParts = Object.assign(z, { dish: 1, cart: 1, tower: 1, note: 1 });
-    else if (k === 'scorte') rpParts = Object.assign(z, { ord: 1, iso: 1 });
+    else if (k === 'scorte') rpParts = Object.assign(z, { ord: 1, suff: 1 });
     else if (k === 'ordinare') rpParts = Object.assign(z, { ord: 1 });
     rpApply();
   }
@@ -2756,7 +2783,7 @@
   function scSummaryText() {
     const sc = scorteReport();
     const nOrd = sc.ord.reduce((a, g) => a + g[1].length, 0), nSuff = sc.suff.reduce((a, g) => a + g[1].length, 0);
-    return nOrd + ' da ordinare, ' + nSuff + ' sufficienti, ' + sc.good + ' buone' + (sc.iso.length ? ', ' + sc.iso.length + (sc.iso.length === 1 ? ' stanza' : ' stanze') + ' in isolamento' : '');
+    return nOrd + ' da ordinare, ' + nSuff + ' sufficienti, ' + sc.good + ' buone';
   }
   function updateRpInfo() {
     const r = rangeItems();
@@ -2772,7 +2799,7 @@
     document.getElementById('rpInfo').textContent = rpWhat === 'cucina' ? seg : rpWhat === 'scorte' ? ('Scorte: ' + scSummaryText()) : (seg + ' | Scorte: ' + scSummaryText());
   }
   function setRpWhat(v) { rpApply(); }
-  function rpScOpts() { return { ord: !!rpParts.ord, iso: !!rpParts.iso, full: !!(rpParts.ord && rpParts.iso) }; }
+  function rpScOpts() { return { ord: !!rpParts.ord, iso: false, full: !!rpParts.suff }; }
   function setRange(kind) {
     const now = new Date();
     let a = new Date(now), b = new Date(now);
@@ -2833,7 +2860,7 @@
     const mode = rpWhat;
     if (!Object.keys(rpParts).some(k => rpParts[k])) { showToast('Scegli almeno una parte da inviare'); return; }
     const so = rpScOpts();
-    const hasSc = !!((so.ord && scr.ord.length) || (so.iso && scr.iso.length) || (so.full && (scr.suff.length || scr.good)));
+    const hasSc = !!((so.ord && scr.ord.length) || (so.full && (scr.suff.length || scr.good)));
     if (mode === 'cucina' && !r.items.length) { showToast('Nessuna segnalazione nei giorni scelti'); updateRpInfo(); return; }
     if (mode === 'scorte' && !hasSc) { showToast('Nessuna scorta ancora verificata'); return; }
     if (mode === 'both' && !r.items.length && !hasSc) { showToast('Niente da stampare nei giorni scelti'); return; }
@@ -2996,27 +3023,57 @@
       .sort((a, b) => (m[a].t || 0) - (m[b].t || 0))
       .map(id => ({ id: id, n: String(m[id].n) }));
   }
+  let isoAsk = '', isoAskT = 0;
+  // Chi ha guardato la lista per ultimo: cambia ogni giorno, quella di ieri va riconfermata
+  function isoStamp() {
+    scMirror.isolamento = scMirror.isolamento || {};
+    const o = scMirror.isolamento._chk || {};
+    scMirror.isolamento._chk = { t: Math.max(Date.now(), (o.t || 0) + 1), w: currentWho };
+    scPend.add('isolamento/_chk');
+  }
   function renderIso() {
     const box = document.getElementById('isoList');
     if (!box) return;
-    const r = isoRooms();
-    box.innerHTML = r.length
-      ? r.map(x => '<span class="iso-pill">' + escapeHtml(x.n) + '<button type="button" class="iso-x" data-isodel="' + x.id + '" aria-label="Rimuovi stanza"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>').join('')
-      : '<span class="iso-empty">Nessuna stanza in isolamento</span>';
+    const r = isoRooms(), c = (scMirror.isolamento || {})._chk, open = !document.getElementById('isoRow').hidden;
+    box.innerHTML = (r.length ? r.map(x => isoAsk === x.id
+      ? '<button type="button" class="iso-yes" data-isoyes="' + x.id + '">Togli ' + escapeHtml(x.n) + '</button>'
+      : '<span class="iso-pill"><span>' + escapeHtml(x.n) + '</span><button type="button" class="iso-x" data-isodel="' + x.id + '" aria-label="Togli stanza ' + escapeHtml(x.n) + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>').join('')
+      : '<span class="iso-empty">Nessuna stanza isolata</span>');
+    document.getElementById('btnIsoOpen').textContent = open ? 'Chiudi' : '+ Stanza';
+    const day = c && c.t ? ymd(new Date(c.t)) : '', now = day === ymd(new Date()), w = document.getElementById('isoWhen');
+    w.textContent = !day ? 'Da controllare oggi' : now ? 'Aggiornate oggi alle ' + hhmm(c.t) + ' da ' + (c.w || '') : 'Ferme al ' + fmtDate(day).slice(0, 5) + ': da controllare';
+    w.className = now ? '' : 'old';
+    document.getElementById('btnIsoOk').style.display = now ? 'none' : '';
   }
+  function isoPut(id) { scPend.add('isolamento/' + id); isoStamp(); scSave(); renderIso(); renderPreview(); scPut('isolamento', id); scPut('isolamento', '_chk'); }
   function isoAdd() {
     const inp = document.getElementById('isoNew');
-    const v = inp.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 6);
+    let v = inp.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 6);
     if (!v) { showToast('Scrivi il numero della stanza'); return; }
-    if (isoRooms().some(r => r.n === v)) { showToast('Stanza già presente'); return; }
+    if (/^\d{1,2}$/.test(v)) v = String(cfg.tower) + String(cfg.floor) + v.padStart(2, '0'); // 15 = 4315
+    if (isoRooms().some(r => r.n === v)) { showToast('Stanza ' + v + ' già presente'); return; }
     const id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     scMirror.isolamento = scMirror.isolamento || {};
     scMirror.isolamento[id] = { n: v, t: Date.now() };
-    scPend.add('isolamento/' + id);
-    scSave();
-    renderIso();
-    scPut('isolamento', id);
     inp.value = '';
+    isoPut(id);
+    showToast('Isolata: ' + v);
+  }
+  // Tolta: resta un segno senza numero, cosi' sparisce anche dagli altri telefoni se ora manca la rete
+  function isoRemove(id) {
+    const o = (scMirror.isolamento || {})[id];
+    isoAsk = '';
+    if (!o) { renderIso(); return; }
+    scMirror.isolamento[id] = { x: 1, t: Math.max(Date.now(), (o.t || 0) + 1) };
+    isoPut(id);
+    showToast('Tolta: ' + o.n);
+  }
+  function isoMic(btn) {
+    listen(btn, t => {
+      const d = norm(t).split(' ').map(w => /^\d+$/.test(w) ? w : Object.prototype.hasOwnProperty.call(NUMW, w) ? String(NUMW[w]) : '').join('').slice(0, 6);
+      if (!d) { showToast('Non ho capito il numero: «' + t + '»'); return; }
+      document.getElementById('isoNew').value = d;
+    });
   }
   function tfetch(url, opts) {
     const ctl = new AbortController();
@@ -3125,6 +3182,7 @@
     document.getElementById('viewTutto').hidden = v !== 'tutto';
     if (v === 'tutto') openTutto();
     document.querySelectorAll('.mtab').forEach(b => b.classList.toggle('active', b.getAttribute('data-view') === v));
+    document.getElementById(v === 'scorte' ? 'isoSlotSc' : 'isoSlotHome').appendChild(document.getElementById('isoCard'));
     if (v === 'scorte') { renderScorte(); openScStream(); }
     document.documentElement.setAttribute('data-view', v);
     window.scrollTo(0, 0);
@@ -3597,7 +3655,7 @@
   }
 
   // ===== PDF gia' inviati (viaggiano nello stesso registro delle scorte) =====
-  const PART_LAB = { dish: 'Vassoi', cart: 'Carrello', tower: 'Scopertura', note: 'Note', ord: 'Da Ordinare', iso: 'Isolamento' };
+  const PART_LAB = { dish: 'Vassoi', cart: 'Carrello', tower: 'Scopertura', note: 'Note', ord: 'Da Ordinare', suff: 'Poca Scorta' };
   function pdfLogs() { return scLog.filter(l => l.sec === '_pdf').sort((a, b) => b.ts - a.ts); }
   function pdfSel(r) {
     const parts = Object.keys(PART_LAB).filter(k => rpParts[k]);
@@ -3682,7 +3740,7 @@
     return l ? '<div class="pv-by">' + escapeHtml(l.who) + ' • ' + pvDay(l.date) + '</div>' : '';
   }
   function openPreview(mode) {
-    pvMode = mode; pvTab = mode === 'report' && rpWhat === 'scorte' ? (rpParts.ord ? 'ord' : 'iso') : 'seg'; pvWho = null; pvN = 4; pvOpen = ''; pvDone = false; pvFresh.clear();
+    pvMode = mode; pvTab = mode === 'report' && rpWhat === 'scorte' ? (rpParts.ord ? 'ord' : 'suff') : 'seg'; pvWho = null; pvN = 4; pvOpen = ''; pvDone = false; pvFresh.clear();
     showOnlyPanel('previewPanel');
     renderPreview();
     if (mode === 'day') pullAllRemote().then(renderPreview);
@@ -3714,7 +3772,7 @@
     const tab = (k, on, n, l) => '<button type="button" class="pv-n' + (pvTab === k ? ' on' : '') + '" data-pvt="' + k + '"' + (on ? '' : ' disabled') + '><b>' + (on ? n : '–') + '</b>' + l + '</button>';
     const none = t => '<div class="pv-card"><div class="pv-none">' + t + '</div></div>';
     let out = (rep ? '<div class="pv-date">' + (!seg ? 'Scorte di oggi' : rg.a === rg.b ? (rg.a ? ttDayTitle(rg.a) : '') : 'Dal ' + fmtDate(rg.a) + ' al ' + fmtDate(rg.b)) + '</div>' : '') +
-      '<div class="pv-sum">' + tab('seg', seg, rep ? items.length : dayItems.length, rep ? 'Segnalate' : 'Aperte') + tab('ord', so.ord, nOf(sc.ord), 'Da Ordinare') + tab('suff', so.full, nOf(sc.suff), 'Poca Scorta') + tab('iso', so.iso, sc.iso.length, 'Isolate') + '</div><div class="pv-list">';
+      '<div class="pv-sum"' + (rep ? ' style="grid-template-columns:repeat(3, 1fr);"' : '') + '>' + tab('seg', seg, rep ? items.length : dayItems.length, rep ? 'Segnalate' : 'Aperte') + tab('ord', so.ord, nOf(sc.ord), 'Da Ordinare') + tab('suff', so.full, nOf(sc.suff), 'Poca Scorta') + (rep ? '' : tab('iso', so.iso, sc.iso.length, 'Isolate')) + '</div><div class="pv-list">';
     if (pvTab === 'seg') {
       // Una riga per persona: prima i colleghi, io per ultimo. Un tocco apre o chiude
       const ppl = names.slice().sort((x, y) => (x === currentWho) - (y === currentWho));

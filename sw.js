@@ -1,4 +1,4 @@
-const CACHE = 'cucina-v12';
+const CACHE = 'cucina-v13';
 const FILES = ['./', './index.html', './config.js', './plancia.js', './manifest.webmanifest', './icona-192.png', './icona-512.png', './splash.webp'];
 
 self.addEventListener('install', (e) => {
