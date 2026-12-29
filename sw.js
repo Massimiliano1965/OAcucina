@@ -1,5 +1,5 @@
-const CACHE = 'cucina-v14';
-const FILES = ['./', './index.html', './config.js', './plancia.js', './manifest.webmanifest', './icona-192.png', './icona-512.png', './splash.webp'];
+const CACHE = 'cucina-v15';
+const FILES = ['./', './index.html', './config.js', './plancia.js', './manifest.webmanifest', './squadra-192.png', './squadra-512.png', './squadra-tonda-192.png', './squadra-tonda-512.png', './splash.webp'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
