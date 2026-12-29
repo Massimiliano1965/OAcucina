@@ -932,16 +932,15 @@
 
   /* Splash */
   #splash { position: fixed; inset: 0; z-index: 1000; overflow: hidden; color: #fff; text-align: center; background: #6A5DCB; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(40px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); box-sizing: border-box; }
-  #splash .sp-img { flex: 0 1 auto; aspect-ratio: 756 / 880; min-height: 0; width: 100%; background: url(splash.webp) center/contain no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 21%), linear-gradient(90deg, transparent, #000 4.5%, #000 95.5%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 21%), linear-gradient(90deg, transparent, #000 4.5%, #000 95.5%, transparent); mask-composite: intersect; }
-  #splash .sp-logo { display: block; width: 92px; height: 92px; margin: 0 auto 12px; border-radius: 24px; border: 2px solid rgba(255,255,255,0.55); }
-  #splash h1 { margin: 0; font-size: 36px; line-height: 1.1; font-weight: 800; }
-  #splash p { margin: 4px 0 0; font-size: 16px; font-weight: 700; }
+  #splash .sp-img { flex: 0 1 auto; aspect-ratio: 756 / 960; min-height: 0; width: 100%; background: url(splash.webp) center/contain no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 95%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 95%, transparent); }
+  #splash h1 { margin: 0; font-size: 46px; line-height: 1.1; font-weight: 800; }
+  #splash p { margin: 6px 0 0; font-size: 19px; font-weight: 700; }
   #splash .sp-by { font-size: 17px; font-weight: 800; }
   #splash .sp-by small { display: block; font-size: 13px; font-weight: 600; margin-top: 2px; }
 </style>
 </head>
 <body>
-<div id="splash"><div><img class="sp-logo" src="icona-192.png" alt=""><h1>Tap Reparto</h1><p>Segnalazioni e Scorte</p></div><div class="sp-img"></div><div class="sp-by">Made by Max<small>trovareparti@gmail.com</small></div></div>
+<div id="splash"><div><h1>Tap Reparto</h1><p>Segnalazioni e Scorte</p></div><div class="sp-img"></div><div class="sp-by">Made by Max<small>trovareparti@gmail.com</small></div></div>
 <script>
 (function () {
   // Resta poco: un tocco lo chiude subito
