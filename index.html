@@ -3034,8 +3034,8 @@
   function isoRooms() {
     const m = scMirror.isolamento || {};
     return Object.keys(m).filter(id => m[id] && m[id].n)
-      .sort((a, b) => (m[a].t || 0) - (m[b].t || 0))
-      .map(id => ({ id: id, n: String(m[id].n) }));
+      .map(id => ({ id: id, n: String(m[id].n) }))
+      .sort((a, b) => a.n.localeCompare(b.n, 'it', { numeric: true })); // sempre in ordine di numero
   }
   let isoAsk = '', isoAskT = 0;
   // Chi ha guardato la lista per ultimo: cambia ogni giorno, quella di ieri va riconfermata

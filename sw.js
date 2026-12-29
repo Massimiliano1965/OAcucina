@@ -1,4 +1,4 @@
-const CACHE = 'cucina-v18';
+const CACHE = 'cucina-v19';
 const FILES = ['./', './index.html', './config.js', './plancia.js', './manifest.webmanifest', './squadra-192.png', './squadra-512.png', './squadra-tonda-192.png', './squadra-tonda-512.png', './splash-squadra.webp'];
 
 self.addEventListener('install', (e) => {
