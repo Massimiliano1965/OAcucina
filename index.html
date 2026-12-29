@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1f2a5c">
+<meta name="theme-color" content="#6B5ECD">
 <script>(function(){try{var m=localStorage.getItem('cucina_theme'),h=new Date().getHours();var n=m==='night'||(m!=='day'&&(h>=19||h<7));document.documentElement.setAttribute('data-theme',n?'night':'day');}catch(e){document.documentElement.setAttribute('data-theme','day');}})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-192.png">
+<link rel="preload" as="image" href="splash.webp">
 <title>Tap Reparto</title>
 <style>
   :root {
@@ -928,9 +929,28 @@
   .pv-more { width: 100%; min-height: 44px; border: none; border-top: 1px solid var(--border); background: none; color: var(--accent); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
   .pv-by { font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 2px; }
   .pv-see { width: 100%; min-height: 52px; margin: 0 0 10px; border-radius: 18px; border: 2px solid var(--p); background: var(--card); color: var(--ink); font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer; }
+
+  /* Splash */
+  #splash { position: fixed; inset: 0; z-index: 1000; overflow: hidden; color: #fff; text-align: center; background: #6A5DCB; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(40px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+  #splash .sp-img { flex: 0 1 auto; aspect-ratio: 756 / 880; min-height: 0; width: 100%; background: url(splash.webp) center/contain no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 21%), linear-gradient(90deg, transparent, #000 4.5%, #000 95.5%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 21%), linear-gradient(90deg, transparent, #000 4.5%, #000 95.5%, transparent); mask-composite: intersect; }
+  #splash .sp-logo { display: block; width: 92px; height: 92px; margin: 0 auto 12px; border-radius: 24px; border: 2px solid rgba(255,255,255,0.55); }
+  #splash h1 { margin: 0; font-size: 36px; line-height: 1.1; font-weight: 800; }
+  #splash p { margin: 4px 0 0; font-size: 16px; font-weight: 700; }
+  #splash .sp-by { font-size: 17px; font-weight: 800; }
+  #splash .sp-by small { display: block; font-size: 13px; font-weight: 600; margin-top: 2px; }
 </style>
 </head>
 <body>
+<div id="splash"><div><img class="sp-logo" src="icona-192.png" alt=""><h1>Tap Reparto</h1><p>Segnalazioni e Scorte</p></div><div class="sp-img"></div><div class="sp-by">Made by Max<small>trovareparti@gmail.com</small></div></div>
+<script>
+(function () {
+  // Resta poco: un tocco lo chiude subito
+  var s = document.getElementById('splash');
+  function off() { if (s) { s.remove(); s = null; } }
+  s.addEventListener('click', off);
+  setTimeout(off, 2000);
+})();
+</script>
 <div class="wrap">
 
   <!-- Operatore attivo -->
